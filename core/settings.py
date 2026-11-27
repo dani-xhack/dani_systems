@@ -7,8 +7,9 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-dev-key-
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 SERVER_IP = os.environ.get('DJANGO_SERVER_IP', '')
-ALLOWED_HOSTS = ['localhost', '127.0.0.1'] + ([SERVER_IP] if SERVER_IP else [])
-CSRF_TRUSTED_ORIGINS = ['http://localhost:8000', 'http://127.0.0.1:8000'] + ([f'http://{SERVER_IP}'] if SERVER_IP else [])
+SITE_DOMAIN = os.environ.get("SITE_DOMAIN", "").strip()
+ALLOWED_HOSTS = ['localhost', '127.0.0.1'] + ([SERVER_IP] if SERVER_IP else []) + ([SITE_DOMAIN] if SITE_DOMAIN else [])
+CSRF_TRUSTED_ORIGINS = ['http://localhost:8000', 'http://127.0.0.1:8000'] + ([f'http://{SERVER_IP}'] if SERVER_IP else []) + ([f'https://{SITE_DOMAIN}', f'http://{SITE_DOMAIN}'] if SITE_DOMAIN else [])
 
 INSTALLED_APPS = [
     'django.contrib.admin',
