@@ -2,6 +2,7 @@ from django.utils import timezone
 from .max_notify import send_max_lead
 from .models import Lead, Ticket, Partner, Review, Post
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth import login
@@ -20,12 +21,16 @@ def index(request):
                 rating = 5
             if name and text:
                 Review.objects.create(name=name, text=text, rating=rating, is_published=False)
+                if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+                    return JsonResponse({"ok": True})
                 return redirect('/?review_sent=1#reviews')
         else:
             name = request.POST.get('name', '').strip()
             phone = request.POST.get('phone', '').strip()
             if name and phone:
                 Lead.objects.create(name=name, phone=phone); send_max_lead(name, phone)
+                if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+                    return JsonResponse({"ok": True})
                 return redirect('/?success=1')
 
     reviews = Review.objects.filter(is_published=True).order_by('-created_at')
