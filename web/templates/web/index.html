@@ -232,9 +232,49 @@ function setPlan(p){
 const qp=new URLSearchParams(location.search).get('plan');
 if(qp==='start')setPlan('Пакет «Старт»');
 if(qp==='comfort')setPlan('Пакет «Комфорт»');
-document.querySelector('#contact form').addEventListener('submit',function(){
-    if(selPlan){const n=this.querySelector('input[name="name"]');if(n&&!n.value.includes('['))n.value+=' ['+selPlan+']';}
+async function ajaxSubmit(form, okText, beforeSend){
+    if(beforeSend) beforeSend();
+    const btn=form.querySelector('button[type="submit"]');
+    const origText=btn?btn.textContent:'';
+    if(btn){btn.disabled=true;btn.textContent='Отправка...';}
+    try{
+        const resp=await fetch(form.getAttribute('action')||window.location.pathname,{
+            method:'POST',
+            body:new FormData(form),
+            headers:{'X-Requested-With':'XMLHttpRequest'}
+        });
+        if(resp.ok){
+            form.reset();
+            let box=form.parentElement.querySelector('.ajax-ok-msg');
+            if(!box){
+                box=document.createElement('div');
+                box.className='ajax-ok-msg';
+                box.style.cssText='margin-top:1rem;padding:.9rem 1.1rem;border-radius:14px;background:rgba(16,185,129,.14);border:1px solid #10b981;color:#6ee7b7;font-weight:600;text-align:center';
+                form.after(box);
+            }
+            box.textContent=okText;
+        }else{
+            form.submit();
+        }
+    }catch(err){
+        form.submit();
+    }finally{
+        if(btn){btn.disabled=false;btn.textContent=origText;}
+    }
+}
+document.querySelector('#contact form').addEventListener('submit',function(e){
+    e.preventDefault();
+    ajaxSubmit(this,'Ваша заявка принята! Я свяжусь с вами в ближайшее время.',()=>{
+        if(selPlan){const n=this.querySelector('input[name="name"]');if(n&&!n.value.includes('['))n.value+=' ['+selPlan+']';}
+    });
 });
+const revForm=document.querySelector('input[name="form_type"][value="review"]')?.closest('form');
+if(revForm){
+    revForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        ajaxSubmit(this,'Спасибо! Ваш отзыв отправлен на модерацию.');
+    });
+}
 if(window.history.replaceState&&(location.search.includes('success')||location.search.includes('review_sent')))window.history.replaceState(null,null,window.location.pathname);
 </script>
 <div id="cookie-bar" style="display:none;position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:calc(100% - 2rem);max-width:760px;background:#0f172a;border:1px solid var(--accent);border-radius:16px;padding:.9rem 1.2rem;z-index:999;box-shadow:0 12px 35px rgba(0,0,0,.6);align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
