@@ -2,7 +2,7 @@ from django.utils import timezone
 from .max_notify import send_max_lead
 from .models import Lead, Ticket, Partner, Review, Post
 from django.shortcuts import render, redirect, get_object_or_404
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth import login
@@ -217,3 +217,39 @@ def privacy_policy(request):
 
 def public_offer(request):
     return render(request, 'web/offer.html')
+
+
+def robots_txt(request):
+    domain = "https://danisystems.top"
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        "Disallow: /cabinet/",
+        "Disallow: /partner/",
+        "Disallow: /manage/",
+        "Disallow: /login/",
+        "Disallow: /logout/",
+        f"Sitemap: {domain}/sitemap.xml",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+def sitemap_xml(request):
+    base = "https://danisystems.top"
+    static_urls = [
+        (f"{base}/", "1.0", "daily"),
+        (f"{base}/blog/", "0.9", "daily"),
+        (f"{base}/register/", "0.8", "weekly"),
+        (f"{base}/register/partner/", "0.7", "weekly"),
+        (f"{base}/offer/", "0.5", "monthly"),
+        (f"{base}/privacy/", "0.5", "monthly"),
+    ]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://sitemaps.org">']
+    for loc, prio, freq in static_urls:
+        xml.append(f"  <url><loc>{loc}</loc><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
+    for post in Post.objects.filter(is_published=True).order_by("-created_at"):
+        lastmod = post.created_at.strftime("%Y-%m-%d")
+        xml.append(f"  <url><loc>{base}/blog/{post.id}/</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
+    xml.append("</urlset>")
+    return HttpResponse("\n".join(xml) + "\n", content_type="application/xml; charset=utf-8")
