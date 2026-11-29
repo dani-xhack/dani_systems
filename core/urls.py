@@ -5,7 +5,7 @@ from django.contrib.auth import logout
 from django.shortcuts import redirect
 from django.utils.safestring import mark_safe
 
-admin.site.site_url = '/manage/'
+admin.site.site_url = '/'
 admin.site.site_header = mark_safe(
     'Dani Systems | '
     '<a href="/register/" target="_blank" style="color:#38bdf8;font-size:13px;margin-left:12px;">\U0001f517 Регистрация клиента</a> '
