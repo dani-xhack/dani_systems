@@ -144,6 +144,27 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 </details>
 </section>
 
+{% if latest_posts %}
+<section id="latest-blog" style="margin:3rem auto;max-width:1000px">
+<h2>Полезные статьи по АУСН и 1С:Фреш</h2>
+<div class="pill-grid">
+{% for post in latest_posts %}
+<article class="service-card" style="margin:0;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<div>
+<span style="font-size:.78rem;color:var(--accent)">{{ post.created_at|date:"d.m.Y" }}</span>
+<h3 style="margin:.4rem 0 .6rem;font-size:1.05rem;line-height:1.35"><a href="/blog/{{ post.id }}/" style="color:var(--text-main);text-decoration:none">{{ post.title }}</a></h3>
+<p style="font-size:.88rem;color:var(--text-muted);line-height:1.5;margin:0">{{ post.meta_description|default:post.text|truncatechars:130 }}</p>
+</div>
+<a href="/blog/{{ post.id }}/" style="display:inline-block;margin-top:1rem;color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none">Читать статью →</a>
+</article>
+{% endfor %}
+</div>
+<div style="margin-top:1.4rem;text-align:center">
+<a href="/blog/" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">Все статьи блога</a>
+</div>
+</section>
+{% endif %}
+
 <section id="reviews" class="reviews" style="margin-top:3rem">
 <h2>Отзывы клиентов</h2>
 {% if request.GET.review_sent %}

@@ -34,7 +34,8 @@ def index(request):
                 return redirect('/?success=1')
 
     reviews = Review.objects.filter(is_published=True).order_by('-created_at')
-    return render(request, 'web/index.html', {'reviews': reviews})
+    latest_posts = Post.objects.filter(is_published=True).order_by('-created_at')[:3]
+    return render(request, 'web/index.html', {'reviews': reviews, 'latest_posts': latest_posts})
 
 def register_user(request, role='client'):
     error = None
