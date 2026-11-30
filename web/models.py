@@ -116,3 +116,22 @@ class HexJoke(Joke):
         proxy = True
         verbose_name = "Анекдот (HEX)"
         verbose_name_plural = "Анекдоты (HEX)"
+
+
+class RecommendedService(models.Model):
+    title = models.CharField(max_length=150, verbose_name="Название сервиса")
+    category = models.CharField(max_length=80, blank=True, verbose_name="Категория (например: Банк для АУСН, ЭДО, Хостинг)")
+    description = models.TextField(verbose_name="Чем полезен сервис (кратко)")
+    bonus = models.CharField(max_length=150, blank=True, verbose_name="Бонус / промокод по ссылке", help_text="Например: Бесплатное обслуживание или 30 дней теста")
+    url = models.URLField(verbose_name="Партнёрская ссылка")
+    erid = models.CharField(max_length=100, blank=True, verbose_name="Маркировка рекламы (erid, если требуется по 38-ФЗ)")
+    order = models.PositiveIntegerField(default=10, verbose_name="Порядок вывода")
+    is_published = models.BooleanField(default=True, verbose_name="Показывать на сайте")
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Рекомендуемый сервис"
+        verbose_name_plural = "Рекомендуемые сервисы"

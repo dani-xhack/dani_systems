@@ -7,6 +7,7 @@ urlpatterns = [
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
     path('blog/', views.blog_list, name='blog_list'),
     path('blog/<int:post_id>/', views.blog_detail, name='blog_detail'),
+    path('recommended/', views.recommended, name='recommended'),
     path('privacy/', views.privacy_policy, name='privacy'),
     path('offer/', views.public_offer, name='offer'),
     path('register/', views.register_user, {'role': 'client'}, name='register_client'),

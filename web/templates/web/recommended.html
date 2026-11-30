@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Я рекомендую эти сервисы — Dani Systems</title>
+<meta name="description" content="Проверенные сервисы для ИП и малого бизнеса на АУСН: расчётный счёт в Т-Банке, облачная 1С:Фреш, ЭДО и инструменты для работы.">
+<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+</head>
+<body>
+<header style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:none;padding:.65rem 2rem;margin:0;min-height:auto;box-sizing:border-box;flex-wrap:wrap;gap:.8rem">
+<div class="logo" style="margin:0;font-size:1.35rem;line-height:1"><a href="/" style="color:inherit;text-decoration:none">Dani Systems</a></div>
+<nav style="display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap">
+<a href="/" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Главная</a>
+<a href="{% url 'blog_list' %}" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Блог</a>
+<a href="{% url 'recommended' %}" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem">Рекомендую</a>
+<a href="https://max.ru" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem">Написать в MAX</a>
+</nav>
+</header>
+
+<div class="site-wrapper" style="max-width:960px;margin:2.5rem auto;padding:0 1.2rem">
+<div style="text-align:center;margin-bottom:2.2rem">
+<span style="display:inline-block;padding:.3rem .85rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.8rem;font-weight:600;margin-bottom:.8rem">Личная подборка для бизнеса и ИП</span>
+<h1 style="margin:0 0 .7rem">Я рекомендую эти сервисы</h1>
+<p style="color:var(--text-muted);max-width:650px;margin:0 auto;line-height:1.55">Инструменты, которыми пользуюсь сам и которые подключаю своим клиентам на АУСН. Часть ссылок является партнёрскими — по ним вы часто получаете стартовые бонусы, а мне это помогает развивать проект.</p>
+</div>
+
+{% if services %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem">
+{% for item in services %}
+<article class="service-card" style="margin:0;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<div>
+{% if item.category %}<span style="display:inline-block;font-size:.75rem;color:var(--accent);border:1px solid rgba(0,210,255,.35);padding:.18rem .55rem;border-radius:12px;margin-bottom:.5rem">{{ item.category }}</span>{% endif %}
+<h2 style="margin:.2rem 0 .6rem;font-size:1.15rem">{{ item.title }}</h2>
+<p style="font-size:.9rem;color:var(--text-muted);line-height:1.5;margin:0 0 .8rem">{{ item.description }}</p>
+{% if item.bonus %}<div style="background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.25);border-radius:10px;padding:.55rem .8rem;font-size:.84rem;color:var(--accent);margin-bottom:.8rem">🎁 {{ item.bonus }}</div>{% endif %}
+</div>
+<div>
+<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer sponsored" class="btn" style="display:block;text-align:center;margin:0">Перейти на сайт →</a>
+{% if item.erid %}<div style="font-size:.7rem;color:var(--text-muted);opacity:.75;margin-top:.45rem;text-align:right">Реклама · erid: {{ item.erid }}</div>{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="service-card" style="text-align:center;padding:2rem">
+<p style="color:var(--text-muted);margin:0">Раздел наполняется — скоро здесь появятся проверенные сервисы для ИП на АУСН и работы в 1С:Фреш.</p>
+</div>
+{% endif %}
+
+<footer style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--glass-border);text-align:center;font-size:.85rem;color:var(--text-muted)">
+<a href="/" style="color:var(--accent);text-decoration:none">← Вернуться на главную Dani Systems</a>
+</footer>
+</div>
+</body>
+</html>

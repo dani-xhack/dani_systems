@@ -1,7 +1,7 @@
 import re
 from django.contrib import admin
 from django.shortcuts import redirect
-from .models import Partner, Post, Review, Ticket, Joke, HexJoke, Lead
+from .models import RecommendedService, Partner, Post, Review, Ticket, Joke, HexJoke, Lead
 
 @admin.register(Lead)
 class LeadAdmin(admin.ModelAdmin):
@@ -75,3 +75,10 @@ class HexJokeAdmin(admin.ModelAdmin):
             hex_str = ' '.join(f'{x:02x}' for x in b)
         obj.text = '[HEX]' + hex_str
         super().save_model(request, obj, form, change)
+
+
+@admin.register(RecommendedService)
+class RecommendedServiceAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "bonus", "order", "is_published")
+    list_editable = ("order", "is_published")
+    search_fields = ("title", "description", "category")

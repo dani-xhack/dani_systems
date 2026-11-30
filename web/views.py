@@ -1,12 +1,12 @@
 from django.utils import timezone
 from .max_notify import send_max_lead
-from .models import Lead, Ticket, Partner, Review, Post
+from .models import RecommendedService, Lead, Ticket, Partner, Review, Post
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth import login
-from .models import Lead, Ticket, Partner, Review
+from .models import RecommendedService, Lead, Ticket, Partner, Review
 from .forms import TicketForm
 
 def index(request):
@@ -241,6 +241,7 @@ def sitemap_xml(request):
     static_urls = [
         (f"{base}/", "1.0", "daily"),
         (f"{base}/blog/", "0.9", "daily"),
+        (f"{base}/recommended/", "0.7", "weekly"),
         (f"{base}/register/", "0.8", "weekly"),
         (f"{base}/register/partner/", "0.7", "weekly"),
         (f"{base}/offer/", "0.5", "monthly"),
@@ -254,3 +255,8 @@ def sitemap_xml(request):
         xml.append(f"  <url><loc>{base}/blog/{post.id}/</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
     xml.append("</urlset>")
     return HttpResponse("\n".join(xml) + "\n", content_type="application/xml; charset=utf-8")
+
+
+def recommended(request):
+    services = RecommendedService.objects.filter(is_published=True).order_by("order", "id")
+    return render(request, "web/recommended.html", {"services": services})
