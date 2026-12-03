@@ -247,7 +247,7 @@ def sitemap_xml(request):
         (f"{base}/offer/", "0.5", "monthly"),
         (f"{base}/privacy/", "0.5", "monthly"),
     ]
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://sitemaps.org">']
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, prio, freq in static_urls:
         xml.append(f"  <url><loc>{loc}</loc><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
     for post in Post.objects.filter(is_published=True).order_by("-created_at"):
