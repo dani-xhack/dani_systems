@@ -1,3 +1,4 @@
+from django.http import HttpResponse
 from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
@@ -17,6 +18,7 @@ def custom_logout(request):
     return redirect('/login/')
 
 urlpatterns = [
+    path('yandex_16a5a184e564aa33.html', lambda r: HttpResponse('<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: 16a5a184e564aa33</body>\n</html>', content_type='text/html; charset=utf-8')),
     path('admin/', admin.site.urls),
     path('login/', auth_views.LoginView.as_view(template_name='web/login.html'), name='login'),
     path('logout/', custom_logout, name='logout'),
