@@ -29,11 +29,12 @@ class SecurityHeadersMiddleware:
         if not request.path.startswith('/admin/'):
             response['Content-Security-Policy'] = (
                 "default-src 'self'; "
-                "script-src 'self' 'unsafe-inline'; "
+                "script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; "
                 "style-src 'self' 'unsafe-inline' https://googleapis.com; "
                 "font-src 'self' https://gstatic.com data:; "
                 "img-src 'self' data: https:; "
-                "connect-src 'self'; "
+                "connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://https://yandex.com; "
+                "frame-src 'self' https://mc.yandex.ru https://mc.yandex.com; "
                 "object-src 'none'; "
                 "base-uri 'self'; "
                 "form-action 'self'; "
