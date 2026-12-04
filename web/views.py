@@ -242,8 +242,7 @@ def sitemap_xml(request):
         (f"{base}/", "1.0", "daily"),
         (f"{base}/blog/", "0.9", "daily"),
         (f"{base}/recommended/", "0.7", "weekly"),
-        (f"{base}/register/", "0.8", "weekly"),
-        (f"{base}/register/partner/", "0.7", "weekly"),
+        (f"{base}/teleport/", "0.8", "daily"),
         (f"{base}/offer/", "0.5", "monthly"),
         (f"{base}/privacy/", "0.5", "monthly"),
     ]
