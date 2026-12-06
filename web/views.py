@@ -122,11 +122,58 @@ def cabinet(request):
                 return redirect('cabinet')
     return render(request, 'web/cabinet.html', {'tickets': Ticket.objects.filter(user=request.user).order_by('-created_at'), 'form': form, 'profile': profile, 'invoices': Invoice.objects.filter(user=request.user).order_by('-created_at')})
 
+def _num_to_rub_words(n):
+    u1 = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять']
+    u2 = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять']
+    teens = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать']
+    tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто']
+    hund = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот']
+    def morph(val, forms):
+        if 11 <= val % 100 <= 19: return forms[2]
+        r = val % 10
+        return forms[0] if r == 1 else (forms[1] if 2 <= r <= 4 else forms[2])
+    def triad(val, fem=False):
+        res = []
+        if val >= 100: res.append(hund[val // 100]); val %= 100
+        if 10 <= val <= 19: res.append(teens[val - 10])
+        else:
+            if val >= 20: res.append(tens[val // 10]); val %= 10
+            if val > 0: res.append((u2 if fem else u1)[val])
+        return res
+    if n == 0:
+        return "Ноль рублей 00 копеек"
+    parts = []
+    th, rem = divmod(n, 1000)
+    if th > 0:
+        parts.extend(triad(th, fem=True))
+        parts.append(morph(th, ('тысяча', 'тысячи', 'тысяч')))
+    if rem > 0:
+        parts.extend(triad(rem, fem=False))
+    parts.append(morph(n, ('рубль', 'рубля', 'рублей')))
+    s = " ".join(parts) + " 00 копеек"
+    return s[0].upper() + s[1:]
+
 @login_required
 def invoice_print(request, invoice_id):
     inv = get_object_or_404(Invoice, id=invoice_id, user=request.user)
     profile, _ = ClientProfile.objects.get_or_create(user=request.user)
-    return render(request, 'web/invoice_print.html', {'inv': inv, 'profile': profile, 'items': [x for x in inv.items_text.splitlines() if x.strip()]})
+    rows = []
+    for line in inv.items_text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if " — " in line:
+            name, price_str = line.rsplit(" — ", 1)
+            price_clean = price_str.replace("₽", "").strip() + " руб."
+        else:
+            name, price_clean = line, "—"
+        rows.append({'name': name, 'price': price_clean})
+    return render(request, 'web/invoice_print.html', {
+        'inv': inv,
+        'profile': profile,
+        'rows': rows,
+        'amount_words': _num_to_rub_words(inv.total_amount),
+    })
 
 @login_required
 def partner_cabinet(request):
