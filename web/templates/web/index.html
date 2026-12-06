@@ -363,7 +363,7 @@ async function ajaxSubmit(form, okText, beforeSend){
 }
 document.querySelector('#contact form').addEventListener('submit',function(e){
     e.preventDefault();
-    ajaxSubmit(this,'Ваша заявка принята! Я свяжусь с вами в ближайшее время.',()=>{
+    ajaxSubmit(this,'Ваша заявка принята! Я свяжусь с вами в ближайшее время.',()=>{if(typeof ym==='function')ym(114886431,'reachGoal','lead_submit');
         if(selPlan){const n=this.querySelector('input[name="name"]');if(n&&!n.value.includes('['))n.value+=' ['+selPlan+']';}
     });
 });
@@ -414,7 +414,7 @@ function updCalc(){
   document.getElementById('c-total').textContent=total.toLocaleString('ru-RU')+' ₽';
   calcSummary=`Калькулятор: ${licTxt}; Услуги: ${srvTxt}; Итого: ${total.toLocaleString('ru-RU')} ₽`;
 }
-function applyCalc(){updCalc();setPlan(calcSummary);}
+function applyCalc(){updCalc();setPlan(calcSummary);if(typeof ym==='function')ym(114886431,'reachGoal','calc_apply');}
 document.addEventListener('DOMContentLoaded',updCalc);
 </script>
 <div id="cookie-bar" style="display:none;position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:calc(100% - 2rem);max-width:760px;background:#0f172a;border:1px solid var(--accent);border-radius:16px;padding:.9rem 1.2rem;z-index:999;box-shadow:0 12px 35px rgba(0,0,0,.6);align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
