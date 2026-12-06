@@ -80,7 +80,13 @@ select.da option{background:#0f172a;color:#fff}
         <label><input type="checkbox" name="srv_comfort" value="1"> Пакет «Комфорт» (7 500 ₽)</label>
         <label><input type="checkbox" name="srv_bank" value="1"> Обмен с банком (2 500 ₽)</label>
       </div>
-      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem">Приобрести →</button>
+      <div style="margin:.8rem 0;padding:.85rem 1rem;border-radius:10px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem">
+        <div>
+          <div id="cab-desc" style="font-size:.82rem;color:var(--text-muted);line-height:1.4"></div>
+          <div style="font-size:1.15rem;font-weight:700;color:var(--accent);margin-top:.2rem">Итого к оплате: <span id="cab-sum">22 600 ₽</span></div>
+        </div>
+        <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Приобрести →</button>
+      </div>
     </form>
   </details>
 
@@ -187,6 +193,37 @@ if(!hadBox&&doc.getElementById('detail-box')){location.reload();return;}
 if(id){const nr=document.querySelector(`.tr[data-id="${id}"]`);if(nr)sel(nr);}
 }}catch(e){}
 },10000);
+
+const FP={base:{6:9500,12:18100},prof:{1:7751,3:16755,6:30259,12:57000},sess:{1:1680,3:3360,6:6300,12:12180}};
+function updCabCalc(){
+  const f=document.querySelector('input[name="action"][value="invoice"]')?.closest('form');
+  if(!f)return;
+  const tr=f.tariff.value, mo=f.months, se=+f.sessions.value;
+  Array.from(mo.options).forEach(o=>{
+    const v=+o.value;
+    o.disabled=(tr==='base'&&(v===1||v===3))||(tr==='trial'&&v!==1)||(tr==='none');
+  });
+  if(tr==='base'&&(mo.value==='1'||mo.value==='3'))mo.value='12';
+  if(tr==='trial')mo.value='1';
+  const m=+mo.value;
+  let lic=0, ltxt='Без подписки 1С:Фреш';
+  if(tr==='trial')ltxt='Тест 1С:Фреш 30 дней (0 ₽)';
+  else if(tr==='base'){lic=FP.base[m];ltxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr==='prof'){lic=FP.prof[m];ltxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  let sc=0;
+  if(se>0&&(tr==='base'||tr==='prof')){sc=se*FP.sess[m];ltxt+=` + ${se} сеанс. (${sc.toLocaleString('ru-RU')} ₽)`;}
+  let srv=0, sl=[];
+  if(f.srv_start.checked){srv+=4500;sl.push('«Старт» 4 500 ₽');}
+  if(f.srv_comfort.checked){srv+=7500;sl.push('«Комфорт» 7 500 ₽');}
+  if(f.srv_bank.checked){srv+=2500;sl.push('Обмен с банком 2 500 ₽');}
+  document.getElementById('cab-desc').innerHTML=`Подписка: <b>${ltxt}</b><br>Услуги: <b>${sl.length?sl.join(', '):'Нет'}</b>`;
+  document.getElementById('cab-sum').textContent=(lic+sc+srv).toLocaleString('ru-RU')+' ₽';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const f=document.querySelector('input[name="action"][value="invoice"]')?.closest('form');
+  if(f){f.addEventListener('change',updCabCalc);updCabCalc();}
+});
+
 </script>
 </body></html>
 
