@@ -52,7 +52,7 @@ select.da option{background:#0f172a;color:#fff}
   </details>
 
   <details open style="background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
-    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Сформировать единый Счёт на оплату (1С:Фреш + услуги)</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Оформить подписку 1С:Фреш и услуги</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="invoice">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
@@ -80,7 +80,7 @@ select.da option{background:#0f172a;color:#fff}
         <label><input type="checkbox" name="srv_comfort" value="1"> Пакет «Комфорт» (7 500 ₽)</label>
         <label><input type="checkbox" name="srv_bank" value="1"> Обмен с банком (2 500 ₽)</label>
       </div>
-      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem">Выставить Счёт →</button>
+      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem">Приобрести →</button>
     </form>
   </details>
 
