@@ -89,7 +89,6 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 <li>Регистрация и настройка рабочей базы в 1С:Фреш</li>
 <li>Перенос текущей базы и справочников без потери данных</li>
 <li>Настройка прав доступа пользователей</li>
-<li>1 месяц стартовых консультаций</li>
 </ul>
 </div>
 <a href="?plan=start#contact" class="btn" style="margin-top:1rem" onclick="setPlan('Пакет «Старт»')">Заказать «Старт»</a>
@@ -122,6 +121,67 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 <div class="service-card" style="max-width:780px;margin:1rem auto 0;padding:1.1rem 1.5rem;text-align:left;border-color:rgba(0,210,255,.35)">
 <strong style="color:var(--accent);font-size:1rem">Лицензия (подписка) на облако 1С:Фреш оформляется отдельно</strong>
 <p style="font-size:.88rem;color:var(--text-muted);margin:.35rem 0 0;line-height:1.5">Стоимость подписки 1С:Фреш не входит в пакеты услуг «Старт» и «Комфорт». Как официальный партнёр я подключаю подписку по тарифам 1С: <b>«Базовый»</b> (на 6 или 12 месяцев) и <b>«ПРОФ»</b> (на 1, 3, 6 или 12 месяцев; для новых клиентов — <b>30 дней бесплатно</b>). Оплатить подписку и мои услуги можно <b>одним платежом по единому Счёту</b> с закрытием по <b>УПД</b> (отдельными строками).</p>
+</div>
+
+<div id="calc" class="service-card" style="max-width:780px;margin:2rem auto 0;padding:1.6rem 1.8rem;text-align:left;border-color:var(--accent)">
+  <h3 style="margin-top:0;color:var(--accent);font-size:1.25rem">Калькулятор подписки 1С:Фреш и сопровождения</h3>
+  <p style="font-size:.88rem;color:var(--text-muted);margin:.2rem 0 1.2rem">Соберите конфигурацию под ваш бизнес — расчёт пойдёт в единый Счёт с закрытием по УПД.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
+    <div>
+      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Тариф облака 1С:Фреш</label>
+      <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+        <option value="none">Без подписки (уже есть 1С:Фреш)</option>
+        <option value="trial">Тест-драйв 30 дней — Бесплатно (новые клиенты)</option>
+        <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса)</option>
+        <option value="prof">Тариф «ПРОФ» (до 10 баз, 5 сеансов, 1С-Отчётность)</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Срок подписки 1С:Фреш</label>
+      <select id="c-months" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+        <option value="1">1 месяц</option>
+        <option value="3">3 месяца</option>
+        <option value="6">6 месяцев</option>
+        <option value="12" selected>12 месяцев</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Доп. сеансы (рабочие места)</label>
+      <select id="c-sessions" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+        <option value="0" selected>Не требуется (включено в тариф)</option>
+        <option value="1">+1 доп. сеанс</option>
+        <option value="2">+2 доп. сеанса</option>
+        <option value="3">+3 доп. сеанса</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--glass-border);display:flex;flex-direction:column;gap:.55rem">
+    <span style="font-size:.82rem;color:var(--text-muted)">Услуги Dani Systems (отдельной строкой в Счёте):</span>
+    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
+      <input type="checkbox" id="c-start" checked onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
+      <span>Пакет «Старт» — подключение, перенос базы и настройка АУСН (разово) — <b>4 500 ₽</b></span>
+    </label>
+    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
+      <input type="checkbox" id="c-comfort" onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
+      <span>Пакет «Комфорт» — 5 часов (300 мин) поддержки на 1 месяц — <b>7 500 ₽</b></span>
+    </label>
+    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
+      <input type="checkbox" id="c-bank" onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
+      <span>Настройка обмена с банком (ДиректБанк / выписки АУСН, разово) — <b>2 500 ₽</b></span>
+    </label>
+  </div>
+
+  <div style="margin-top:1.2rem;padding:1rem 1.2rem;border-radius:12px;background:rgba(0,210,255,.07);border:1px solid rgba(0,210,255,.28);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div id="c-breakdown" style="font-size:.84rem;color:var(--text-muted);line-height:1.45"></div>
+      <div style="font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:.25rem">Итого по счёту: <span id="c-total">22 600 ₽</span></div>
+    </div>
+    <a href="#contact" class="btn" style="margin:0" onclick="applyCalc()">Оформить расчёт</a>
+  </div>
 </div>
 </section>
 <section style="margin:3rem auto;max-width:1000px">
@@ -315,6 +375,47 @@ if(revForm){
     });
 }
 if(window.history.replaceState&&(location.search.includes('success')||location.search.includes('review_sent')))window.history.replaceState(null,null,window.location.pathname);
+
+const FRESH_PRICES={
+  base:{6:9500,12:18100},
+  prof:{1:7751,3:16755,6:30259,12:57000},
+  sess:{1:1680,3:3360,6:6300,12:12180}
+};
+let calcSummary='';
+function updCalc(){
+  const tr=document.getElementById('c-tariff');
+  const mo=document.getElementById('c-months');
+  const se=document.getElementById('c-sessions');
+  if(!tr)return;
+  Array.from(mo.options).forEach(o=>{
+    const v=+o.value;
+    o.disabled=(tr.value==='base'&&(v===1||v===3))||(tr.value==='trial'&&v!==1)||(tr.value==='none');
+  });
+  if(tr.value==='base'&&(mo.value==='1'||mo.value==='3'))mo.value='12';
+  if(tr.value==='trial')mo.value='1';
+  const m=+mo.value;
+  let lic=0,licTxt='Без подписки 1С:Фреш';
+  if(tr.value==='trial'){licTxt='Тест 1С:Фреш 30 дней (0 ₽)';}
+  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  const sc=+se.value;
+  let sCost=0;
+  if(sc>0&&tr.value!=='none'&&tr.value!=='trial'){
+    sCost=sc*FRESH_PRICES.sess[m];
+    licTxt+=` + ${sc} сеанс. (${sCost.toLocaleString('ru-RU')} ₽)`;
+  }
+  let srv=0,srvList=[];
+  if(document.getElementById('c-start').checked){srv+=4500;srvList.push('«Старт» 4 500 ₽');}
+  if(document.getElementById('c-comfort').checked){srv+=7500;srvList.push('«Комфорт» 7 500 ₽');}
+  if(document.getElementById('c-bank').checked){srv+=2500;srvList.push('Обмен с банком 2 500 ₽');}
+  const total=lic+sCost+srv;
+  const srvTxt=srvList.length?srvList.join(', '):'Без доп. услуг';
+  document.getElementById('c-breakdown').innerHTML=`Подписка: <b>${licTxt}</b><br>Услуги: <b>${srvTxt}</b>`;
+  document.getElementById('c-total').textContent=total.toLocaleString('ru-RU')+' ₽';
+  calcSummary=`Калькулятор: ${licTxt}; Услуги: ${srvTxt}; Итого: ${total.toLocaleString('ru-RU')} ₽`;
+}
+function applyCalc(){updCalc();setPlan(calcSummary);}
+document.addEventListener('DOMContentLoaded',updCalc);
 </script>
 <div id="cookie-bar" style="display:none;position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:calc(100% - 2rem);max-width:760px;background:#0f172a;border:1px solid var(--accent);border-radius:16px;padding:.9rem 1.2rem;z-index:999;box-shadow:0 12px 35px rgba(0,0,0,.6);align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
 <span style="font-size:.84rem;color:var(--text-muted);line-height:1.4;flex:1;min-width:220px">Мы используем технические файлы cookie для работы личного кабинета и защиты форм. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="/privacy/" style="color:var(--accent)">Политикой обработки ПДн</a>.</span>
