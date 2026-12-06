@@ -101,7 +101,7 @@ def cabinet(request):
                 total += sc
                 lines.append(f"Доп. сеансы 1С:Фреш ({se} шт., {mo} мес.) — {sc} ₽")
             if request.POST.get('srv_start'):
-                total += 4500; lines.append("Пакет «Старт» (подключение и настройка АУСН, разово) — 4 500 ₽")
+                total += 4500; lines.append("Пакет «Старт» (подключение и настройка учёта в 1С:Фреш, разово) — 4 500 ₽")
             if request.POST.get('srv_comfort'):
                 total += 7500; lines.append("Пакет «Комфорт» (5 часов / 300 мин на 1 мес.) — 7 500 ₽")
             if request.POST.get('srv_bank'):
