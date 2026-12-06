@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><title>Счёт № {{ inv.number }}</title>
+<style>
+body{font-family:Arial,sans-serif;color:#111;background:#f4f6f9;margin:0;padding:20px}
+.sheet{max-width:800px;margin:0 auto;background:#fff;padding:28px 34px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px}
+td,th{border:1px solid #222;padding:6px 8px}th{background:#f0f3f7;text-align:left}
+.no-print{max-width:800px;margin:0 auto 12px;display:flex;justify-content:space-between}
+.btn{padding:8px 14px;border-radius:6px;border:none;cursor:pointer;font-size:14px;text-decoration:none;font-weight:600;background:#0284c7;color:#fff}
+@media print{.no-print{display:none}body{background:#fff;padding:0}.sheet{padding:0}}
+</style>
+</head>
+<body>
+<div class="no-print"><a href="/cabinet/" class="btn" style="background:#e2e8f0;color:#111">← В кабинет</a><button onclick="window.print()" class="btn">Распечатать / PDF</button></div>
+<div class="sheet">
+<p style="font-size:11px;color:#555">Оплата данного счёта означает согласие с публичной офертой (https://danisystems.top). Безналичный расчёт между ИП/ООО без ККТ (п. 9 ст. 2 54-ФЗ).</p>
+<table>
+<tr><td colspan="2" rowspan="2">АО «ТБанк» г. Москва<br><small>Банк получателя</small></td><td>БИК</td><td>044525974</td></tr>
+<tr><td>Сч. №</td><td>30101810145250000974</td></tr>
+<tr><td>ИНН 270602397120</td><td>КПП —</td><td rowspan="2">Сч. №</td><td rowspan="2">40802810600010357984</td></tr>
+<tr><td colspan="2">ИП Заксор Даниил Владимирович<br><small>Получатель</small></td></tr>
+</table>
+<h2 style="font-size:17px;border-bottom:2px solid #111;padding-bottom:5px">Счёт на оплату № {{ inv.number }} от {{ inv.created_at|date:"d.m.Y" }} г.</h2>
+<p style="font-size:13px"><b>Поставщик:</b> ИП Заксор Даниил Владимирович, ИНН 270602397120, ОГРНИП 326344300151828<br>
+<b>Покупатель:</b> {{ profile.company_name|default:inv.user.username }}{% if profile.inn %}, ИНН {{ profile.inn }}{% endif %}{% if profile.kpp %}, КПП {{ profile.kpp }}{% endif %}{% if inv.user.first_name %}, тел. {{ inv.user.first_name }}{% endif %}</p>
+<table><thead><tr><th style="width:35px">№</th><th>Наименование</th><th style="width:60px">Кол-во</th></tr></thead>
+<tbody>{% for x in items %}<tr><td>{{ forloop.counter }}</td><td>{{ x }}</td><td>1</td></tr>{% endfor %}</tbody></table>
+<p style="text-align:right;font-size:15px"><b>Итого к оплате: {{ inv.total_amount }} руб. 00 коп.</b><br><small>Без НДС (АУСН). Закрытие по УПД.</small></p>
+<p style="margin-top:24px;font-size:13px">ИП ___________________ / Заксор Д. В. / &nbsp;&nbsp;&nbsp; Статус: <b>{{ inv.get_status_display }}</b></p>
+</div></body></html>

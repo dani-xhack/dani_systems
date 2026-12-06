@@ -13,6 +13,7 @@ urlpatterns = [
     path('register/', views.register_user, {'role': 'client'}, name='register_client'),
     path('register/partner/', views.register_user, {'role': 'partner'}, name='register_partner'),
     path('cabinet/', views.cabinet, name='cabinet'),
+    path('cabinet/invoice/<int:invoice_id>/', views.invoice_print, name='invoice_print'),
     path('partner/', views.partner_cabinet, name='partner_cabinet'),
     path('partner/take/<int:ticket_id>/', views.take_ticket, name='take_ticket'),
     path('partner/drop/<int:ticket_id>/', views.drop_ticket, name='drop_ticket'),

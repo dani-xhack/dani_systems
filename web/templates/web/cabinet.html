@@ -23,6 +23,90 @@ select.da option{background:#0f172a;color:#fff}
 <a href="{% url 'logout' %}" class="btn" style="padding:.5rem 1.2rem;font-size:.9rem">Выйти</a>
 </div>
 
+
+<div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+    <div>
+      <h3 style="margin:0 0 .3rem;color:var(--accent)">Подписка 1С:Фреш: {{ profile.get_fresh_tariff_display }}</h3>
+      <p style="margin:0;font-size:.88rem;color:var(--text-muted)">
+        Сеансов: <b>{{ profile.fresh_sessions }}</b> &bull;
+        Действует до: <b>{% if profile.fresh_expires_at %}{{ profile.fresh_expires_at|date:"d.m.Y" }}{% else %}ожидает активации{% endif %}</b>
+      </p>
+    </div>
+    {% if profile.fresh_tariff != 'none' %}
+    <a href="{{ profile.fresh_url }}" target="_blank" class="btn" style="padding:.5rem 1.1rem;font-size:.88rem;margin:0">Войти в базу 1С:Фреш →</a>
+    {% endif %}
+  </div>
+
+  <details style="margin-bottom:1rem;background:rgba(0,0,0,.2);padding:.8rem 1rem;border-radius:12px">
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem">Реквизиты ИП / ООО для счетов и УПД {% if profile.inn %}(ИНН {{ profile.inn }}){% else %}(заполните для счёта){% endif %}</summary>
+    <form method="POST" style="margin-top:.8rem">{% csrf_token %}
+      <input type="hidden" name="action" value="profile">
+      <input type="text" name="company_name" value="{{ profile.company_name }}" placeholder="ИП Иванов Иван Иванович или ООО «Ромашка»" class="da">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+        <input type="text" name="inn" value="{{ profile.inn }}" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
+        <input type="text" name="kpp" value="{{ profile.kpp }}" placeholder="КПП (только для ООО)" class="da" style="margin-bottom:0">
+      </div>
+      <button type="submit" class="btn" style="margin-top:.8rem;padding:.5rem 1.2rem;font-size:.88rem">Сохранить реквизиты</button>
+    </form>
+  </details>
+
+  <details open style="background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Сформировать единый Счёт на оплату (1С:Фреш + услуги)</summary>
+    <form method="POST" style="margin-top:.8rem">{% csrf_token %}
+      <input type="hidden" name="action" value="invoice">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
+        <select name="tariff" class="da" style="margin-bottom:0">
+          <option value="base">1С:Фреш «Базовый» (6/12 мес.)</option>
+          <option value="prof">1С:Фреш «ПРОФ» (1/3/6/12 мес.)</option>
+          <option value="trial">Тест-драйв 30 дней (0 ₽)</option>
+          <option value="none">Без подписки 1С:Фреш</option>
+        </select>
+        <select name="months" class="da" style="margin-bottom:0">
+          <option value="1">1 месяц</option>
+          <option value="3">3 месяца</option>
+          <option value="6">6 месяцев</option>
+          <option value="12" selected>12 месяцев</option>
+        </select>
+        <select name="sessions" class="da" style="margin-bottom:0">
+          <option value="0" selected>Доп. сеансы: 0</option>
+          <option value="1">+1 доп. сеанс</option>
+          <option value="2">+2 доп. сеанса</option>
+          <option value="3">+3 доп. сеанса</option>
+        </select>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;margin:.8rem 0;font-size:.88rem">
+        <label><input type="checkbox" name="srv_start" value="1" checked> Пакет «Старт» (4 500 ₽)</label>
+        <label><input type="checkbox" name="srv_comfort" value="1"> Пакет «Комфорт» (7 500 ₽)</label>
+        <label><input type="checkbox" name="srv_bank" value="1"> Обмен с банком (2 500 ₽)</label>
+      </div>
+      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem">Выставить Счёт →</button>
+    </form>
+  </details>
+
+  {% if invoices %}
+  <div style="margin-top:1rem;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.86rem;text-align:left">
+      <thead><tr style="border-bottom:1px solid var(--glass-border);color:var(--text-muted)">
+        <th class="tc">Счёт</th><th class="tc">Дата</th><th class="tc">Сумма</th><th class="tc">Оплата</th><th class="tc">1С:Фреш</th><th class="tc"></th>
+      </tr></thead>
+      <tbody>
+      {% for inv in invoices %}
+        <tr style="border-bottom:1px solid rgba(255,255,255,.06)">
+          <td class="tc"><b>{{ inv.number }}</b></td>
+          <td class="tc">{{ inv.created_at|date:"d.m.Y" }}</td>
+          <td class="tc"><b>{{ inv.total_amount }} ₽</b></td>
+          <td class="tc">{% if inv.status == 'paid' %}<span style="color:#4ade80">Оплачен</span>{% else %}<span style="color:#fbbf24">{{ inv.get_status_display }}</span>{% endif %}</td>
+          <td class="tc">{% if inv.is_provisioned %}<span style="color:#4ade80">Проведён</span>{% else %}<span style="color:var(--text-muted)">В обработке</span>{% endif %}</td>
+          <td class="tc"><a href="{% url 'invoice_print' inv.id %}" target="_blank" style="color:var(--accent)">Открыть счёт</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
 <h3 style="margin-bottom:1rem;color:var(--accent)">Создать обращение в техподдержку</h3>
 <form method="POST" style="margin:0">{% csrf_token %}

@@ -1,7 +1,7 @@
 import re
 from django.contrib import admin
 from django.shortcuts import redirect
-from .models import RecommendedService, Partner, Post, Review, Ticket, Joke, HexJoke, Lead
+from .models import RecommendedService, Partner, Post, Review, Ticket, Joke, HexJoke, Lead, ClientProfile, Invoice
 
 @admin.register(Lead)
 class LeadAdmin(admin.ModelAdmin):
@@ -82,3 +82,19 @@ class RecommendedServiceAdmin(admin.ModelAdmin):
     list_display = ("title", "category", "bonus", "order", "is_published")
     list_editable = ("order", "is_published")
     search_fields = ("title", "description", "category")
+
+
+@admin.register(ClientProfile)
+class ClientProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'company_name', 'inn', 'fresh_tariff', 'fresh_sessions', 'fresh_expires_at')
+    list_filter = ('fresh_tariff',)
+    search_fields = ('user__username', 'company_name', 'inn')
+    list_editable = ('fresh_tariff', 'fresh_expires_at')
+
+
+@admin.register(Invoice)
+class InvoiceAdmin(admin.ModelAdmin):
+    list_display = ('number', 'user', 'total_amount', 'status', 'is_provisioned', 'created_at')
+    list_filter = ('status', 'is_provisioned', 'created_at')
+    search_fields = ('number', 'user__username', 'items_text')
+    list_editable = ('status', 'is_provisioned')

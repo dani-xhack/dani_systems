@@ -135,3 +135,50 @@ class RecommendedService(models.Model):
         ordering = ["order", "id"]
         verbose_name = "Рекомендуемый сервис"
         verbose_name_plural = "Рекомендуемые сервисы"
+
+
+class ClientProfile(models.Model):
+    TARIFF_CHOICES = [
+        ('none', 'Не подключена'),
+        ('trial', 'Тест-драйв 30 дней'),
+        ('base', 'Базовый (1 база, 2 сеанса)'),
+        ('prof', 'ПРОФ (до 10 баз, 5 сеансов)'),
+    ]
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='client_profile', verbose_name="Пользователь")
+    company_name = models.CharField(max_length=255, blank=True, verbose_name="Наименование ИП / ООО")
+    inn = models.CharField(max_length=12, blank=True, verbose_name="ИНН")
+    kpp = models.CharField(max_length=9, blank=True, verbose_name="КПП (для ООО)")
+    fresh_tariff = models.CharField(max_length=20, choices=TARIFF_CHOICES, default='none', verbose_name="Тариф 1С:Фреш")
+    fresh_sessions = models.PositiveIntegerField(default=2, verbose_name="Количество сеансов")
+    fresh_expires_at = models.DateField(null=True, blank=True, verbose_name="Подписка действует до")
+    fresh_url = models.URLField(blank=True, default="https://1cfresh.com", verbose_name="Ссылка на базу 1С:Фреш")
+
+    def __str__(self):
+        return f"{self.company_name or self.user.username} ({self.get_fresh_tariff_display()})"
+
+    class Meta:
+        verbose_name = "Профиль клиента (1С:Фреш)"
+        verbose_name_plural = "Профили клиентов (1С:Фреш)"
+
+
+class Invoice(models.Model):
+    STATUS_CHOICES = [
+        ('unpaid', 'Ожидает оплаты'),
+        ('paid', 'Оплачен'),
+        ('cancelled', 'Отменён'),
+    ]
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='invoices', verbose_name="Клиент")
+    number = models.CharField(max_length=30, unique=True, verbose_name="Номер счёта")
+    items_text = models.TextField(verbose_name="Позиции счёта (раздельными строками)")
+    total_amount = models.PositiveIntegerField(verbose_name="Итого к оплате (₽)")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='unpaid', verbose_name="Статус оплаты")
+    is_provisioned = models.BooleanField(default=False, verbose_name="Проведён в 1С:Фреш")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата выставления")
+
+    def __str__(self):
+        return f"Счёт №{self.number} от {self.created_at.strftime('%d.%m.%Y')} ({self.total_amount} ₽)"
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = "Счёт на оплату"
+        verbose_name_plural = "Счета на оплату"

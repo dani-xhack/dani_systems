@@ -1,6 +1,6 @@
 from django.utils import timezone
 from .max_notify import send_max_lead
-from .models import RecommendedService, Lead, Ticket, Partner, Review, Post
+from .models import RecommendedService, Lead, Ticket, Partner, Review, Post, ClientProfile, Invoice
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
@@ -66,24 +66,67 @@ def register_user(request, role='client'):
 
     return render(request, 'web/register.html', {'role': role, 'error': error})
 
+FRESH_PRICES = {'base': {6: 9500, 12: 18100}, 'prof': {1: 7751, 3: 16755, 6: 30259, 12: 57000}, 'sess': {1: 1680, 3: 3360, 6: 6300, 12: 12180}}
+
 @login_required
 def cabinet(request):
     if hasattr(request.user, 'partner'):
         return redirect('partner_cabinet')
+    profile, _ = ClientProfile.objects.get_or_create(user=request.user)
+    form = TicketForm()
     if request.method == 'POST':
-        form = TicketForm(request.POST)
-        if form.is_valid():
-            ticket = form.save(commit=False)
-            ticket.user = request.user
-            ticket.client_name = request.user.username
-            ticket.phone = request.user.first_name
-            ticket.save()
-            return redirect('cabinet')
-    else:
-        form = TicketForm()
+        act = request.POST.get('action', 'ticket')
+        if act == 'profile':
+            profile.company_name = request.POST.get('company_name', '').strip()
+            profile.inn = request.POST.get('inn', '').strip()
+            profile.kpp = request.POST.get('kpp', '').strip()
+            profile.save()
+            return redirect('/cabinet/?saved=1')
+        elif act == 'invoice':
+            tr = request.POST.get('tariff', 'base')
+            mo = int(request.POST.get('months', 12) or 12)
+            se = max(0, min(10, int(request.POST.get('sessions', 0) or 0)))
+            if tr == 'base' and mo not in (6, 12): mo = 12
+            if tr == 'trial': mo = 1
+            lines, total = [], 0
+            if tr == 'trial':
+                lines.append("Подписка 1С:Фреш — Тест 30 дней — 0 ₽")
+            elif tr in ('base', 'prof'):
+                lic = FRESH_PRICES[tr][mo]
+                total += lic
+                tname = "Базовый" if tr == 'base' else "ПРОФ"
+                lines.append(f"Подписка 1С:Фреш «{tname}» ({mo} мес.) — {lic} ₽")
+            if se > 0 and tr in ('base', 'prof'):
+                sc = se * FRESH_PRICES['sess'][mo]
+                total += sc
+                lines.append(f"Доп. сеансы 1С:Фреш ({se} шт., {mo} мес.) — {sc} ₽")
+            if request.POST.get('srv_start'):
+                total += 4500; lines.append("Пакет «Старт» (подключение и настройка АУСН, разово) — 4 500 ₽")
+            if request.POST.get('srv_comfort'):
+                total += 7500; lines.append("Пакет «Комфорт» (5 часов / 300 мин на 1 мес.) — 7 500 ₽")
+            if request.POST.get('srv_bank'):
+                total += 2500; lines.append("Настройка обмена с банком (разово) — 2 500 ₽")
+            if lines:
+                last = Invoice.objects.order_by('-id').first()
+                num = f"ДС-{timezone.now().year}-{(last.id + 1 if last else 1):04d}"
+                inv = Invoice.objects.create(user=request.user, number=num, items_text="\n".join(lines), total_amount=total)
+                try: send_max_lead(f"Счёт №{num} ({total} ₽)", f"{profile.company_name or request.user.username} | {request.user.first_name}")
+                except Exception: pass
+                return redirect('invoice_print', invoice_id=inv.id)
+        else:
+            form = TicketForm(request.POST)
+            if form.is_valid():
+                t = form.save(commit=False)
+                t.user, t.client_name, t.phone = request.user, request.user.username, request.user.first_name
+                t.save()
+                return redirect('cabinet')
+    return render(request, 'web/cabinet.html', {'tickets': Ticket.objects.filter(user=request.user).order_by('-created_at'), 'form': form, 'profile': profile, 'invoices': Invoice.objects.filter(user=request.user).order_by('-created_at')})
 
-    tickets = Ticket.objects.filter(user=request.user).order_by('-created_at')
-    return render(request, 'web/cabinet.html', {'tickets': tickets, 'form': form})
+@login_required
+def invoice_print(request, invoice_id):
+    inv = get_object_or_404(Invoice, id=invoice_id, user=request.user)
+    profile, _ = ClientProfile.objects.get_or_create(user=request.user)
+    return render(request, 'web/invoice_print.html', {'inv': inv, 'profile': profile, 'items': [x for x in inv.items_text.splitlines() if x.strip()]})
 
 @login_required
 def partner_cabinet(request):
