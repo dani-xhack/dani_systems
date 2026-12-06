@@ -107,12 +107,11 @@ def cabinet(request):
             if request.POST.get('srv_bank'):
                 total += 2500; lines.append("Настройка обмена с банком (разово) — 2 500 ₽")
             if lines:
-                last = Invoice.objects.order_by('-id').first()
-                num = f"ДС-{timezone.now().year}-{(last.id + 1 if last else 1):04d}"
-                inv = Invoice.objects.create(user=request.user, number=num, items_text="\n".join(lines), total_amount=total)
-                try: send_max_lead(f"Счёт №{num} ({total} ₽)", f"{profile.company_name or request.user.username} | {request.user.first_name}")
+                summary = "; ".join(lines) + f" | Итого: {total} ₽"
+                Lead.objects.create(name=f"[Предзаказ 1С:Фреш] {profile.company_name or request.user.username} ({summary[:120]})", phone=request.user.first_name or request.user.username)
+                try: send_max_lead(f"Предзаказ 1С:Фреш ({total} ₽)", f"{profile.company_name or request.user.username} | {request.user.first_name}\n{summary}")
                 except Exception: pass
-                return redirect('invoice_print', invoice_id=inv.id)
+                return redirect('/cabinet/?preorder=1')
         else:
             form = TicketForm(request.POST)
             if form.is_valid():

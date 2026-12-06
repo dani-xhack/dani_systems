@@ -24,6 +24,7 @@ select.da option{background:#0f172a;color:#fff}
 </div>
 
 
+{% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Предзаказ принят!</b> Выставление счетов на оплату откроется сразу после завершения регистрации партнёрского статуса 1С:Фреш. Я свяжусь с вами в ближайшее время.</div>{% endif %}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
     <div>
@@ -52,7 +53,7 @@ select.da option{background:#0f172a;color:#fff}
   </details>
 
   <details open style="background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
-    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Оформить подписку 1С:Фреш и услуги</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Рассчитать стоимость и оставить предзаказ (выставление счетов откроется после активации партнёрского договора 1С:Фреш)</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="invoice">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
@@ -85,7 +86,7 @@ select.da option{background:#0f172a;color:#fff}
           <div id="cab-desc" style="font-size:.82rem;color:var(--text-muted);line-height:1.4"></div>
           <div style="font-size:1.15rem;font-weight:700;color:var(--accent);margin-top:.2rem">Итого к оплате: <span id="cab-sum">22 600 ₽</span></div>
         </div>
-        <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Приобрести →</button>
+        <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Оставить предзаказ →</button>
       </div>
     </form>
   </details>
