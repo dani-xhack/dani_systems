@@ -78,8 +78,8 @@ def cabinet(request):
         act = request.POST.get('action', 'ticket')
         if act == 'profile':
             profile.company_name = request.POST.get('company_name', '').strip()
-            profile.inn = request.POST.get('inn', '').strip()
-            profile.kpp = request.POST.get('kpp', '').strip()
+            profile.inn = re.sub(r'\D', '', request.POST.get('inn', ''))[:12]
+            profile.kpp = re.sub(r'\D', '', request.POST.get('kpp', ''))[:9]
             profile.save()
             return redirect('/cabinet/?saved=1')
         elif act == 'invoice':

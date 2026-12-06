@@ -216,7 +216,7 @@ function updCabCalc(){
   if(f.srv_start.checked){srv+=4500;sl.push('«Старт» 4 500 ₽');}
   if(f.srv_comfort.checked){srv+=7500;sl.push('«Комфорт» 7 500 ₽');}
   if(f.srv_bank.checked){srv+=2500;sl.push('Обмен с банком 2 500 ₽');}
-  document.getElementById('cab-desc').innerHTML=`Подписка: <b>${ltxt}</b><br>Услуги: <b>${sl.length?sl.join(', '):'Нет'}</b>`;
+  const cd=document.getElementById('cab-desc');cd.textContent='';const b1=document.createElement('b');b1.textContent=ltxt;const b2=document.createElement('b');b2.textContent=sl.length?sl.join(', '):'Нет';cd.append('Подписка: ',b1,document.createElement('br'),'Услуги: ',b2);
   document.getElementById('cab-sum').textContent=(lic+sc+srv).toLocaleString('ru-RU')+' ₽';
 }
 document.addEventListener('DOMContentLoaded',()=>{

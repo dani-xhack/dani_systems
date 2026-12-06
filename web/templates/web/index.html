@@ -411,7 +411,7 @@ function updCalc(){
   if(document.getElementById('c-bank').checked){srv+=2500;srvList.push('Обмен с банком 2 500 ₽');}
   const total=lic+sCost+srv;
   const srvTxt=srvList.length?srvList.join(', '):'Без доп. услуг';
-  document.getElementById('c-breakdown').innerHTML=`Подписка: <b>${licTxt}</b><br>Услуги: <b>${srvTxt}</b>`;
+  const bd=document.getElementById('c-breakdown');bd.textContent='';const b1=document.createElement('b');b1.textContent=licTxt;const b2=document.createElement('b');b2.textContent=srvTxt;bd.append('Подписка: ',b1,document.createElement('br'),'Услуги: ',b2);
   document.getElementById('c-total').textContent=total.toLocaleString('ru-RU')+' ₽';
   calcSummary=`Калькулятор: ${licTxt}; Услуги: ${srvTxt}; Итого: ${total.toLocaleString('ru-RU')} ₽`;
 }
