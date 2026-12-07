@@ -3,9 +3,19 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сервисы для бизнеса — Dani Systems</title>
-<meta name="description" content="Подбор и подключение банковских и облачных сервисов для ИП и ООО по всей России (УСН, АУСН, Патент, ОСНО) в рамках агентского сопровождения Dani Systems.">
+<title>Сервисы для бизнеса (Т-Бизнес) — Dani Systems</title>
+<meta name="description" content="Подключение банковских и финансовых продуктов Т-Бизнес для ИП и ООО по всей России: РКО, эквайринг, регистрация ИП и ООО, КЭП, кредиты, ВЭД и сервисы для селлеров.">
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+<style>
+.dd-box{position:relative;width:100%;margin-bottom:.8rem;text-align:left}
+.dd-btn{width:100%;padding:.75rem 1rem;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.dd-btn:hover{border-color:var(--accent)}
+.dd-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#0f172a;border:1px solid var(--accent);border-radius:12px;max-height:270px;overflow-y:auto;z-index:50;padding:.5rem;box-shadow:0 14px 35px rgba(0,0,0,.65)}
+.dd-list.open{display:block}
+.dd-item{display:flex;align-items:center;gap:.6rem;padding:.48rem .65rem;border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--text-main)}
+.dd-item:hover{background:rgba(0,210,255,.12)}
+.dd-item input{width:16px;height:16px;accent-color:var(--accent);margin:0;flex-shrink:0}
+</style>
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -23,78 +33,86 @@
 <a href="/" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Главная</a>
 <a href="{% url 'blog_list' %}" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Блог</a>
 <a href="{% url 'recommended' %}" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem">Сервисы</a>
-<a href="#order" style="color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem">Оставить заявку</a>
+<a href="/#contact" style="color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem">1С:Фреш</a>
 </nav>
 </header>
 
-<div class="site-wrapper" style="max-width:960px;margin:2.5rem auto;padding:0 1.2rem">
-<div style="text-align:center;margin-bottom:2.2rem">
-<span style="display:inline-block;padding:.3rem .85rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.8rem;font-weight:600;margin-bottom:.8rem">Агентское подключение сервисов для ИП и ООО</span>
-<h1 style="margin:0 0 .7rem">Сервисы для старта и работы бизнеса</h1>
-<p style="color:var(--text-muted);max-width:660px;margin:0 auto;line-height:1.55">Помогаю подобрать и оформить расчётный счёт, регистрацию ИП/ООО и рабочие инструменты для бизнеса на УСН, АУСН, Патенте и ОСНО. Выберите нужную услугу и оставьте заявку — я передам её в работу и помогу с запуском.</p>
+<div class="site-wrapper" style="max-width:680px;margin:2.2rem auto;padding:0 1.2rem">
+<div style="text-align:center;margin-bottom:1.6rem">
+<span style="display:inline-block;padding:.3rem .85rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.8rem;font-weight:600;margin-bottom:.7rem">Партнёрское подключение продуктов Т-Бизнес</span>
+<h1 style="margin:0 0 .6rem;font-size:1.85rem">Заявка на подключение сервисов для бизнеса</h1>
+<p style="color:var(--text-muted);margin:0 auto;line-height:1.5;font-size:.95rem">Отметьте нужные продукты в списке и заполните данные — я оформлю заявку на подключение в Т-Бизнес и помогу с дальнейшей интеграцией учёта.</p>
 </div>
 
-{% if services %}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem">
-{% for item in services %}
-<article class="service-card" style="margin:0;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
-<div>
-{% if item.category %}<span style="display:inline-block;font-size:.75rem;color:var(--accent);border:1px solid rgba(0,210,255,.35);padding:.18rem .55rem;border-radius:12px;margin-bottom:.5rem">{{ item.category }}</span>{% endif %}
-<h2 style="margin:.2rem 0 .6rem;font-size:1.15rem">{{ item.title }}</h2>
-<p style="font-size:.9rem;color:var(--text-muted);line-height:1.5;margin:0 0 .8rem">{{ item.description }}</p>
-{% if item.bonus %}<div style="background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.25);border-radius:10px;padding:.55rem .8rem;font-size:.84rem;color:var(--accent);margin-bottom:.8rem">{{ item.bonus }}</div>{% endif %}
-</div>
-<div>
-<a href="#order" class="btn" style="display:block;text-align:center;margin:0" onclick="pickSrv('{{ item.title|escapejs }}')">Оставить заявку →</a>
-</div>
-</article>
-{% endfor %}
-</div>
-{% else %}
-<div class="service-card" style="text-align:center;padding:2rem">
-<p style="color:var(--text-muted);margin:0">Витрина наполняется — скоро здесь появятся доступные услуги по подключению банков и сервисов для бизнеса.</p>
-</div>
-{% endif %}
-
-<section id="order" class="contact" style="margin-top:2.8rem">
-<h2>Заявка на подключение сервиса</h2>
-<p id="srv-picked" style="color:var(--accent);font-weight:600;margin-bottom:.8rem;display:none"></p>
-<p style="color:var(--text-muted);margin-bottom:1.2rem">Укажите имя и контакт — свяжусь с вами и оформлю подключение выбранного сервиса.</p>
-<form id="srv-form" method="POST" action="/" class="contact-form">
+<section class="service-card" style="padding:1.6rem;text-align:left;border-color:var(--accent)">
+<form id="tb-form" method="POST" action="/" class="contact-form" style="max-width:100%">
 {% csrf_token %}
-<input type="text" name="name" placeholder="Ваше имя (или ИП / ООО)" required>
-<input type="tel" name="phone" placeholder="Телефон или MAX" required>
-<label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.2rem 0 .4rem">
+<div class="dd-box" id="dd-box">
+  <button type="button" class="dd-btn" id="dd-btn" onclick="document.getElementById('dd-list').classList.toggle('open')">
+    <span id="dd-label">Выберите продукты (можно несколько)...</span>
+    <span style="color:var(--accent)">▼</span>
+  </button>
+  <div class="dd-list" id="dd-list"></div>
+</div>
+
+<input type="text" id="f-comp" placeholder="Наименование компании или ИП (если уже открыто)">
+<input type="text" id="f-inn" inputmode="numeric" maxlength="12" placeholder="ИНН (10 или 12 цифр)">
+<input type="text" id="f-fio" placeholder="Фамилия, имя, отчество" required>
+<input type="tel" id="f-phone" placeholder="Телефон для связи" required>
+
+<label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.3rem 0 .6rem">
 <input type="checkbox" name="agree_pdn" required style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
 <span>Даю согласие на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
 </label>
-<button type="submit" class="btn">Отправить заявку</button>
+<button type="submit" class="btn" style="width:100%">Отправить заявку на подключение</button>
 </form>
-<p id="srv-ok" style="display:none;color:#4ade80;font-weight:600;margin-top:1rem">Ваша заявка принята! Я свяжусь с вами в ближайшее время.</p>
+<p id="tb-ok" style="display:none;color:#4ade80;font-weight:600;margin-top:1rem;text-align:center">Заявка принята! Передаю данные на подключение и свяжусь с вами в ближайшее время.</p>
 </section>
 
-<footer style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--glass-border);text-align:center;font-size:.85rem;color:var(--text-muted)">
+<footer style="margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--glass-border);text-align:center;font-size:.85rem;color:var(--text-muted)">
 <a href="/" style="color:var(--accent);text-decoration:none">← Вернуться на главную Dani Systems</a>
 </footer>
 </div>
 
 <script>
-let chosenSrv='';
-function pickSrv(title){
-  chosenSrv=title;
-  const p=document.getElementById('srv-picked');
-  p.textContent='Выбрана услуга: '+title;
-  p.style.display='block';
+const PRODUCTS=[
+  "РКО (расчётный счёт)","Торговый эквайринг","Интернет-эквайринг","Прием платежей смартфоном",
+  "Статический QR-код","КЭП на носителе","Топливо для бизнеса","Бухгалтерское обслуживание",
+  "Зарплатный проект","Регистрация ИП","Регистрация ООО","Оборотный кредит",
+  "Валютный счет","Кредитная линия под контракт","Спецсчет","Кредитование покупателей",
+  "Выплаты самозанятым","Кредитная линия под залог","Долями","Брокерский счет ЮЛ",
+  "Селлер","Продвижение бизнеса"
+];
+const listEl=document.getElementById('dd-list'),lblEl=document.getElementById('dd-label');
+PRODUCTS.forEach(p=>{
+  const l=document.createElement('label');l.className='dd-item';
+  const cb=document.createElement('input');cb.type='checkbox';cb.value=p;cb.onchange=updLbl;
+  l.append(cb,document.createTextNode(p));listEl.appendChild(l);
+});
+function updLbl(){
+  const sel=[...listEl.querySelectorAll('input:checked')].map(x=>x.value);
+  lblEl.textContent=sel.length?'Выбрано ('+sel.length+'): '+sel.join(', '):'Выберите продукты (можно несколько)...';
 }
-document.getElementById('srv-form').addEventListener('submit',async function(e){
+document.addEventListener('click',e=>{if(!document.getElementById('dd-box').contains(e.target))listEl.classList.remove('open');});
+
+document.getElementById('tb-form').addEventListener('submit',async function(e){
   e.preventDefault();
-  const n=this.querySelector('input[name="name"]');
-  if(chosenSrv&&n&&!n.value.includes('['))n.value+=' [Витрина: '+chosenSrv+']';
-  const fd=new FormData(this);
+  const sel=[...listEl.querySelectorAll('input:checked')].map(x=>x.value);
+  if(!sel.length){listEl.classList.add('open');return;}
+  const fio=document.getElementById('f-fio').value.trim();
+  const comp=document.getElementById('f-comp').value.trim();
+  const inn=document.getElementById('f-inn').value.replace(/\D/g,'');
+  const phone=document.getElementById('f-phone').value.trim();
+  const summary=`${fio}${comp?' | '+comp:''}${inn?' | ИНН '+inn:''} [Т-Бизнес: ${sel.join(', ')}]`;
+  const fd=new FormData();
+  fd.append('csrfmiddlewaretoken',this.querySelector('[name=csrfmiddlewaretoken]').value);
+  fd.append('name',summary);
+  fd.append('phone',phone);
+  fd.append('agree_pdn','on');
   const res=await fetch('/',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}});
   if(res.ok){
-    this.reset();
-    document.getElementById('srv-ok').style.display='block';
+    this.reset();updLbl();
+    document.getElementById('tb-ok').style.display='block';
     if(typeof ym==='function')ym(114886431,'reachGoal','lead_submit');
   }
 });
