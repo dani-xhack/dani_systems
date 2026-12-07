@@ -14,15 +14,35 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "{{ post.title|escapejs }}",
-  "description": "{{ post.meta_description|default:post.text|truncatechars:160|escapejs }}",
-  {% if post.keywords %}"keywords": "{{ post.keywords|escapejs }}",{% endif %}
-  "datePublished": "{{ post.created_at|date:'c' }}",
-  "author": {
-    "@type": "Organization",
-    "name": "Dani Systems"
-  }
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "mainEntityOfPage": "https://danisystems.top{{ post.id }}/",
+      "headline": "{{ post.title|escapejs }}",
+      "description": "{{ post.meta_description|default:post.text|truncatechars:160|escapejs }}",
+      {% if post.keywords %}"keywords": "{{ post.keywords|escapejs }}",{% endif %}
+      "datePublished": "{{ post.created_at|date:'c' }}",
+      "dateModified": "{{ post.created_at|date:'c' }}",
+      "author": {
+        "@type": "Organization",
+        "name": "Dani Systems",
+        "url": "https://danisystems.top"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dani Systems",
+        "url": "https://danisystems.top"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://danisystems.top"},
+        {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://danisystems.top"},
+        {"@type": "ListItem", "position": 3, "name": "{{ post.title|escapejs }}", "item": "https://danisystems.top{{ post.id }}/"}
+      ]
+    }
+  ]
 }
 </script>
 <!-- Yandex.Metrika counter -->
