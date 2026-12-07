@@ -52,8 +52,8 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 {% if user.is_authenticated %}
 <a href="{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn" style="padding:.35rem 1rem;font-size:.85rem;margin:0">Кабинет</a>
 {% else %}
-<a href="{% url 'register_client' %}" style="color:var(--text-main);text-decoration:none;font-size:.9rem">Регистрация</a>
-<a href="{% url 'login' %}" class="btn" style="padding:.35rem 1rem;font-size:.85rem;margin:0">Войти</a>
+<a href="{% url 'register_client' %}" rel="nofollow" style="color:var(--text-main);text-decoration:none;font-size:.9rem">Регистрация</a>
+<a href="{% url 'login' %}" rel="nofollow" class="btn" style="padding:.35rem 1rem;font-size:.85rem;margin:0">Войти</a>
 {% endif %}
 </nav>
 </header>
