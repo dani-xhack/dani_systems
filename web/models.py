@@ -32,7 +32,7 @@ class Post(models.Model):
 
 
 class Review(models.Model):
-    name = models.CharField(max_length=100, verbose_name="Имя")
+    name = models.CharField(max_length=500, verbose_name="Имя")
     text = models.TextField(verbose_name="Текст отзыва")
     rating = models.IntegerField(default=5, verbose_name="Оценка (1-5)")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата")
@@ -97,7 +97,7 @@ class Joke(models.Model):
 
 
 class Lead(models.Model):
-    name = models.CharField(max_length=100, verbose_name="Имя")
+    name = models.CharField(max_length=500, verbose_name="Имя")
     phone = models.CharField(max_length=20, verbose_name="Телефон")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     is_processed = models.BooleanField(default=False, verbose_name="Обработано")
