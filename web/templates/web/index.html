@@ -39,7 +39,7 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 <a href="#services" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Тарифы</a>
 <a href="#reviews" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Отзывы</a>
 <a href="{% url 'blog_list' %}" style="color:var(--text-main);text-decoration:none;font-weight:500;font-size:.95rem">Блог</a>
-<a href="{% url 'recommended' %}" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Рекомендую</a>
+<a href="{% url 'recommended' %}" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Сервисы</a>
 <a href="#contact" style="color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem">Оставить заявку</a>
 {% if user.is_authenticated %}
 <a href="{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn" style="padding:.35rem 1rem;font-size:.85rem;margin:0">Кабинет</a>
