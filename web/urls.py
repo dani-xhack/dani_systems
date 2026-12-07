@@ -2,8 +2,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.recommended, name='index'),
-    path('1c-fresh/', views.index, name='fresh_page'),
+    path('', views.index, name='index'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
     path('blog/', views.blog_list, name='blog_list'),
