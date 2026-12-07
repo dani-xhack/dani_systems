@@ -11,6 +11,15 @@
 .da{width:100%;padding:.7rem;background:rgba(0,0,0,.25);border:1px solid var(--glass-border);color:#fff;border-radius:12px;font-family:inherit;font-size:.95rem;margin-bottom:.8rem}
 .da:focus{outline:none;border-color:var(--accent)}
 select.da option{background:#0f172a;color:#fff}
+
+.dd-box{position:relative;width:100%;margin-bottom:.8rem;text-align:left}
+.dd-btn{width:100%;padding:.7rem .9rem;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--glass-border);color:#fff;font-size:.92rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.dd-btn:hover{border-color:var(--accent)}
+.dd-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#0f172a;border:1px solid var(--accent);border-radius:12px;max-height:240px;overflow-y:auto;z-index:50;padding:.5rem;box-shadow:0 14px 35px rgba(0,0,0,.65)}
+.dd-list.open{display:block}
+.dd-item{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-size:.88rem;color:#fff}
+.dd-item:hover{background:rgba(0,210,255,.12)}
+.dd-item input{width:16px;height:16px;accent-color:var(--accent);margin:0;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -88,6 +97,30 @@ select.da option{background:#0f172a;color:#fff}
         </div>
         <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Оставить предзаказ →</button>
       </div>
+    </form>
+  </details>
+
+  <details style="margin-top:1rem;background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Подключить сервисы для бизнеса (Т-Бизнес: РКО, эквайринг, КЭП, регистрация ИП/ООО)</summary>
+    <form id="tb-cab-form" style="margin-top:.8rem">
+      {% csrf_token %}
+      <div class="dd-box" id="cab-dd-box">
+        <button type="button" class="dd-btn" onclick="document.getElementById('cab-dd-list').classList.toggle('open')">
+          <span id="cab-dd-label">Выберите продукты Т-Бизнес (можно несколько)...</span>
+          <span style="color:var(--accent)">▼</span>
+        </button>
+        <div class="dd-list" id="cab-dd-list"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem">
+        <input type="text" id="cab-f-comp" value="{{ profile.company_name }}" placeholder="Компания или ИП (если открыто)" class="da" style="margin-bottom:0">
+        <input type="text" id="cab-f-inn" value="{{ profile.inn }}" inputmode="numeric" maxlength="12" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin-top:.7rem">
+        <input type="text" id="cab-f-fio" placeholder="Фамилия, имя, отчество" required class="da" style="margin-bottom:0">
+        <input type="tel" id="cab-f-phone" value="{{ user.first_name }}" placeholder="Телефон для связи" required class="da" style="margin-bottom:0">
+      </div>
+      <button type="submit" class="btn" style="margin-top:.8rem;padding:.55rem 1.3rem;font-size:.9rem">Отправить заявку на подключение →</button>
+      <p id="cab-tb-ok" style="display:none;color:#4ade80;font-weight:600;margin:.7rem 0 0;font-size:.9rem">Заявка принята! Передаю данные на подключение в Т-Бизнес и свяжусь с вами.</p>
     </form>
   </details>
 
@@ -225,6 +258,45 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(f){f.addEventListener('change',updCabCalc);updCabCalc();}
 });
 
+
+const CAB_TB_PRODS=[
+  "РКО (расчётный счёт)","Торговый эквайринг","Интернет-эквайринг","Прием платежей смартфоном",
+  "Статический QR-код","КЭП на носителе","Топливо для бизнеса","Бухгалтерское обслуживание",
+  "Зарплатный проект","Регистрация ИП","Регистрация ООО","Оборотный кредит",
+  "Валютный счет","Кредитная линия под контракт","Спецсчет","Кредитование покупателей",
+  "Выплаты самозанятым","Кредитная линия под залог","Долями","Брокерский счет ЮЛ",
+  "Селлер","Продвижение бизнеса"
+];
+(function(){
+  const listEl=document.getElementById('cab-dd-list'),lblEl=document.getElementById('cab-dd-label');
+  if(!listEl)return;
+  CAB_TB_PRODS.forEach(p=>{
+    const l=document.createElement('label');l.className='dd-item';
+    const cb=document.createElement('input');cb.type='checkbox';cb.value=p;cb.onchange=upd;
+    l.append(cb,document.createTextNode(p));listEl.appendChild(l);
+  });
+  function upd(){
+    const sel=[...listEl.querySelectorAll('input:checked')].map(x=>x.value);
+    lblEl.textContent=sel.length?'Выбрано ('+sel.length+'): '+sel.join(', '):'Выберите продукты Т-Бизнес (можно несколько)...';
+  }
+  document.addEventListener('click',e=>{const b=document.getElementById('cab-dd-box');if(b&&!b.contains(e.target))listEl.classList.remove('open');});
+  document.getElementById('tb-cab-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    const sel=[...listEl.querySelectorAll('input:checked')].map(x=>x.value);
+    if(!sel.length){listEl.classList.add('open');return;}
+    const fio=document.getElementById('cab-f-fio').value.trim();
+    const comp=document.getElementById('cab-f-comp').value.trim();
+    const inn=document.getElementById('cab-f-inn').value.replace(/\D/g,'');
+    const phone=document.getElementById('cab-f-phone').value.trim();
+    const fd=new FormData();
+    fd.append('csrfmiddlewaretoken',this.querySelector('[name=csrfmiddlewaretoken]').value);
+    fd.append('name',`${fio}${comp?' | '+comp:''}${inn?' | ИНН '+inn:''} [ЛК • Т-Бизнес: ${sel.join(', ')}]`);
+    fd.append('phone',phone);
+    fd.append('agree_pdn','on');
+    const res=await fetch('/',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}});
+    if(res.ok){listEl.querySelectorAll('input:checked').forEach(x=>x.checked=false);upd();document.getElementById('cab-tb-ok').style.display='block';}
+  });
+})();
 </script>
 </body></html>
 
