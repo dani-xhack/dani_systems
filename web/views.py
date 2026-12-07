@@ -346,5 +346,7 @@ def sitemap_xml(request):
 
 
 def recommended(request):
+    if request.method == 'POST':
+        return index(request)
     services = RecommendedService.objects.filter(is_published=True).order_by("order", "id")
     return render(request, "web/recommended.html", {"services": services})
