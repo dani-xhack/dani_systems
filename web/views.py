@@ -112,6 +112,27 @@ def cabinet(request):
                 try: send_max_lead(f"Предзаказ 1С:Фреш ({total} ₽)", f"{profile.company_name or request.user.username} | {request.user.first_name}\n{summary}")
                 except Exception: pass
                 return redirect('/cabinet/?preorder=1')
+        elif act == 'tbank':
+            prods = request.POST.get('products', '').strip()
+            fio = request.POST.get('fio', '').strip()
+            comp = request.POST.get('company_name', '').strip()
+            inn = re.sub(r'\D', '', request.POST.get('inn', ''))[:12]
+            phone = request.POST.get('phone', '').strip() or request.user.first_name
+            if prods and fio and phone:
+                summary = f"{fio}{(' | ' + comp) if comp else ''}{(' | ИНН ' + inn) if inn else ''} [ЛК • Т-Бизнес: {prods}]"
+                Lead.objects.create(name=summary[:500], phone=phone[:30])
+                Ticket.objects.create(
+                    user=request.user,
+                    client_name=fio[:100],
+                    phone=phone[:30],
+                    subject=f"[Т-Бизнес] {prods[:170]}",
+                    description=f"Заявка из ЛК: {summary}",
+                    status='in_progress',
+                    result="Заявка принята и передана на оформление в Т-Бизнес."
+                )
+                try: send_max_lead("Заявка Т-Бизнес (ЛК)", f"{summary}\nТел: {phone}")
+                except Exception: pass
+            return JsonResponse({'ok': True})
         else:
             form = TicketForm(request.POST)
             if form.is_valid():
@@ -243,7 +264,7 @@ def manage_tickets(request):
         return redirect('/admin/login/?next=/manage/')
 
     review_tickets = Ticket.objects.filter(status='on_review').order_by('-created_at')
-    all_tickets = Ticket.objects.all().order_by('-created_at')
+    all_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').order_by('-created_at')
     partners = Partner.objects.filter(is_active=True)
     return render(request, 'web/manage_tickets.html', {
         'review_tickets': review_tickets,

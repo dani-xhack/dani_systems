@@ -290,11 +290,14 @@ const CAB_TB_PRODS=[
     const phone=document.getElementById('cab-f-phone').value.trim();
     const fd=new FormData();
     fd.append('csrfmiddlewaretoken',this.querySelector('[name=csrfmiddlewaretoken]').value);
-    fd.append('name',`${fio}${comp?' | '+comp:''}${inn?' | ИНН '+inn:''} [ЛК • Т-Бизнес: ${sel.join(', ')}]`);
+    fd.append('action','tbank');
+    fd.append('products',sel.join(', '));
+    fd.append('fio',fio);
+    fd.append('company_name',comp);
+    fd.append('inn',inn);
     fd.append('phone',phone);
-    fd.append('agree_pdn','on');
-    const res=await fetch('/',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}});
-    if(res.ok){listEl.querySelectorAll('input:checked').forEach(x=>x.checked=false);upd();document.getElementById('cab-tb-ok').style.display='block';}
+    const res=await fetch('/cabinet/',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}});
+    if(res.ok){location.reload();}
   });
 })();
 </script>
