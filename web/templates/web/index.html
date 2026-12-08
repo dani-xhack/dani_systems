@@ -28,8 +28,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Dani Systems", "url": "https://danisystems.top", "description": "Подключение и настройка 1С:Фреш для ИП и ООО по всей России (УСН, АУСН, Патент, ОСНО), агентское оформление сервисов Т-Бизнес.", "areaServed": "RU", "priceRange": "от 4500 RUB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит оформление расчётного счёта или регистрации ИП/ООО в Т-Бизнес через ваш сайт?", "acceptedAnswer": {"@type": "Answer", "text": "Подача заявки через платформу Dani Systems для вас полностью бесплатна. Вы выбираете нужные продукты в списке (расчётный счёт, регистрация ИП или ООО, торговый или интернет-эквайринг, КЭП), я передаю заявку на подключение в АО «ТБанк», а дальше представитель банка привозит документы в удобное место и время."}}, {"@type": "Question", "name": "Подходит ли счёт в Т-Банке (Т-Бизнес) для АУСН и прямого обмена с 1С:Фреш?", "acceptedAnswer": {"@type": "Answer", "text": "Да, Т-Банк входит в официальный реестр уполномоченных банков ФНС для работы на АУСН (8% и 20%), а также полностью подходит для УСН, Патента и ОСНО. После открытия счёта мы можем настроить прямой обмен выписками и платёжными поручениями с 1С:Фреш по технологии ДиректБанк без ручной выгрузки файлов."}}, {"@type": "Question", "name": "Можно ли перенести мою старую базу в 1С:Фреш?", "acceptedAnswer": {"@type": "Answer", "text": "Да, перенесём справочники, документы, настройки и историю. Ошибки при самостоятельном переносе могут стоить недель восстановления, поэтому лучше доверить это специалисту."}}, {"@type": "Question", "name": "Входит ли подписка 1С:Фреш в стоимость пакетов и как оформляются документы?", "acceptedAnswer": {"@type": "Answer", "text": "Сама подписка на сервис 1С:Фреш оплачивается отдельно от моих услуг по настройке и сопровождению. Как партнёр 1С я оформляю для вас тариф «Базовый» (6 или 12 месяцев) или «ПРОФ» (1, 3, 6 или 12 месяцев, плюс 30 дней бесплатного теста для новых пользователей). Вы можете оплатить подписку и услуги одним платежом по единому Счёту на оплату — в Счёте и закрывающем УПД они будут выделены отдельными строками."}}, {"@type": "Question", "name": "Входит ли обмен с банками в базовый пакет?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, настройка интеграции и обмена выписками с расчётными счетами банков (ДиректБанк) оформляется как отдельная платная услуга (от 2 500 ₽) под ваш конкретный банк."}}, {"@type": "Question", "name": "А если в офисе или дома пропадёт интернет?", "acceptedAnswer": {"@type": "Answer", "text": "1С:Фреш работает в любом браузере даже с мобильного интернета. При необходимости я настрою автономное рабочее место (АРМ), чтобы вы могли работать даже при обрывах связи."}}, {"@type": "Question", "name": "Сложно ли бухгалтеру или руководителю переучиваться?", "acceptedAnswer": {"@type": "Answer", "text": "Интерфейс точно такой же, как в привычной коробочной 1С. Я проведу первичное обучение и буду на связи в рамках пакета консультаций."}}]}]}</script>
 </head>
 <body>
-<header style="justify-content:flex-start;padding:.45rem 1.5rem">
+<header style="justify-content:space-between;padding:.45rem 1.5rem">
 <div class="logo" style="margin:0;font-size:1.2rem;line-height:1"><a href="/" style="color:inherit;text-decoration:none">Dani Systems</a></div>
+<button type="button" class="mob-nav-btn" id="mob-nav-btn" aria-label="Меню"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><circle cx="5" cy="5" r="1.8"/><circle cx="13" cy="5" r="1.8"/><circle cx="5" cy="13" r="1.8"/><circle cx="13" cy="13" r="1.8"/></svg></button>
 </header>
 
 <div class="page-layout">
@@ -514,6 +515,13 @@ const TB_PRODS=[
     const res=await fetch('/',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}});
     if(res.ok){this.reset();upd();document.getElementById('tb-ok').style.display='block';if(typeof ym==='function')ym(114886431,'reachGoal','lead_submit');}
   });
+
+  const mb=document.getElementById('mob-nav-btn'),sn=document.querySelector('.side-nav');
+  if(mb&&sn){
+    mb.addEventListener('click',e=>{e.stopPropagation();sn.classList.toggle('open');});
+    sn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sn.classList.remove('open')));
+    document.addEventListener('click',e=>{if(!sn.contains(e.target)&&e.target!==mb)sn.classList.remove('open');});
+  }
 })();
 
 (function(){
