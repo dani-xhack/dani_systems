@@ -93,22 +93,23 @@ main p { color: var(--text-muted); margin-bottom: 1.25rem; max-width: 680px; fon
 footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080d1a; color: var(--text-muted); font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid rgba(0, 210, 255, 0.35); }
 
 .hero-open { width: 100%; text-align: left; padding: 0.2rem 0 0.9rem; }
-.hero-open h1 { max-width: 760px; margin: 0; line-height: 1.35; }
+.hero-open h1 { max-width: 760px; margin: 0; line-height: 1.4; font-weight: 500; color: var(--text-muted); }
 .hero-open p { max-width: 780px; margin: 0 auto 1.2rem; color: var(--text-muted); font-size: 1.02rem; }
 
 .page-layout {
-    width: min(95%, 1060px);
+    width: min(96%, 1180px);
     margin: 1.4rem auto;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1.6rem;
+    gap: 3.2rem;
 }
 .side-nav {
     width: 240px;
     flex-shrink: 0;
     position: sticky;
-    top: 3.4rem;
+    top: 4.8rem;
+    margin-top: 2.8rem;
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
