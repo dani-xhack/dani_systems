@@ -529,7 +529,7 @@ const TB_PRODS=[
     },{rootMargin:'-25% 0px -60% 0px'});
     targets.forEach(t=>io.observe(t));
   }
-  const secs=[...document.querySelectorAll('.site-wrapper > main, .site-wrapper > section')];
+  const secs=[...document.querySelectorAll('.site-wrapper > section, .service-card, .pill')];
   secs.forEach((s,i)=>{if(i>0)s.classList.add('reveal');});
   if('IntersectionObserver' in window){
     const rio=new IntersectionObserver(es=>{
