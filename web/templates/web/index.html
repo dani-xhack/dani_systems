@@ -12,30 +12,6 @@
 <meta property="og:title" content="Dani Systems — Сервисы Т-Бизнес (РКО, регистрация ИП/ООО) и настройка 1С:Фреш">
 <meta property="og:description" content="Подключение расчётного счёта, эквайринга и регистрации бизнеса в Т-Бизнес, а также перенос и настройка учёта в 1С:Фреш по всей России.">
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
-<style>
-.pill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem;text-align:left}
-.pill{background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:14px;padding:1rem 1.2rem}
-.pill b{color:var(--accent);display:block;margin-bottom:.3rem;font-size:.95rem}
-.pill span{font-size:.85rem;color:var(--text-muted);line-height:1.4;display:block}
-.step-num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--accent);color:var(--bg-page);font-weight:700;font-size:.85rem;margin-bottom:.6rem}
-details.faq-item{cursor:pointer;text-align:left}
-details.faq-item summary{font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details.faq-item summary::-webkit-details-marker{display:none}
-details.faq-item summary::after{content:'+';color:var(--accent);font-size:1.3rem;font-weight:700}
-details.faq-item[open] summary::after{content:'−'}
-details.faq-item p{margin-top:.8rem;margin-bottom:0}
-
-.dd-box{position:relative;width:100%;margin-bottom:.8rem;text-align:left}
-.dd-btn{width:100%;padding:.75rem 1rem;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.dd-btn:hover{border-color:var(--accent)}
-.dd-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#0f172a;border:1px solid var(--accent);border-radius:12px;max-height:260px;overflow-y:auto;z-index:50;padding:.5rem;box-shadow:0 14px 35px rgba(0,0,0,.65)}
-.dd-list.open{display:block}
-.dd-item{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-size:.9rem;color:var(--text-main)}
-.dd-item:hover{background:rgba(0,210,255,.12)}
-.dd-item input{width:16px;height:16px;accent-color:var(--accent);margin:0;flex-shrink:0}
-.about,.services,.faq,.reviews,.contact{max-width:780px;margin-left:auto;margin-right:auto}
-main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
-</style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -69,8 +45,8 @@ main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
 </header>
 
 <div class="site-wrapper">
-<main style="padding-bottom:2rem;background:radial-gradient(circle at 50% 0%,rgba(0,210,255,.12),transparent 65%)">
-<section aria-label="Подключение сервисов Т-Бизнес и 1С:Фреш" style="max-width:780px;margin:0 auto 2.5rem;padding-bottom:2.2rem;border-bottom:1px solid var(--glass-border)">
+<main >
+<section aria-label="Подключение сервисов Т-Бизнес и 1С:Фреш" style="width:100%;padding:0;background:none;border:none;box-shadow:none">
 <span style="display:inline-block;padding:.28rem .8rem;border-radius:20px;border:1px solid rgba(0,210,255,.45);color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:.75rem">Для ИП и малого бизнеса по всей России • УСН, АУСН, Патент, ОСНО</span>
 <h1 style="max-width:740px;margin:0 auto .65rem;font-size:1.58rem;font-weight:700;line-height:1.25">Подключение сервисов Т-Бизнес (РКО, регистрация ИП и ООО) и настройка 1С:Фреш для бизнеса</h1>
 <p style="max-width:640px;margin:0 auto 1rem;color:var(--text-muted);font-size:.9rem;line-height:1.5">Отметьте нужные банковские продукты Т-Бизнес для бесплатной подачи заявки — а ниже можно рассчитать перенос и настройку учёта в облачной 1С:Фреш.</p>
@@ -108,6 +84,7 @@ main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
 </div>
 </section>
 
+<hr class="hero-divider">
 <div style="margin-bottom:.8rem">
 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 13 2 2 4-4"/></svg>
 </div>
@@ -169,7 +146,7 @@ main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
 </div>
 </div>
 
-<div class="service-card" style="max-width:780px;margin:1.5rem auto 0;padding:1.2rem 1.5rem;text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+<div class="service-card" style="width:100%;margin-top:1.25rem;padding:1.2rem 1.5rem;text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
 <div>
 <strong style="color:var(--accent);font-size:1.05rem">Дополнительная услуга: Настройка обмена с банками</strong>
 <p style="font-size:.9rem;color:var(--text-muted);margin:.3rem 0 0">Подключение и отладка обмена 1С:Фреш с расчётными счетами (ДиректБанк / загрузка выписок для УСН, АУСН, ПСН, ОСНО) — оформляется отдельно по запросу.</p>
@@ -177,12 +154,12 @@ main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
 <span style="font-weight:700;color:var(--accent);white-space:nowrap">от 2 500 ₽</span>
 </div>
 
-<div class="service-card" style="max-width:780px;margin:1rem auto 0;padding:1.1rem 1.5rem;text-align:left;border-color:rgba(0,210,255,.35)">
+<div class="service-card" style="width:100%;margin-top:1rem;padding:1.1rem 1.5rem;text-align:left;border-color:rgba(0,210,255,.35)">
 <strong style="color:var(--accent);font-size:1rem">Лицензия (подписка) на облако 1С:Фреш оформляется отдельно</strong>
 <p style="font-size:.88rem;color:var(--text-muted);margin:.35rem 0 0;line-height:1.5">Стоимость подписки 1С:Фреш не входит в пакеты услуг «Старт» и «Комфорт». Как официальный партнёр я подключаю подписку по тарифам 1С: <b>«Базовый»</b> (на 6 или 12 месяцев) и <b>«ПРОФ»</b> (на 1, 3, 6 или 12 месяцев; для новых клиентов — <b>30 дней бесплатно</b>). Оплатить подписку и мои услуги можно <b>одним платежом по единому Счёту</b> с закрытием по <b>УПД</b> (отдельными строками).</p>
 </div>
 
-<div id="calc" class="service-card" style="max-width:780px;margin:2rem auto 0;padding:1.6rem 1.8rem;text-align:left;border-color:var(--accent)">
+<div id="calc" class="service-card" style="width:100%;margin-top:1.5rem;padding:1.6rem 1.8rem;text-align:left;border-color:var(--accent)">
   <h3 style="margin-top:0;color:var(--accent);font-size:1.25rem">Калькулятор подписки 1С:Фреш и сопровождения</h3>
   <p style="font-size:.88rem;color:var(--text-muted);margin:.2rem 0 1.2rem">Соберите конфигурацию под ваш бизнес — расчёт пойдёт в единый Счёт с закрытием по УПД.</p>
 
@@ -243,7 +220,7 @@ main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
   </div>
 </div>
 </section>
-<section style="margin:3rem auto;max-width:780px">
+<section >
 <h2>Как мы работаем</h2>
 <div class="pill-grid">
 <div class="service-card" style="margin:0;text-align:left"><span class="step-num">1</span><h3>Заявка и аудит</h3><p style="font-size:.9rem;color:var(--text-muted)">Созваниваемся или списываемся в MAX, проверяем параметры вашего ИП или ООО (УСН, АУСН, Патент, ОСНО) и подбираем тариф 1С:Фреш.</p></div>
@@ -286,7 +263,7 @@ main h2,section h2{font-size:1.35rem;line-height:1.3;font-weight:600}
 </section>
 
 {% if latest_posts %}
-<section id="latest-blog" style="margin:3rem auto;max-width:780px">
+<section id="latest-blog" >
 <h2>Полезные статьи по АУСН и 1С:Фреш</h2>
 <div class="pill-grid">
 {% for post in latest_posts %}
