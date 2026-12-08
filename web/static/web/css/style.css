@@ -12,7 +12,7 @@
     --shadow-hover: 0 10px 30px rgba(0, 210, 255, 0.15);
     --font-main: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     --fs-body: 16px;
-    --fs-h1: 1.55rem;
+    --fs-h1: clamp(1.85rem, 3.2vw, 2.5rem);
     --fs-h2: 1.3rem;
     --fs-h3: 1.06rem;
     --gap-block: 1.75rem;
@@ -32,7 +32,7 @@ header { width: 100%; padding: 0.75rem 2rem; display: flex; justify-content: cen
 .top-nav a { color: var(--text-main); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
 .top-nav a:hover { color: var(--accent); }
 .top-nav a.nav-accent { color: var(--accent); font-weight: 500; }
-.site-wrapper { width: min(94%, 860px); margin: var(--gap-block) auto; display: flex; flex-direction: column; gap: var(--gap-block); }
+.site-wrapper { width: min(94%, 1040px); margin: var(--gap-block) auto; display: flex; flex-direction: column; gap: var(--gap-block); }
 main, section { width: 100%; padding: var(--section-padding); background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft); }
 main { display: flex; flex-direction: column; align-items: center; text-align: center; }
 h1 { font-size: var(--fs-h1); margin-bottom: 0.75rem; line-height: 1.28; font-weight: 700; color: #fff; }
@@ -91,3 +91,7 @@ main p { color: var(--text-muted); margin-bottom: 1.25rem; max-width: 680px; fon
 .pdn-label a { color: var(--accent); }
 .cookie-bar { display: none; position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); width: calc(100% - 2rem); max-width: 760px; background: #080d1a; border: 1px solid var(--accent); border-radius: 14px; padding: 0.85rem 1.2rem; z-index: 999; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7); align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080d1a; color: var(--text-muted); font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid rgba(0, 210, 255, 0.35); }
+
+.hero-open { width: 100%; text-align: center; padding: 1.2rem 0.5rem 0.4rem; }
+.hero-open h1 { max-width: 980px; margin: 0 auto 0.85rem; }
+.hero-open p { max-width: 780px; margin: 0 auto 1.2rem; color: var(--text-muted); font-size: 1.02rem; }
