@@ -3,7 +3,14 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dani Systems — Подключение и настройка 1С:Фреш для ИП и малого бизнеса по всей России (УСН, АУСН, Патент, ОСНО)</title>
+<title>Dani Systems — Подключение сервисов Т-Бизнес (РКО, регистрация ИП и ООО) и настройка 1С:Фреш по всей России</title>
+<meta name="description" content="Бесплатное агентское подключение расчётного счёта Т-Бизнес, регистрации ИП и ООО, эквайринга и КЭП, а также настройка облачной 1С:Фреш для бизнеса на УСН, АУСН, Патенте и ОСНО по всей России.">
+<meta name="keywords" content="открыть расчётный счёт ИП, Т-Бизнес подключение, регистрация ИП ООО, 1С Фреш настройка, УСН, АУСН, Патент, ОСНО, эквайринг">
+<link rel="canonical" href="https://danisystems.top">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danisystems.top">
+<meta property="og:title" content="Dani Systems — Сервисы Т-Бизнес (РКО, регистрация ИП/ООО) и настройка 1С:Фреш">
+<meta property="og:description" content="Подключение расчётного счёта, эквайринга и регистрации бизнеса в Т-Бизнес, а также перенос и настройка учёта в 1С:Фреш по всей России.">
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
 <style>
 .pill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem;text-align:left}
@@ -63,9 +70,15 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 <main style="padding-bottom:2rem;background:radial-gradient(circle at 50% 0%,rgba(0,210,255,.12),transparent 65%)">
 <section class="service-card" style="max-width:740px;margin:0 auto 2.5rem;padding:1.6rem;text-align:left;border-color:var(--accent)">
 <div style="text-align:center;margin-bottom:1.1rem">
-<span style="display:inline-block;padding:.28rem .8rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:.5rem">Партнёрское подключение продуктов Т-Бизнес</span>
-<h2 style="margin:0 0 .4rem;font-size:1.45rem">Открытие счёта, регистрация ИП/ООО и сервисы для бизнеса</h2>
-<p style="color:var(--text-muted);margin:0;font-size:.9rem">Отметьте нужные продукты в списке — помогу оформить заявку на подключение и настроить обмен с учётом.</p>
+<span style="display:inline-block;padding:.28rem .8rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:.6rem">Партнёрское подключение Т-Бизнес • Бесплатно для ИП и ООО</span>
+<h1 style="margin:0 0 .55rem;font-size:1.65rem;line-height:1.25">Открытие счёта, регистрация ИП/ООО и сервисы для бизнеса по всей России</h1>
+<p style="color:var(--text-muted);margin:0 auto .9rem;font-size:.92rem;line-height:1.5">Отметьте нужные продукты Т-Бизнес — передам заявку на подключение без визита в офис, а при необходимости свяжу счёт с облачной 1С:Фреш.</p>
+<div style="display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;font-size:.76rem">
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">РКО и АУСН</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">Регистрация ИП/ООО (0 ₽ пошлина)</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">Эквайринг и СБП</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">КЭП и кредиты бизнесу</span>
+</div>
 </div>
 <form id="tb-home-form" method="POST" action="/" class="contact-form" style="max-width:100%">
 {% csrf_token %}
@@ -97,7 +110,7 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 13 2 2 4-4"/></svg>
 </div>
 <span style="display:inline-block;padding:.35rem .9rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:1rem">Для ИП и малого бизнеса по всей России • УСН, АУСН, Патент, ОСНО</span>
-<h1 style="max-width:760px;margin:0 auto 1rem;line-height:1.2">Подключение и настройка 1С:Фреш для ИП и малого бизнеса по всей России</h1>
+<h2 style="max-width:760px;margin:0 auto 1rem;font-size:1.75rem;line-height:1.25">Подключение и настройка 1С:Фреш для ИП и малого бизнеса по всей России</h2>
 <p style="max-width:660px;margin:0 auto 1.8rem;color:var(--text-muted);font-size:1.05rem;line-height:1.6">Перенесу вашу базу в 1С:Фреш за 1 день, настрою учёт под ваш налоговый режим (УСН, АУСН, Патент, ОСНО) и возьму на себя техническую поддержку — без покупки серверов и сисадмина.</p>
 <div style="max-width:640px;margin:0 auto 1.4rem;padding:.65rem 1rem;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fde68a;font-size:.88rem"><b>Предзаказ на подключение 1С:Фреш:</b> выставление счетов на лицензии откроется сразу после завершения активации партнёрского статуса 1С. Сейчас можно рассчитать тариф и забронировать подключение в первую очередь.</div>
 
