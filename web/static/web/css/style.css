@@ -23,7 +23,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg-page); color: var(--text-main); font-family: var(--font-main); font-size: var(--fs-body); line-height: 1.6; min-height: 100vh; }
-header { width: 100%; padding: 0.75rem 2rem; display: flex; justify-content: center; position: sticky; top: 0; z-index: 100; background: #080d1a; border-bottom: 1px solid rgba(0, 210, 255, 0.35); }
+header { width: 100%; padding: 0.45rem 1.5rem; display: flex; justify-content: center; position: sticky; top: 0; z-index: 100; background: #080d1a; border-bottom: 1px solid rgba(0, 210, 255, 0.35); }
 .site-header { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
 .logo { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; line-height: 1; }
 .logo a { color: inherit; text-decoration: none; }
@@ -32,7 +32,7 @@ header { width: 100%; padding: 0.75rem 2rem; display: flex; justify-content: cen
 .top-nav a { color: var(--text-main); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
 .top-nav a:hover { color: var(--accent); }
 .top-nav a.nav-accent { color: var(--accent); font-weight: 500; }
-.site-wrapper { width: min(94%, 1040px); margin: var(--gap-block) auto; display: flex; flex-direction: column; gap: var(--gap-block); }
+.site-wrapper { width: 100%; max-width: 760px; margin: 0; margin: var(--gap-block) auto; display: flex; flex-direction: column; gap: var(--gap-block); }
 main, section { width: 100%; padding: var(--section-padding); background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft); }
 main { display: flex; flex-direction: column; align-items: center; text-align: center; }
 h1 { font-size: var(--fs-h1); margin-bottom: 0.75rem; line-height: 1.28; font-weight: 700; color: #fff; }
@@ -92,6 +92,58 @@ main p { color: var(--text-muted); margin-bottom: 1.25rem; max-width: 680px; fon
 .cookie-bar { display: none; position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); width: calc(100% - 2rem); max-width: 760px; background: #080d1a; border: 1px solid var(--accent); border-radius: 14px; padding: 0.85rem 1.2rem; z-index: 999; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7); align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080d1a; color: var(--text-muted); font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid rgba(0, 210, 255, 0.35); }
 
-.hero-open { width: 100%; text-align: center; padding: 1.2rem 0.5rem 0.4rem; }
-.hero-open h1 { max-width: 980px; margin: 0 auto 0.85rem; }
+.hero-open { width: 100%; text-align: left; padding: 0.2rem 0 0.9rem; }
+.hero-open h1 { max-width: 760px; margin: 0; line-height: 1.35; }
 .hero-open p { max-width: 780px; margin: 0 auto 1.2rem; color: var(--text-muted); font-size: 1.02rem; }
+
+.page-layout {
+    width: min(95%, 1060px);
+    margin: 1.4rem auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.6rem;
+}
+.side-nav {
+    width: 240px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 3.4rem;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    box-shadow: var(--shadow-soft);
+}
+.side-nav-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 0.2rem 0 0.4rem 0.6rem;
+    font-weight: 600;
+}
+.side-nav a.nav-link {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.42rem 0.65rem;
+    border-radius: 9px;
+    transition: background 0.15s, color 0.15s;
+}
+.side-nav a.nav-link:hover {
+    background: rgba(0, 210, 255, 0.1);
+    color: var(--accent);
+}
+.side-nav hr {
+    border: none;
+    border-top: 1px solid var(--glass-border);
+    margin: 0.5rem 0;
+}
+@media (max-width: 900px) {
+    .page-layout { flex-direction: column; }
+    .side-nav { width: 100%; position: static; }
+}

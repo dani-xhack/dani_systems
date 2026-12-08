@@ -28,22 +28,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Dani Systems", "url": "https://danisystems.top", "description": "Подключение и настройка 1С:Фреш для ИП и ООО по всей России (УСН, АУСН, Патент, ОСНО), агентское оформление сервисов Т-Бизнес.", "areaServed": "RU", "priceRange": "от 4500 RUB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит оформление расчётного счёта или регистрации ИП/ООО в Т-Бизнес через ваш сайт?", "acceptedAnswer": {"@type": "Answer", "text": "Подача заявки через платформу Dani Systems для вас полностью бесплатна. Вы выбираете нужные продукты в списке (расчётный счёт, регистрация ИП или ООО, торговый или интернет-эквайринг, КЭП), я передаю заявку на подключение в АО «ТБанк», а дальше представитель банка привозит документы в удобное место и время."}}, {"@type": "Question", "name": "Подходит ли счёт в Т-Банке (Т-Бизнес) для АУСН и прямого обмена с 1С:Фреш?", "acceptedAnswer": {"@type": "Answer", "text": "Да, Т-Банк входит в официальный реестр уполномоченных банков ФНС для работы на АУСН (8% и 20%), а также полностью подходит для УСН, Патента и ОСНО. После открытия счёта мы можем настроить прямой обмен выписками и платёжными поручениями с 1С:Фреш по технологии ДиректБанк без ручной выгрузки файлов."}}, {"@type": "Question", "name": "Можно ли перенести мою старую базу в 1С:Фреш?", "acceptedAnswer": {"@type": "Answer", "text": "Да, перенесём справочники, документы, настройки и историю. Ошибки при самостоятельном переносе могут стоить недель восстановления, поэтому лучше доверить это специалисту."}}, {"@type": "Question", "name": "Входит ли подписка 1С:Фреш в стоимость пакетов и как оформляются документы?", "acceptedAnswer": {"@type": "Answer", "text": "Сама подписка на сервис 1С:Фреш оплачивается отдельно от моих услуг по настройке и сопровождению. Как партнёр 1С я оформляю для вас тариф «Базовый» (6 или 12 месяцев) или «ПРОФ» (1, 3, 6 или 12 месяцев, плюс 30 дней бесплатного теста для новых пользователей). Вы можете оплатить подписку и услуги одним платежом по единому Счёту на оплату — в Счёте и закрывающем УПД они будут выделены отдельными строками."}}, {"@type": "Question", "name": "Входит ли обмен с банками в базовый пакет?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, настройка интеграции и обмена выписками с расчётными счетами банков (ДиректБанк) оформляется как отдельная платная услуга (от 2 500 ₽) под ваш конкретный банк."}}, {"@type": "Question", "name": "А если в офисе или дома пропадёт интернет?", "acceptedAnswer": {"@type": "Answer", "text": "1С:Фреш работает в любом браузере даже с мобильного интернета. При необходимости я настрою автономное рабочее место (АРМ), чтобы вы могли работать даже при обрывах связи."}}, {"@type": "Question", "name": "Сложно ли бухгалтеру или руководителю переучиваться?", "acceptedAnswer": {"@type": "Answer", "text": "Интерфейс точно такой же, как в привычной коробочной 1С. Я проведу первичное обучение и буду на связи в рамках пакета консультаций."}}]}]}</script>
 </head>
 <body>
-<header style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:none;padding:.65rem 2rem;margin:0;min-height:auto;box-sizing:border-box;flex-wrap:wrap;gap:.8rem">
-<div class="logo" style="margin:0;font-size:1.35rem;line-height:1"><a href="/" style="color:inherit;text-decoration:none">Dani Systems</a></div>
-<nav style="display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap">
-<a href="#services" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Тарифы</a>
-<a href="#reviews" style="color:var(--text-main);text-decoration:none;font-size:.95rem">Отзывы</a>
-<a href="{% url 'blog_list' %}" style="color:var(--text-main);text-decoration:none;font-weight:500;font-size:.95rem">Блог</a>
-<a href="#contact" style="color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem">Оставить заявку</a>
-{% if user.is_authenticated %}
-<a href="{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn" style="padding:.35rem 1rem;font-size:.85rem;margin:0">Кабинет</a>
-{% else %}
-<a href="{% url 'register_client' %}" rel="nofollow" style="color:var(--text-main);text-decoration:none;font-size:.9rem">Регистрация</a>
-<a href="{% url 'login' %}" rel="nofollow" class="btn" style="padding:.35rem 1rem;font-size:.85rem;margin:0">Войти</a>
-{% endif %}
-</nav>
+<header style="justify-content:flex-start;padding:.45rem 1.5rem">
+<div class="logo" style="margin:0;font-size:1.2rem;line-height:1"><a href="/" style="color:inherit;text-decoration:none">Dani Systems</a></div>
 </header>
 
+<div class="page-layout">
 <div class="site-wrapper">
 <div class="hero-open">
 <h1>Сервисы для старта и автоматизации бизнеса: подключение РКО и эквайринга Т-Бизнес, настройка 1С:Фреш по всей России</h1>
@@ -88,7 +77,7 @@
 </section>
 
 <hr class="hero-divider">
-<div style="margin-bottom:.8rem">
+<div id="fresh-1c" style="margin-bottom:.8rem">
 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 13 2 2 4-4"/></svg>
 </div>
 <span style="display:inline-block;padding:.35rem .9rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:1rem">Для ИП и малого бизнеса по всей России • УСН, АУСН, Патент, ОСНО</span>
@@ -233,7 +222,7 @@
 </div>
 </section>
 
-<section class="faq">
+<section id="faq" class="faq">
 <h2>Частые вопросы</h2>
 <details class="faq-item">
 <summary>Сколько стоит оформление расчётного счёта или регистрации ИП/ООО в Т-Бизнес через ваш сайт?</summary>
@@ -351,6 +340,25 @@
 </form>
 
 </section>
+</div>
+
+<aside class="side-nav" aria-label="Навигация по сайту">
+  <div class="side-nav-title">Навигация</div>
+  <a href="#tb-home-form" class="nav-link">Сервисы Т-Бизнес</a>
+  <a href="#fresh-1c" class="nav-link">1С:Фреш (предзаказ)</a>
+  <a href="#services" class="nav-link">Тарифы и калькулятор</a>
+  <a href="#faq" class="nav-link">Частые вопросы</a>
+  <a href="{% url 'blog_list' %}" class="nav-link">Статьи блога</a>
+  <a href="#reviews" class="nav-link">Отзывы клиентов</a>
+  <a href="#contact" class="nav-link" style="color:var(--accent);font-weight:600">Оставить заявку</a>
+  <hr>
+  {% if user.is_authenticated %}
+  <a href="{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn btn-sm" style="text-align:center">Личный кабинет</a>
+  {% else %}
+  <a href="{% url 'login' %}" rel="nofollow" class="btn btn-sm" style="text-align:center">Войти в кабинет</a>
+  <a href="{% url 'register_client' %}" rel="nofollow" class="nav-link" style="text-align:center;font-size:.84rem;color:var(--text-muted)">Регистрация ИП / ООО</a>
+  {% endif %}
+</aside>
 </div>
 
 <footer style="display:flex;flex-direction:column;align-items:center;gap:.6rem">
