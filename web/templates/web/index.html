@@ -68,18 +68,20 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 
 <div class="site-wrapper">
 <main style="padding-bottom:2rem;background:radial-gradient(circle at 50% 0%,rgba(0,210,255,.12),transparent 65%)">
-<section class="service-card" style="max-width:740px;margin:0 auto 2.5rem;padding:1.6rem;text-align:left;border-color:var(--accent)">
-<div style="text-align:center;margin-bottom:1.1rem">
-<span style="display:inline-block;padding:.28rem .8rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:.6rem">Партнёрское подключение Т-Бизнес • Бесплатно для ИП и ООО</span>
-<h1 style="margin:0 0 .55rem;font-size:1.65rem;line-height:1.25">Открытие счёта, регистрация ИП/ООО и сервисы для бизнеса по всей России</h1>
-<p style="color:var(--text-muted);margin:0 auto .9rem;font-size:.92rem;line-height:1.5">Отметьте нужные продукты Т-Бизнес — передам заявку на подключение без визита в офис, а при необходимости свяжу счёт с облачной 1С:Фреш.</p>
-<div style="display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;font-size:.76rem">
-  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">РКО и АУСН</span>
-  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">Регистрация ИП/ООО (0 ₽ пошлина)</span>
-  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">Эквайринг и СБП</span>
-  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.1);color:var(--accent)">КЭП и кредиты бизнесу</span>
+<section aria-label="Подключение сервисов Т-Бизнес" style="max-width:860px;margin:0 auto 3.2rem;padding-bottom:2.8rem;border-bottom:1px solid var(--glass-border)">
+<div style="margin-bottom:.8rem">
+<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8"/><path d="M12 8v8"/></svg>
 </div>
+<span style="display:inline-block;padding:.35rem .95rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:1rem">Официальный партнёр Т-Бизнес • Бесплатно для ИП и ООО по всей России</span>
+<h1 style="max-width:780px;margin:0 auto .9rem;line-height:1.2">Открытие счёта, регистрация ИП/ООО и сервисы для бизнеса по всей России</h1>
+<p style="max-width:660px;margin:0 auto 1.3rem;color:var(--text-muted);font-size:1.02rem;line-height:1.6">Отметьте нужные продукты Т-Бизнес — передам заявку на подключение без визита в офис и при необходимости свяжу счёт с облачной 1С:Фреш.</p>
+<div style="display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;margin-bottom:1.6rem">
+  <span style="padding:.3rem .75rem;border-radius:10px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.25);color:var(--accent)">РКО и АУСН 8%/20%</span>
+  <span style="padding:.3rem .75rem;border-radius:10px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.25);color:var(--accent)">Регистрация ИП/ООО (0 ₽ пошлина)</span>
+  <span style="padding:.3rem .75rem;border-radius:10px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.25);color:var(--accent)">Эквайринг и СБП</span>
+  <span style="padding:.3rem .75rem;border-radius:10px;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.25);color:var(--accent)">КЭП и кредиты бизнесу</span>
 </div>
+<div class="service-card" style="max-width:740px;margin:0 auto;padding:1.6rem;text-align:left;border-color:var(--accent);box-shadow:0 12px 36px rgba(0,210,255,.12)">
 <form id="tb-home-form" method="POST" action="/" class="contact-form" style="max-width:100%">
 {% csrf_token %}
 <div class="dd-box" id="dd-box">
@@ -104,6 +106,7 @@ details.faq-item p{margin-top:.8rem;margin-bottom:0}
 <button type="submit" class="btn" style="width:100%">Отправить заявку на подключение</button>
 </form>
 <p id="tb-ok" style="display:none;color:#4ade80;font-weight:600;margin-top:.8rem;text-align:center">Заявка принята! Передаю данные на подключение и свяжусь с вами.</p>
+</div>
 </section>
 
 <div style="margin-bottom:.8rem">
