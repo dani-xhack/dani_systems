@@ -97,7 +97,7 @@ footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080
 .hero-open p { max-width: 780px; margin: 0 auto 1.2rem; color: var(--text-muted); font-size: 1.02rem; }
 
 .page-layout {
-    width: min(96%, 1180px);
+    width: min(97%, 1240px);
     margin: 1.4rem auto;
     display: flex;
     align-items: flex-start;
@@ -110,6 +110,7 @@ footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080
     position: sticky;
     top: 4.8rem;
     margin-top: 2.8rem;
+    margin-right: -0.4rem;
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
@@ -148,3 +149,11 @@ footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080
     .page-layout { flex-direction: column; }
     .side-nav { width: 100%; position: static; }
 }
+
+.side-nav a.nav-link.active {
+    background: rgba(0, 210, 255, 0.14);
+    color: var(--accent);
+    font-weight: 600;
+}
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.35s ease; }
+.reveal.in { opacity: 1; transform: none; }

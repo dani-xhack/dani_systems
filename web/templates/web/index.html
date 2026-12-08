@@ -515,6 +515,29 @@ const TB_PRODS=[
     if(res.ok){this.reset();upd();document.getElementById('tb-ok').style.display='block';if(typeof ym==='function')ym(114886431,'reachGoal','lead_submit');}
   });
 })();
+
+(function(){
+  const links=[...document.querySelectorAll('.side-nav a.nav-link[href^="#"]')];
+  const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window && targets.length){
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(e.isIntersecting){
+          links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+        }
+      });
+    },{rootMargin:'-25% 0px -60% 0px'});
+    targets.forEach(t=>io.observe(t));
+  }
+  const secs=[...document.querySelectorAll('.site-wrapper > main, .site-wrapper > section')];
+  secs.forEach((s,i)=>{if(i>0)s.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    const rio=new IntersectionObserver(es=>{
+      es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});
+    },{threshold:0.08});
+    secs.forEach(s=>rio.observe(s));
+  }else{secs.forEach(s=>s.classList.add('in'));}
+})();
 </script>
 </body></html>
 
