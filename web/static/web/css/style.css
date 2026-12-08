@@ -154,6 +154,7 @@ footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080
     overflow: hidden;
     background: var(--bg-elevated);
     border: 1px solid var(--glass-border);
+    border-width: clamp(0px, (900px - 100vw) * 999, 1px);
     color: var(--accent);
     border-radius: 10px;
     display: inline-flex;
