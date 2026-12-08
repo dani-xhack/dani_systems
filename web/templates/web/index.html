@@ -533,8 +533,8 @@ const TB_PRODS=[
   secs.forEach((s,i)=>{if(i>0)s.classList.add('reveal');});
   if('IntersectionObserver' in window){
     const rio=new IntersectionObserver(es=>{
-      es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}});
-    },{threshold:0.08});
+      es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),120);rio.unobserve(e.target);}});
+    },{threshold:0.15,rootMargin:'0px 0px -12% 0px'});
     secs.forEach(s=>rio.observe(s));
   }else{secs.forEach(s=>s.classList.add('in'));}
 })();
