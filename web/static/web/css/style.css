@@ -191,3 +191,21 @@ footer { width: 100%; padding: 2.5rem 2rem; text-align: center; background: #080
 }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
 .reveal.in { opacity: 1; transform: none; }
+
+.tp-wrap { width: min(95%, 960px); margin: 1.5rem auto; display: flex; flex-direction: column; gap: 1.5rem; }
+.tp-hero { text-align: center; padding: 1.5rem; }
+.tp-hero h1 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.tp-hero p { max-width: 760px; margin: 0 auto; color: var(--text-muted); font-size: 0.94rem; }
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-bottom: 1.25rem; width: 100%; }
+.tp-grid > .service-card, .tp-hex-box > .service-card { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; padding: 1.1rem 1.2rem; }
+.tp-form-card { max-width: 500px; margin: 0 auto; padding: 1.25rem; }
+.tp-form-card h3 { margin-bottom: 0.75rem; color: var(--accent); text-align: center; font-size: 1.02rem; }
+.tp-input { width: 100%; padding: 0.65rem 0.9rem; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--text-main); font-family: inherit; font-size: 0.9rem; margin-bottom: 0.65rem; }
+.tp-input:focus { outline: none; border-color: var(--accent); }
+.tp-hex-box { height: 240px; overflow-y: auto; padding: 0.75rem; border-radius: 12px; border: 1px solid rgba(0, 210, 255, 0.35); background: #080d1a; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.1rem; }
+.tp-hex-code { font-family: monospace; font-size: 0.84rem; color: var(--accent); word-break: break-all; margin-bottom: 0.5rem; }
+.tp-hex-plain { font-size: 0.92rem; color: var(--text-main); white-space: pre-wrap; margin-bottom: 0.5rem; }
+.tp-bot-ans { margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid rgba(0, 210, 255, 0.35); background: #080d1a; font-size: 0.9rem; display: none; }
+.tp-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.5rem 1.1rem; font-size: 0.86rem; font-weight: 600; border-radius: 10px; border: 1px solid rgba(0, 210, 255, 0.45); background: var(--bg-elevated); color: var(--accent); cursor: pointer; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.tp-btn:hover { background: var(--accent); color: #06101f; }
+.tp-btn-full { width: 100%; }
