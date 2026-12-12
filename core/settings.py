@@ -3,8 +3,15 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-dev-key-dani-systems')
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+import sys
+from django.core.exceptions import ImproperlyConfigured
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if DEBUG or 'pytest' in sys.modules:
+        SECRET_KEY = 'django-insecure-local-dev-only-key'
+    else:
+        raise ImproperlyConfigured('DJANGO_SECRET_KEY must be set when DEBUG is False')
 
 SERVER_IP = os.environ.get('DJANGO_SERVER_IP', '')
 SITE_DOMAIN = os.environ.get("SITE_DOMAIN", "").strip()

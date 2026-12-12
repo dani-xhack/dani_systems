@@ -1,3 +1,4 @@
+import re
 from django.utils import timezone
 from .max_notify import send_max_lead
 from .models import RecommendedService, Lead, Ticket, Partner, Review, Post, ClientProfile, Invoice
@@ -84,10 +85,22 @@ def cabinet(request):
             return redirect('/cabinet/?saved=1')
         elif act == 'invoice':
             tr = request.POST.get('tariff', 'base')
-            mo = int(request.POST.get('months', 12) or 12)
-            se = max(0, min(10, int(request.POST.get('sessions', 0) or 0)))
-            if tr == 'base' and mo not in (6, 12): mo = 12
-            if tr == 'trial': mo = 1
+            if tr not in ('none', 'trial', 'base', 'prof'):
+                tr = 'base'
+            try:
+                mo = int(request.POST.get('months', 12) or 12)
+            except (ValueError, TypeError):
+                mo = 12
+            try:
+                se = max(0, min(10, int(request.POST.get('sessions', 0) or 0)))
+            except (ValueError, TypeError):
+                se = 0
+            if tr == 'base' and mo not in (6, 12):
+                mo = 12
+            elif tr == 'prof' and mo not in (1, 3, 6, 12):
+                mo = 12
+            elif tr == 'trial':
+                mo = 1
             lines, total = [], 0
             if tr == 'trial':
                 lines.append("Подписка 1С:Фреш — Тест 30 дней — 0 ₽")
@@ -250,8 +263,9 @@ def complete_ticket(request, ticket_id):
         if result_text:
             ticket.result = result_text
             try:
-                ticket.time_spent = ticket.time_spent + max(0, int(time_spent))
-            except ValueError:
+                added_mins = max(1, min(600, int(time_spent)))
+                ticket.time_spent = min(60000, ticket.time_spent + added_mins)
+            except (ValueError, TypeError):
                 pass
             ticket.revision_comment = ''
             ticket.status = 'on_review'

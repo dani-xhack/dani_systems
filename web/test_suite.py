@@ -85,3 +85,23 @@ def test_teleport_jokes_and_hex_jokes(client):
     res = client.get('/teleport/')
     assert res.status_code == 200
     assert 'd0 9f d1 80 d0 b8 d0 b2 d0 b5 d1 82' in res.content.decode('utf-8')
+
+
+@pytest.mark.django_db
+def test_audit_fixes_profile_tariff_and_partner_time(client):
+    from django.contrib.auth.models import User
+    from web.models import Partner, Ticket, ClientProfile
+    u = User.objects.create_user(username='audit_client', password='Password123!')
+    client.force_login(u)
+    res_prof = client.post('/cabinet/', {'action': 'profile', 'company_name': 'ООО Тест', 'inn': '77-01-123456', 'kpp': '7701-01-001'})
+    assert res_prof.status_code == 302
+    assert ClientProfile.objects.get(user=u).inn == '7701123456'
+    res_bad_tariff = client.post('/cabinet/', {'action': 'invoice', 'tariff': 'prof', 'months': 'invalid_999', 'sessions': 'abc', 'srv_start': '1'})
+    assert res_bad_tariff.status_code == 302
+    pu = User.objects.create_user(username='audit_partner', password='Password123!')
+    partner = Partner.objects.create(user=pu, phone='+79990001122', is_active=True)
+    t = Ticket.objects.create(user=u, client_name='Клиент', phone='+79990001122', subject='Тест', description='Описание', partner=partner, status='in_progress')
+    client.force_login(pu)
+    client.post(f'/partner/complete/{t.id}/', {'result': 'Готово', 'time_spent': '999999'})
+    t.refresh_from_db()
+    assert t.time_spent == 600
