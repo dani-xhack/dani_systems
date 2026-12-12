@@ -1,0 +1,584 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dani Systems — Подключение сервисов Т-Бизнес (РКО, регистрация ИП и ООО) и настройка 1С:Фреш по всей России</title>
+<meta name="description" content="Бесплатное агентское подключение расчётного счёта Т-Бизнес, регистрации ИП и ООО, эквайринга и КЭП, а также настройка облачной 1С:Фреш для бизнеса на УСН, АУСН, Патенте и ОСНО по всей России.">
+<meta name="keywords" content="открыть расчётный счёт ИП, Т-Бизнес подключение, регистрация ИП ООО, 1С Фреш настройка, УСН, АУСН, Патент, ОСНО, эквайринг">
+<link rel="canonical" href="https://danisystems.top">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danisystems.top">
+<meta property="og:title" content="Dani Systems — Сервисы Т-Бизнес (РКО, регистрация ИП/ООО) и настройка 1С:Фреш">
+<meta property="og:description" content="Подключение расчётного счёта, эквайринга и регистрации бизнеса в Т-Бизнес, а также перенос и настройка учёта в 1С:Фреш по всей России.">
+<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114886431', 'ym');
+
+    ym(114886431, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114886431" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Dani Systems", "url": "https://danisystems.top", "description": "Подключение и настройка 1С:Фреш для ИП и ООО по всей России (УСН, АУСН, Патент, ОСНО), агентское оформление сервисов Т-Бизнес.", "areaServed": "RU", "priceRange": "от 4500 RUB"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит оформление расчётного счёта или регистрации ИП/ООО в Т-Бизнес через ваш сайт?", "acceptedAnswer": {"@type": "Answer", "text": "Подача заявки через платформу Dani Systems для вас полностью бесплатна. Вы выбираете нужные продукты в списке (расчётный счёт, регистрация ИП или ООО, торговый или интернет-эквайринг, КЭП), я передаю заявку на подключение в АО «ТБанк», а дальше представитель банка привозит документы в удобное место и время."}}, {"@type": "Question", "name": "Подходит ли счёт в Т-Банке (Т-Бизнес) для АУСН и прямого обмена с 1С:Фреш?", "acceptedAnswer": {"@type": "Answer", "text": "Да, Т-Банк входит в официальный реестр уполномоченных банков ФНС для работы на АУСН (8% и 20%), а также полностью подходит для УСН, Патента и ОСНО. После открытия счёта мы можем настроить прямой обмен выписками и платёжными поручениями с 1С:Фреш по технологии ДиректБанк без ручной выгрузки файлов."}}, {"@type": "Question", "name": "Можно ли перенести мою старую базу в 1С:Фреш?", "acceptedAnswer": {"@type": "Answer", "text": "Да, перенесём справочники, документы, настройки и историю. Ошибки при самостоятельном переносе могут стоить недель восстановления, поэтому лучше доверить это специалисту."}}, {"@type": "Question", "name": "Входит ли подписка 1С:Фреш в стоимость пакетов и как оформляются документы?", "acceptedAnswer": {"@type": "Answer", "text": "Сама подписка на сервис 1С:Фреш оплачивается отдельно от моих услуг по настройке и сопровождению. Как партнёр 1С я оформляю для вас тариф «Базовый» (6 или 12 месяцев) или «ПРОФ» (1, 3, 6 или 12 месяцев, плюс 30 дней бесплатного теста для новых пользователей). Вы можете оплатить подписку и услуги одним платежом по единому Счёту на оплату — в Счёте и закрывающем УПД они будут выделены отдельными строками."}}, {"@type": "Question", "name": "Входит ли обмен с банками в базовый пакет?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, настройка интеграции и обмена выписками с расчётными счетами банков (ДиректБанк) оформляется как отдельная платная услуга (от 2 500 ₽) под ваш конкретный банк."}}, {"@type": "Question", "name": "А если в офисе или дома пропадёт интернет?", "acceptedAnswer": {"@type": "Answer", "text": "1С:Фреш работает в любом браузере даже с мобильного интернета. При необходимости я настрою автономное рабочее место (АРМ), чтобы вы могли работать даже при обрывах связи."}}, {"@type": "Question", "name": "Сложно ли бухгалтеру или руководителю переучиваться?", "acceptedAnswer": {"@type": "Answer", "text": "Интерфейс точно такой же, как в привычной коробочной 1С. Я проведу первичное обучение и буду на связи в рамках пакета консультаций."}}]}]}</script>
+</head>
+<body>
+<header style="justify-content:space-between;padding:.45rem 1.5rem">
+<div class="logo" style="margin:0;font-size:1.2rem;line-height:1"><a href="/" style="color:inherit;text-decoration:none">Dani Systems</a></div>
+<button type="button" class="mob-nav-btn" id="mob-nav-btn" aria-label="Меню"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><circle cx="5" cy="5" r="1.8"/><circle cx="13" cy="5" r="1.8"/><circle cx="5" cy="13" r="1.8"/><circle cx="13" cy="13" r="1.8"/></svg></button>
+</header>
+
+<div class="page-layout">
+<div class="site-wrapper">
+<div class="hero-open">
+<h1>Сервисы для старта и автоматизации бизнеса: подключение РКО и эквайринга Т-Бизнес, настройка 1С:Фреш по всей России</h1>
+</div>
+
+<main>
+<section aria-label="Подключение сервисов Т-Бизнес и 1С:Фреш" style="width:100%;padding:0;background:none;border:none;box-shadow:none">
+<span class="badge-pill">Партнёрское подключение Т-Бизнес • Бесплатно для ИП и ООО</span>
+<h2 style="margin:0 auto .6rem">Открытие счёта, регистрация бизнеса и эквайринг в Т-Банке</h2>
+<p style="margin:0 auto 1.1rem;max-width:720px;line-height:1.55"><b>Как подключить:</b> отметьте нужные продукты в списке ниже и оставьте контакты — я передам заявку на оформление в АО «ТБанк», а представитель банка свяжется с вами и привезёт документы в удобное место без визита в офис.<br><span style="font-size:.86rem">Если вам нужна облачная бухгалтерия и настройка учёта — <a href="#fresh-1c" style="color:var(--accent);text-decoration:underline">перейдите к расчёту 1С:Фреш ниже ↓</a></span></p>
+<div style="display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;font-size:.75rem;margin-bottom:1.3rem">
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">РКО и АУСН 8%/20%</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">Регистрация ИП/ООО (0 ₽)</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">Эквайринг и СБП</span>
+  <span style="padding:.22rem .6rem;border-radius:8px;background:rgba(0,210,255,.08);color:var(--accent)">КЭП и обмен с 1С:Фреш</span>
+</div>
+<div style="width:100%;text-align:left">
+<form id="tb-home-form" method="POST" action="/" class="contact-form" style="max-width:100%">
+{% csrf_token %}
+<div class="dd-box" id="dd-box">
+  <button type="button" class="dd-btn" onclick="document.getElementById('dd-list').classList.toggle('open')">
+    <span id="dd-label">Выберите продукты Т-Бизнес (можно несколько)...</span>
+    <span style="color:var(--accent)">▼</span>
+  </button>
+  <div class="dd-list" id="dd-list"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem">
+  <input type="text" id="f-comp" placeholder="Компания или ИП (если открыто)" style="margin:0">
+  <input type="text" id="f-inn" inputmode="numeric" maxlength="12" placeholder="ИНН (10 или 12 цифр)" style="margin:0">
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem">
+  <input type="text" id="f-fio" placeholder="Фамилия, имя, отчество" required style="margin:0">
+  <input type="tel" id="f-phone" placeholder="Телефон для связи" required style="margin:0">
+</div>
+<label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.2rem 0">
+<input type="checkbox" name="agree_pdn" required style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
+<span>Даю согласие на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
+</label>
+<button type="submit" class="btn" style="width:100%">Оформить бесплатную заявку в Т-Бизнес</button>
+</form>
+<p id="tb-ok" style="display:none;color:#4ade80;font-weight:600;margin-top:.8rem;text-align:center">Заявка принята! Передаю данные на подключение и свяжусь с вами.</p>
+</div>
+</section>
+
+<hr class="hero-divider">
+<div id="fresh-1c" style="margin-bottom:.8rem">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 13 2 2 4-4"/></svg>
+</div>
+<span style="display:inline-block;padding:.35rem .9rem;border-radius:20px;border:1px solid var(--accent);color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:1rem">Для ИП и малого бизнеса по всей России • УСН, АУСН, Патент, ОСНО</span>
+<h2 style="max-width:740px;margin:0 auto .9rem">Облачная 1С:Фреш: перенос базы и настройка учёта под ваш режим</h2>
+<p style="max-width:660px;margin:0 auto 1.8rem;color:var(--text-muted);font-size:1.05rem;line-height:1.6">Перенесу вашу базу в 1С:Фреш за 1 день, настрою учёт под ваш налоговый режим (УСН, АУСН, Патент, ОСНО) и возьму на себя техническую поддержку — без покупки серверов и сисадмина.</p>
+<div style="max-width:640px;margin:0 auto 1.4rem;padding:.65rem 1rem;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fde68a;font-size:.88rem"><b>Предзаказ на подключение 1С:Фреш:</b> выставление счетов на лицензии откроется сразу после завершения активации партнёрского статуса 1С. Сейчас можно рассчитать тариф и забронировать подключение в первую очередь.</div>
+
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+<a href="#contact" class="btn">Оставить предзаказ</a>
+<a href="#services" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">Посмотреть тарифы</a>
+</div>
+
+<div class="pill-grid">
+<div class="pill"><b>Дипломированный 1С-специалист</b><span>Решаю задачи сам или через проверенных инженеров, без скриптов первой линии.</span></div>
+<div class="pill"><b>Работа в браузере 24/7</b><span>1С:Фреш работает с любого компьютера — не нужен сервер в офисе и ручные бэкапы.</span></div>
+<div class="pill"><b>Прозрачный личный кабинет</b><span>Контроль статусов задач и остатка часов пакета в реальном времени.</span></div>
+</div>
+</main>
+
+<section id="about" class="about">
+<h2>Почему Dani Systems?</h2>
+<div class="founder-row">
+  <figure class="founder-photo">
+    <img src="{% static 'web/img/founder.webp' %}" alt="Даниил Заксор — основатель Dani Systems, 1С-программист и партнёр Т-Бизнес" loading="lazy">
+    <figcaption><b style="color:var(--text-main)">Даниил Заксор</b><br>Основатель Dani Systems</figcaption>
+  </figure>
+  <div class="founder-bio">
+    <p>Я не просто перепродаю облачные тарифы — у меня профильный диплом 1С-программиста и практический опыт сопровождения малого бизнеса и ИП по всей России.</p>
+    <p>Сам настраиваю базы в 1С:Фреш под УСН, АУСН, Патент и ОСНО, подключаю банковские сервисы Т-Бизнес и настраиваю прямой обмен выписками. Поэтому мой пакет поддержки — это реальная инженерная помощь, а не чтение инструкций вслух.</p>
+  </div>
+</div>
+<div class="docs-grid">
+  <div class="doc-card" role="button" tabindex="0" onclick="openDoc('{% static 'web/img/tbank_cert.webp' %}?v=4', 'Сертификат официального партнёра АО «ТБанк»')">
+    <img src="{% static 'web/img/tbank_cert.webp' %}?v=4" alt="Сертификат партнёра Т-Банка — ИП Заксор Даниил Владимирович" loading="lazy">
+    <div>
+      <h3>Официальный партнёр Т-Банка</h3>
+      <p>Сертификат партнёра АО «ТБанк» (Т-Бизнес). Нажмите, чтобы открыть скан полностью →</p>
+    </div>
+  </div>
+  <div class="doc-card" role="button" tabindex="0" onclick="openDoc('{% static 'web/img/diplom.webp' %}?v=3', 'Диплом о профессиональной переподготовке «1С Программист» (256 часов)')">
+    <img src="{% static 'web/img/diplom.webp' %}?v=3" alt="Диплом о профессиональной переподготовке 1С Программист" loading="lazy">
+    <div>
+      <h3>Диплом «1С Программист»</h3>
+      <p>Профессиональная переподготовка (256 ч.) по внедрению и сопровождению 1С:Предприятие 8 →</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="services" class="services">
+<h2>Тарифы и услуги</h2>
+<div class="services-grid">
+<div class="service-card" style="display:flex;flex-direction:column;justify-content:space-between">
+<div>
+<h3>Пакет «Старт»</h3>
+<p style="color:var(--accent);font-weight:700;font-size:1.25rem;margin:.5rem 0">от 4 500 ₽</p>
+<p style="font-size:.9rem;color:var(--text-muted)">Быстрое подключение ИП и малого бизнеса к 1С:Фреш с настройкой под ваш режим налогообложения.</p>
+<ul style="text-align:left;margin:1rem 0">
+<li>Регистрация и настройка рабочей базы в 1С:Фреш</li>
+<li>Перенос текущей базы и справочников без потери данных</li>
+<li>Настройка прав доступа пользователей</li>
+</ul>
+</div>
+<a href="?plan=start#contact" class="btn" style="margin-top:1rem" onclick="setPlan('Пакет «Старт»')">Заказать «Старт»</a>
+</div>
+
+<div class="service-card" style="display:flex;flex-direction:column;justify-content:space-between;border-color:var(--accent)">
+<div>
+<h3>Пакет «Комфорт»</h3>
+<p style="color:var(--accent);font-weight:700;font-size:1.25rem;margin:.5rem 0">от 7 500 ₽ / мес</p>
+<p style="font-size:.9rem;color:var(--text-muted)">5 часов (300 минут) персональной поддержки и консультаций специалиста.</p>
+<ul style="text-align:left;margin:1rem 0">
+<li>5 часов консультаций и технической помощи в месяц</li>
+<li>Настройка отчётов, печатных форм и регламентных операций</li>
+<li>Личный кабинет с прозрачным учётом затраченных минут</li>
+<li>Приоритетная реакция на срочные вопросы</li>
+</ul>
+</div>
+<a href="?plan=comfort#contact" class="btn" style="margin-top:1rem" onclick="setPlan('Пакет «Комфорт»')">Выбрать «Комфорт»</a>
+</div>
+</div>
+
+<div class="service-card" style="width:100%;margin-top:1.25rem;padding:1.2rem 1.5rem;text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+<div>
+<strong style="color:var(--accent);font-size:1.05rem">Дополнительная услуга: Настройка обмена с банками</strong>
+<p style="font-size:.9rem;color:var(--text-muted);margin:.3rem 0 0">Подключение и отладка обмена 1С:Фреш с расчётными счетами (ДиректБанк / загрузка выписок для УСН, АУСН, ПСН, ОСНО) — оформляется отдельно по запросу.</p>
+</div>
+<span style="font-weight:700;color:var(--accent);white-space:nowrap">от 2 500 ₽</span>
+</div>
+
+<div class="service-card" style="width:100%;margin-top:1rem;padding:1.1rem 1.5rem;text-align:left;border-color:rgba(0,210,255,.35)">
+<strong style="color:var(--accent);font-size:1rem">Лицензия (подписка) на облако 1С:Фреш оформляется отдельно</strong>
+<p style="font-size:.88rem;color:var(--text-muted);margin:.35rem 0 0;line-height:1.5">Стоимость подписки 1С:Фреш не входит в пакеты услуг «Старт» и «Комфорт». Как официальный партнёр я подключаю подписку по тарифам 1С: <b>«Базовый»</b> (на 6 или 12 месяцев) и <b>«ПРОФ»</b> (на 1, 3, 6 или 12 месяцев; для новых клиентов — <b>30 дней бесплатно</b>). Оплатить подписку и мои услуги можно <b>одним платежом по единому Счёту</b> с закрытием по <b>УПД</b> (отдельными строками).</p>
+</div>
+
+<div id="calc" class="service-card" style="width:100%;margin-top:1.5rem;padding:1.6rem 1.8rem;text-align:left;border-color:var(--accent)">
+  <h3 style="margin-top:0;color:var(--accent);font-size:1.25rem">Калькулятор подписки 1С:Фреш и сопровождения</h3>
+  <p style="font-size:.88rem;color:var(--text-muted);margin:.2rem 0 1.2rem">Соберите конфигурацию под ваш бизнес — расчёт пойдёт в единый Счёт с закрытием по УПД.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
+    <div>
+      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Тариф облака 1С:Фреш</label>
+      <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+        <option value="none">Без подписки (уже есть 1С:Фреш)</option>
+        <option value="trial">Тест-драйв 30 дней — Бесплатно (новые клиенты)</option>
+        <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса)</option>
+        <option value="prof">Тариф «ПРОФ» (до 10 баз, 5 сеансов, 1С-Отчётность)</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Срок подписки 1С:Фреш</label>
+      <select id="c-months" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+        <option value="1">1 месяц</option>
+        <option value="3">3 месяца</option>
+        <option value="6">6 месяцев</option>
+        <option value="12" selected>12 месяцев</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Доп. сеансы (рабочие места)</label>
+      <select id="c-sessions" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+        <option value="0" selected>Не требуется (включено в тариф)</option>
+        <option value="1">+1 доп. сеанс</option>
+        <option value="2">+2 доп. сеанса</option>
+        <option value="3">+3 доп. сеанса</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--glass-border);display:flex;flex-direction:column;gap:.55rem">
+    <span style="font-size:.82rem;color:var(--text-muted)">Услуги Dani Systems (отдельной строкой в Счёте):</span>
+    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
+      <input type="checkbox" id="c-start" checked onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
+      <span>Пакет «Старт» — подключение, перенос базы и настройка учёта (разово) — <b>4 500 ₽</b></span>
+    </label>
+    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
+      <input type="checkbox" id="c-comfort" onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
+      <span>Пакет «Комфорт» — 5 часов (300 мин) поддержки на 1 месяц — <b>7 500 ₽</b></span>
+    </label>
+    <label style="display:flex;align-items:center;gap:.55rem;font-size:.92rem;cursor:pointer">
+      <input type="checkbox" id="c-bank" onchange="updCalc()" style="accent-color:var(--accent);width:16px;height:16px">
+      <span>Настройка обмена с банком (ДиректБанк / выписки, разово) — <b>2 500 ₽</b></span>
+    </label>
+  </div>
+
+  <div style="margin-top:1.2rem;padding:1rem 1.2rem;border-radius:12px;background:rgba(0,210,255,.07);border:1px solid rgba(0,210,255,.28);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div id="c-breakdown" style="font-size:.84rem;color:var(--text-muted);line-height:1.45"></div>
+      <div style="font-size:1.3rem;font-weight:700;color:var(--accent);margin-top:.25rem">Итого по счёту: <span id="c-total">22 600 ₽</span></div>
+    </div>
+    <a href="#contact" class="btn" style="margin:0" onclick="applyCalc()">Оформить расчёт</a>
+  </div>
+</div>
+</section>
+<section >
+<h2>Как мы работаем</h2>
+<div class="pill-grid">
+<div class="service-card" style="margin:0;text-align:left"><span class="step-num">1</span><h3>Заявка и аудит</h3><p style="font-size:.9rem;color:var(--text-muted)">Созваниваемся или списываемся в MAX, проверяем параметры вашего ИП или ООО (УСН, АУСН, Патент, ОСНО) и подбираем тариф 1С:Фреш.</p></div>
+<div class="service-card" style="margin:0;text-align:left"><span class="step-num">2</span><h3>Подключение за 1 день</h3><p style="font-size:.9rem;color:var(--text-muted)">Создаю рабочую базу в облаке 1С:Фреш, переношу справочники и остатки, настраиваю права доступа.</p></div>
+<div class="service-card" style="margin:0;text-align:left"><span class="step-num">3</span><h3>Обучение и старт</h3><p style="font-size:.9rem;color:var(--text-muted)">Показываю ключевые разделы для работы под ваш налоговый режим и выдаю доступ в личный кабинет поддержки.</p></div>
+<div class="service-card" style="margin:0;text-align:left"><span class="step-num">4</span><h3>Поддержка по пакету</h3><p style="font-size:.9rem;color:var(--text-muted)">Создаёте обращение в личном кабинете — видите статус, ответ специалиста и остаток из 5 часов пакета.</p></div>
+</div>
+</section>
+
+<section id="faq" class="faq">
+<h2>Частые вопросы</h2>
+<details class="faq-item">
+<summary>Сколько стоит оформление расчётного счёта или регистрации ИП/ООО в Т-Бизнес через ваш сайт?</summary>
+<p>Подача заявки через платформу Dani Systems для вас полностью бесплатна. Вы выбираете нужные продукты в списке (расчётный счёт, регистрация ИП или ООО, торговый или интернет-эквайринг, КЭП), я передаю заявку на подключение в АО «ТБанк», а дальше представитель банка привозит документы в удобное место и время.</p>
+</details>
+<details class="faq-item">
+<summary>Подходит ли счёт в Т-Банке (Т-Бизнес) для АУСН и прямого обмена с 1С:Фреш?</summary>
+<p>Да, Т-Банк входит в официальный реестр уполномоченных банков ФНС для работы на АУСН (8% и 20%), а также полностью подходит для УСН, Патента и ОСНО. После открытия счёта мы можем настроить прямой обмен выписками и платёжными поручениями с 1С:Фреш по технологии ДиректБанк без ручной выгрузки файлов.</p>
+</details>
+<details class="faq-item">
+<summary>Можно ли перенести мою старую базу в 1С:Фреш?</summary>
+<p>Да, перенесём справочники, документы, настройки и историю. Ошибки при самостоятельном переносе могут стоить недель восстановления, поэтому лучше доверить это специалисту.</p>
+</details>
+<details class="faq-item">
+<summary>Входит ли подписка 1С:Фреш в стоимость пакетов и как оформляются документы?</summary>
+<p>Сама подписка на сервис 1С:Фреш оплачивается отдельно от моих услуг по настройке и сопровождению. Как партнёр 1С я оформляю для вас тариф «Базовый» (6 или 12 месяцев) или «ПРОФ» (1, 3, 6 или 12 месяцев, плюс 30 дней бесплатного теста для новых пользователей). Вы можете оплатить подписку и услуги одним платежом по единому Счёту на оплату — в Счёте и закрывающем УПД они будут выделены отдельными строками.</p>
+</details>
+<details class="faq-item">
+<summary>Входит ли обмен с банками в базовый пакет?</summary>
+<p>Нет, настройка интеграции и обмена выписками с расчётными счетами банков (ДиректБанк) оформляется как отдельная платная услуга (от 2 500 ₽) под ваш конкретный банк.</p>
+</details>
+<details class="faq-item">
+<summary>А если в офисе или дома пропадёт интернет?</summary>
+<p>1С:Фреш работает в любом браузере даже с мобильного интернета. При необходимости я настрою автономное рабочее место (АРМ), чтобы вы могли работать даже при обрывах связи.</p>
+</details>
+<details class="faq-item">
+<summary>Сложно ли бухгалтеру или руководителю переучиваться?</summary>
+<p>Интерфейс точно такой же, как в привычной коробочной 1С. Я проведу первичное обучение и буду на связи в рамках пакета консультаций.</p>
+</details>
+</section>
+
+{% if latest_posts %}
+<section id="latest-blog" >
+<h2>Полезные статьи по АУСН и 1С:Фреш</h2>
+<div class="pill-grid">
+{% for post in latest_posts %}
+<article class="service-card" style="margin:0;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<div>
+<span style="font-size:.78rem;color:var(--accent)">{{ post.created_at|date:"d.m.Y" }}</span>
+<h3 style="margin:.4rem 0 .6rem;font-size:1.05rem;line-height:1.35"><a href="/blog/{{ post.id }}/" style="color:var(--text-main);text-decoration:none">{{ post.title }}</a></h3>
+<p style="font-size:.88rem;color:var(--text-muted);line-height:1.5;margin:0">{{ post.meta_description|default:post.text|truncatechars:130 }}</p>
+</div>
+<a href="/blog/{{ post.id }}/" style="display:inline-block;margin-top:1rem;color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none">Читать статью →</a>
+</article>
+{% endfor %}
+</div>
+<div style="margin-top:1.4rem;text-align:center">
+<a href="/blog/" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">Все статьи блога</a>
+</div>
+</section>
+{% endif %}
+
+<section id="reviews" class="reviews" style="margin-top:3rem">
+<h2>Отзывы клиентов</h2>
+{% if request.GET.review_sent %}
+<p style="color:#4ade80;text-align:center;margin-bottom:1.5rem;font-weight:600">Спасибо! Ваш отзыв отправлен и появится на сайте после проверки модератором.</p>
+{% endif %}
+{% if reviews %}
+<div style="position:relative;max-width:900px;margin:0 auto 2.5rem">
+<div id="rev-track" style="display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.5rem">
+{% for r in reviews|slice:":4" %}
+<div class="service-card" style="min-width:280px;flex:1 0 46%;scroll-snap-align:start;text-align:left;margin:0">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+<strong style="font-size:1.05rem">{{ r.name }}</strong>
+<span style="color:#fbbf24;letter-spacing:2px">{% if r.rating == 5 %}★★★★★{% elif r.rating == 4 %}★★★★☆{% elif r.rating == 3 %}★★★☆☆{% elif r.rating == 2 %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}</span>
+</div>
+<p style="font-size:.95rem;line-height:1.5;margin-bottom:.75rem">{{ r.text }}</p>
+<small style="color:var(--text-muted)">{{ r.created_at|date:"d.m.Y" }}</small>
+</div>
+{% endfor %}
+</div>
+<div style="display:flex;justify-content:center;gap:1rem;margin-top:.8rem">
+<button type="button" class="btn" onclick="document.getElementById('rev-track').scrollBy({left:-320,behavior:'smooth'})" style="padding:.4rem 1.1rem;font-size:1.1rem">‹</button>
+<button type="button" class="btn" onclick="document.getElementById('rev-track').scrollBy({left:320,behavior:'smooth'})" style="padding:.4rem 1.1rem;font-size:1.1rem">›</button>
+</div>
+</div>
+{% else %}
+<p style="color:var(--text-muted);text-align:center;margin-bottom:2rem">Пока нет опубликованных отзывов — станьте первым!</p>
+{% endif %}
+
+<div class="service-card" style="max-width:520px;margin:0 auto;text-align:left">
+<h3 style="margin-bottom:1rem;text-align:center;color:var(--accent)">Оставить отзыв</h3>
+<form method="POST" class="contact-form" style="margin:0 auto;max-width:100%">
+{% csrf_token %}
+<input type="hidden" name="form_type" value="review">
+<input type="text" name="name" placeholder="Ваше имя или компания" required>
+<select name="rating" style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:rgba(15,23,42,.8);color:#fff;font-family:inherit;font-size:1rem">
+<option value="5">Оценка: ★★★★★ (5 из 5)</option>
+<option value="4">Оценка: ★★★★☆ (4 из 5)</option>
+<option value="3">Оценка: ★★★☆☆ (3 из 5)</option>
+<option value="2">Оценка: ★★☆☆☆ (2 из 5)</option>
+<option value="1">Оценка: ★☆☆☆☆ (1 из 5)</option>
+</select>
+<textarea name="text" rows="3" placeholder="Напишите пару слов о нашей работе..." required style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:1rem"></textarea>
+<button type="submit" class="btn">Отправить отзыв</button>
+</form>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Готовы подключить 1С:Фреш для вашего бизнеса?</h2>
+<p style="color:var(--text-muted);margin-bottom:1.2rem">Оставьте контакты — разберу вашу задачу и подберу решение без навязывания лишних услуг.</p>
+{% if request.GET.success %}
+<p style="color:var(--accent);font-weight:bold;margin-bottom:1rem">Спасибо! Ваша заявка отправлена. Я свяжусь с вами в ближайшее время.</p>
+{% endif %}
+<form method="POST" class="contact-form">
+{% csrf_token %}
+<input type="text" name="name" placeholder="Ваше имя" required>
+<input type="tel" name="phone" placeholder="Телефон или MAX" required>
+<label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.2rem 0 .4rem">
+<input type="checkbox" name="agree_pdn" required style="width:16px;height:16px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
+<span>Даю согласие на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
+</label>
+<button type="submit" class="btn">Получить консультацию</button>
+</form>
+
+</section>
+</div>
+
+<aside class="side-nav" aria-label="Навигация по сайту">
+  <div class="side-nav-title">Навигация</div>
+  <a href="#tb-home-form" class="nav-link">Сервисы Т-Бизнес</a>
+  <a href="#fresh-1c" class="nav-link">1С:Фреш (предзаказ)</a>
+  <a href="#services" class="nav-link">Тарифы и калькулятор</a>
+  <a href="#faq" class="nav-link">Частые вопросы</a>
+  <a href="{% url 'blog_list' %}" class="nav-link">Статьи блога</a>
+  <a href="#reviews" class="nav-link">Отзывы клиентов</a>
+  <a href="#contact" class="nav-link" style="color:var(--accent);font-weight:600">Оставить заявку</a>
+  <hr>
+  {% if user.is_authenticated %}
+  <a href="{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn btn-sm" style="text-align:center">Личный кабинет</a>
+  {% else %}
+  <a href="{% url 'login' %}" rel="nofollow" class="btn btn-sm" style="text-align:center">Войти в кабинет</a>
+  <a href="{% url 'register_client' %}" rel="nofollow" class="nav-link" style="text-align:center;font-size:.84rem;color:var(--text-muted)">Регистрация ИП / ООО</a>
+  {% endif %}
+</aside>
+</div>
+
+<footer style="display:flex;flex-direction:column;align-items:center;gap:.6rem">
+<p style="margin:0">&copy; 2026 Dani Systems. Все права защищены.</p>
+<p style="margin:0;font-size:.82rem;color:var(--text-muted);text-align:center">{{ platform_short_requisites }}</p>
+<a href="{% url 'teleport' %}" style="color:var(--accent);text-decoration:none;font-size:.9rem">Телепорт</a>
+</footer>
+
+<script>
+let selPlan='';
+function setPlan(p){
+    selPlan=p;
+    let tag=document.getElementById('plan-tag');
+    if(!tag){
+        tag=document.createElement('p');
+        tag.id='plan-tag';
+        tag.style.cssText='color:var(--accent);font-weight:600;margin-bottom:.8rem;font-size:.95rem';
+        document.querySelector('#contact form').prepend(tag);
+    }
+    tag.textContent='Выбранный тариф: '+p;
+}
+const qp=new URLSearchParams(location.search).get('plan');
+if(qp==='start')setPlan('Пакет «Старт»');
+if(qp==='comfort')setPlan('Пакет «Комфорт»');
+async function ajaxSubmit(form, okText, beforeSend){
+    if(beforeSend) beforeSend();
+    const btn=form.querySelector('button[type="submit"]');
+    const origText=btn?btn.textContent:'';
+    if(btn){btn.disabled=true;btn.textContent='Отправка...';}
+    let box=form.parentElement.querySelector('.ajax-ok-msg');
+    if(!box){
+        box=document.createElement('div');
+        box.className='ajax-ok-msg';
+        form.after(box);
+    }
+    try{
+        const resp=await fetch(window.location.href,{
+            method:'POST',
+            body:new FormData(form),
+            credentials:'same-origin',
+            headers:{'X-Requested-With':'XMLHttpRequest'}
+        });
+        if(resp.ok){
+            form.reset();
+            box.style.cssText='margin-top:1rem;padding:.9rem 1.1rem;border-radius:14px;background:rgba(16,185,129,.14);border:1px solid #10b981;color:#6ee7b7;font-weight:600;text-align:center';
+            box.textContent=okText;
+        }else{
+            box.style.cssText='margin-top:1rem;padding:.9rem 1.1rem;border-radius:14px;background:rgba(239,68,68,.14);border:1px solid #ef4444;color:#fca5a5;font-weight:600;text-align:center';
+            box.textContent='Не удалось отправить заявку (код '+resp.status+'). Обновите страницу и попробуйте снова.';
+        }
+    }catch(err){
+        box.style.cssText='margin-top:1rem;padding:.9rem 1.1rem;border-radius:14px;background:rgba(239,68,68,.14);border:1px solid #ef4444;color:#fca5a5;font-weight:600;text-align:center';
+        box.textContent='Ошибка сети. Проверьте подключение и попробуйте снова.';
+    }finally{
+        if(btn){btn.disabled=false;btn.textContent=origText;}
+    }
+}
+document.querySelector('#contact form').addEventListener('submit',function(e){
+    e.preventDefault();
+    ajaxSubmit(this,'Ваша заявка принята! Я свяжусь с вами в ближайшее время.',()=>{if(typeof ym==='function')ym(114886431,'reachGoal','lead_submit');
+        if(selPlan){const n=this.querySelector('input[name="name"]');if(n&&!n.value.includes('['))n.value+=' ['+selPlan+']';}
+    });
+});
+const revForm=document.querySelector('input[name="form_type"][value="review"]')?.closest('form');
+if(revForm){
+    revForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        ajaxSubmit(this,'Спасибо! Ваш отзыв отправлен на модерацию.');
+    });
+}
+if(window.history.replaceState&&(location.search.includes('success')||location.search.includes('review_sent')))window.history.replaceState(null,null,window.location.pathname);
+
+const FRESH_PRICES={
+  base:{6:9500,12:18100},
+  prof:{1:7751,3:16755,6:30259,12:57000},
+  sess:{1:1680,3:3360,6:6300,12:12180}
+};
+let calcSummary='';
+function updCalc(){
+  const tr=document.getElementById('c-tariff');
+  const mo=document.getElementById('c-months');
+  const se=document.getElementById('c-sessions');
+  if(!tr)return;
+  Array.from(mo.options).forEach(o=>{
+    const v=+o.value;
+    o.disabled=(tr.value==='base'&&(v===1||v===3))||(tr.value==='trial'&&v!==1)||(tr.value==='none');
+  });
+  if(tr.value==='base'&&(mo.value==='1'||mo.value==='3'))mo.value='12';
+  if(tr.value==='trial')mo.value='1';
+  const m=+mo.value;
+  let lic=0,licTxt='Без подписки 1С:Фреш';
+  if(tr.value==='trial'){licTxt='Тест 1С:Фреш 30 дней (0 ₽)';}
+  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  const sc=+se.value;
+  let sCost=0;
+  if(sc>0&&tr.value!=='none'&&tr.value!=='trial'){
+    sCost=sc*FRESH_PRICES.sess[m];
+    licTxt+=` + ${sc} сеанс. (${sCost.toLocaleString('ru-RU')} ₽)`;
+  }
+  let srv=0,srvList=[];
+  if(document.getElementById('c-start').checked){srv+=4500;srvList.push('«Старт» 4 500 ₽');}
+  if(document.getElementById('c-comfort').checked){srv+=7500;srvList.push('«Комфорт» 7 500 ₽');}
+  if(document.getElementById('c-bank').checked){srv+=2500;srvList.push('Обмен с банком 2 500 ₽');}
+  const total=lic+sCost+srv;
+  const srvTxt=srvList.length?srvList.join(', '):'Без доп. услуг';
+  const bd=document.getElementById('c-breakdown');bd.textContent='';const b1=document.createElement('b');b1.textContent=licTxt;const b2=document.createElement('b');b2.textContent=srvTxt;bd.append('Подписка: ',b1,document.createElement('br'),'Услуги: ',b2);
+  document.getElementById('c-total').textContent=total.toLocaleString('ru-RU')+' ₽';
+  calcSummary=`Калькулятор: ${licTxt}; Услуги: ${srvTxt}; Итого: ${total.toLocaleString('ru-RU')} ₽`;
+}
+function applyCalc(){updCalc();setPlan(calcSummary);if(typeof ym==='function')ym(114886431,'reachGoal','calc_apply');}
+document.addEventListener('DOMContentLoaded',updCalc);
+</script>
+<div id="cookie-bar" style="display:none;position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:calc(100% - 2rem);max-width:760px;background:#0f172a;border:1px solid var(--accent);border-radius:16px;padding:.9rem 1.2rem;z-index:999;box-shadow:0 12px 35px rgba(0,0,0,.6);align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+<span style="font-size:.84rem;color:var(--text-muted);line-height:1.4;flex:1;min-width:220px">Мы используем технические файлы cookie для работы личного кабинета и защиты форм. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="/privacy/" style="color:var(--accent)">Политикой обработки ПДн</a>.</span>
+<button type="button" class="btn" style="margin:0;padding:.45rem 1.1rem;font-size:.85rem" onclick="localStorage.setItem('ds_cookie_ok','1');document.getElementById('cookie-bar').style.display='none'">Принять</button>
+</div>
+<script>if(!localStorage.getItem('ds_cookie_ok'))document.getElementById('cookie-bar').style.display='flex';
+const TB_PRODS=[
+  "РКО (расчётный счёт)","Торговый эквайринг","Интернет-эквайринг","Прием платежей смартфоном",
+  "Статический QR-код","КЭП на носителе","Топливо для бизнеса","Бухгалтерское обслуживание",
+  "Зарплатный проект","Регистрация ИП","Регистрация ООО","Оборотный кредит",
+  "Валютный счет","Кредитная линия под контракт","Спецсчет","Кредитование покупателей",
+  "Выплаты самозанятым","Кредитная линия под залог","Долями","Брокерский счет ЮЛ",
+  "Селлер","Продвижение бизнеса"
+];
+(function(){
+  const listEl=document.getElementById('dd-list'),lblEl=document.getElementById('dd-label');
+  if(!listEl)return;
+  TB_PRODS.forEach(p=>{
+    const l=document.createElement('label');l.className='dd-item';
+    const cb=document.createElement('input');cb.type='checkbox';cb.value=p;cb.onchange=upd;
+    l.append(cb,document.createTextNode(p));listEl.appendChild(l);
+  });
+  function upd(){
+    const sel=[...listEl.querySelectorAll('input:checked')].map(x=>x.value);
+    lblEl.textContent=sel.length?'Выбрано ('+sel.length+'): '+sel.join(', '):'Выберите продукты Т-Бизнес (можно несколько)...';
+  }
+  document.addEventListener('click',e=>{const b=document.getElementById('dd-box');if(b&&!b.contains(e.target))listEl.classList.remove('open');});
+  document.getElementById('tb-home-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    const sel=[...listEl.querySelectorAll('input:checked')].map(x=>x.value);
+    if(!sel.length){listEl.classList.add('open');return;}
+    const fio=document.getElementById('f-fio').value.trim();
+    const comp=document.getElementById('f-comp').value.trim();
+    const inn=document.getElementById('f-inn').value.replace(/\D/g,'');
+    const phone=document.getElementById('f-phone').value.trim();
+    const fd=new FormData();
+    fd.append('csrfmiddlewaretoken',this.querySelector('[name=csrfmiddlewaretoken]').value);
+    fd.append('name',`${fio}${comp?' | '+comp:''}${inn?' | ИНН '+inn:''} [Т-Бизнес: ${sel.join(', ')}]`);
+    fd.append('phone',phone);
+    fd.append('agree_pdn','on');
+    const res=await fetch('/',{method:'POST',body:fd,headers:{'X-Requested-With':'XMLHttpRequest'}});
+    if(res.ok){this.reset();upd();document.getElementById('tb-ok').style.display='block';if(typeof ym==='function')ym(114886431,'reachGoal','lead_submit');}
+  });
+
+  const mb=document.getElementById('mob-nav-btn'),sn=document.querySelector('.side-nav');
+  if(mb&&sn){
+    mb.addEventListener('click',e=>{e.stopPropagation();sn.classList.toggle('open');});
+    sn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sn.classList.remove('open')));
+    document.addEventListener('click',e=>{if(!sn.contains(e.target)&&e.target!==mb)sn.classList.remove('open');});
+  }
+})();
+
+(function(){
+  const links=[...document.querySelectorAll('.side-nav a.nav-link[href^="#"]')];
+  const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window && targets.length){
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(e.isIntersecting){
+          links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+        }
+      });
+    },{rootMargin:'-25% 0px -60% 0px'});
+    targets.forEach(t=>io.observe(t));
+  }
+  const secs=[...document.querySelectorAll('.site-wrapper > section, .service-card, .pill')];
+  secs.forEach((s,i)=>{if(i>0)s.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    const rio=new IntersectionObserver(es=>{
+      es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),120);rio.unobserve(e.target);}});
+    },{threshold:0.15,rootMargin:'0px 0px -12% 0px'});
+    secs.forEach(s=>rio.observe(s));
+  }else{secs.forEach(s=>s.classList.add('in'));}
+})();
+</script>
+<div class="doc-modal" id="doc-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="doc-modal-box">
+    <button type="button" class="doc-modal-close" aria-label="Закрыть" onclick="document.getElementById('doc-modal').classList.remove('open')">×</button>
+    <img id="doc-modal-img" src="" alt="">
+  </div>
+</div>
+<script>
+function openDoc(src, alt){const m=document.getElementById('doc-modal'),i=document.getElementById('doc-modal-img');i.src=src;i.alt=alt;m.classList.add('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('doc-modal').classList.remove('open');});
+</script>
+</body></html>
+
