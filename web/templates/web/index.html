@@ -99,11 +99,33 @@
 </div>
 </main>
 
-<section class="about">
+<section id="about" class="about">
 <h2>Почему Dani Systems?</h2>
-<div class="about-content">
-<p>Я не просто перепродаю облачные тарифы — у меня профильный диплом 1С-программиста и практический опыт сопровождения малого бизнеса и ИП.</p>
-<p>Сам настраиваю базы в 1С:Фреш под УСН, АУСН, Патент и ОСНО и пишу отчёты. Поэтому мой пакет поддержки — это реальная инженерная помощь, а не чтение инструкций вслух.</p>
+<div class="founder-row">
+  <figure class="founder-photo">
+    <img src="{% static 'web/img/founder.webp' %}" alt="Даниил Заксор — основатель Dani Systems, 1С-программист и партнёр Т-Бизнес" loading="lazy">
+    <figcaption><b style="color:var(--text-main)">Даниил Заксор</b><br>Основатель Dani Systems</figcaption>
+  </figure>
+  <div class="founder-bio">
+    <p>Я не просто перепродаю облачные тарифы — у меня профильный диплом 1С-программиста и практический опыт сопровождения малого бизнеса и ИП по всей России.</p>
+    <p>Сам настраиваю базы в 1С:Фреш под УСН, АУСН, Патент и ОСНО, подключаю банковские сервисы Т-Бизнес и настраиваю прямой обмен выписками. Поэтому мой пакет поддержки — это реальная инженерная помощь, а не чтение инструкций вслух.</p>
+  </div>
+</div>
+<div class="docs-grid">
+  <div class="doc-card" role="button" tabindex="0" onclick="openDoc('{% static 'web/img/tbank_cert.webp' %}', 'Сертификат официального партнёра АО «ТБанк»')">
+    <img src="{% static 'web/img/tbank_cert.webp' %}" alt="Сертификат партнёра Т-Банка — ИП Заксор Даниил Владимирович" loading="lazy">
+    <div>
+      <h3>Официальный партнёр Т-Банка</h3>
+      <p>Сертификат партнёра АО «ТБанк» (Т-Бизнес). Нажмите, чтобы открыть скан полностью →</p>
+    </div>
+  </div>
+  <div class="doc-card" role="button" tabindex="0" onclick="openDoc('{% static 'web/img/diplom.webp' %}', 'Диплом о профессиональной переподготовке «1С Программист» (256 часов)')">
+    <img src="{% static 'web/img/diplom.webp' %}" alt="Диплом о профессиональной переподготовке 1С Программист" loading="lazy">
+    <div>
+      <h3>Диплом «1С Программист»</h3>
+      <p>Профессиональная переподготовка (256 ч.) по внедрению и сопровождению 1С:Предприятие 8 →</p>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -547,6 +569,16 @@ const TB_PRODS=[
     secs.forEach(s=>rio.observe(s));
   }else{secs.forEach(s=>s.classList.add('in'));}
 })();
+</script>
+<div class="doc-modal" id="doc-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="doc-modal-box">
+    <button type="button" class="doc-modal-close" aria-label="Закрыть" onclick="document.getElementById('doc-modal').classList.remove('open')">×</button>
+    <img id="doc-modal-img" src="" alt="">
+  </div>
+</div>
+<script>
+function openDoc(src, alt){const m=document.getElementById('doc-modal'),i=document.getElementById('doc-modal-img');i.src=src;i.alt=alt;m.classList.add('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('doc-modal').classList.remove('open');});
 </script>
 </body></html>
 
