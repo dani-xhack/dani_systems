@@ -1,8 +1,11 @@
+import re
 from django import template
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
 register = template.Library()
+
+_LINK_RE = re.compile(r'\[([^\]]+)\]\((/[a-zA-Z0-9_\-/#]+)\)')
 
 @register.filter(name='render_seo_article')
 def render_seo_article(text):
@@ -12,6 +15,7 @@ def render_seo_article(text):
         s = line.strip()
         if not s:
             continue
+        s = _LINK_RE.sub(r'<a href="\2" style="color:var(--accent);text-decoration:underline">\1</a>', s)
         if s.startswith('### '):
             out.append(f'<h3 style="color:var(--accent);font-size:1.25rem;margin:1.5rem 0 .6rem">{s[4:]}</h3>')
         elif s.startswith('## '):
