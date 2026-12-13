@@ -87,7 +87,24 @@
         {% endif %}
     </article>
 
-    <div class="service-card" style="padding:1.5rem;margin-top:2rem;text-align:center;border-color:var(--accent)">
+        {% if prev_post or next_post %}
+    <nav aria-label="Навигация по статьям" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.5rem">
+        {% if prev_post %}
+        <a href="/blog/{{ prev_post.id }}/" class="service-card" style="text-decoration:none;text-align:left;padding:1.1rem 1.25rem;margin:0">
+            <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">← Предыдущая статья</small>
+            <strong style="color:var(--accent);font-size:.95rem;line-height:1.35;display:block">{{ prev_post.title }}</strong>
+        </a>
+        {% endif %}
+        {% if next_post %}
+        <a href="/blog/{{ next_post.id }}/" class="service-card" style="text-decoration:none;text-align:left;padding:1.1rem 1.25rem;margin:0">
+            <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">Следующая статья →</small>
+            <strong style="color:var(--accent);font-size:.95rem;line-height:1.35;display:block">{{ next_post.title }}</strong>
+        </a>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="service-card" style="padding:1.5rem;margin-top:1.5rem;text-align:center;border-color:var(--accent)">
         <h2 style="font-size:1.3rem;margin-bottom:.5rem">Нужна помощь с настройкой 1С?</h2>
         <p style="font-size:.95rem;color:var(--text-muted);margin-bottom:1rem">Оставьте заявку на главной странице — помогу с переносом на АУСН, 1С:Фреш и поддержкой.</p>
         <a href="/#contact" class="btn">Оставить заявку</a>

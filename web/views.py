@@ -332,7 +332,9 @@ def blog_list(request):
 
 def blog_detail(request, post_id):
     post = get_object_or_404(Post, id=post_id, is_published=True)
-    return render(request, 'web/blog_detail.html', {'post': post})
+    prev_post = Post.objects.filter(id__lt=post.id, is_published=True).order_by('-id').first()
+    next_post = Post.objects.filter(id__gt=post.id, is_published=True).order_by('id').first()
+    return render(request, 'web/blog_detail.html', {'post': post, 'prev_post': prev_post, 'next_post': next_post})
 
 
 
