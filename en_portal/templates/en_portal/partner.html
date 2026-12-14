@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner / Specialist Cabinet — OpenBiz Portal</title>
+<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+<style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:.85rem}</style>
+</head>
+<body>
+<header style="justify-content:space-between;padding:.45rem 1.5rem">
+  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Partner Cabinet</a></div>
+  <a href="/" class="en-btn-out">&larr; Back to Blueprint</a>
+</header>
+<div class="tp-wrap">
+  <section class="tp-hero" style="text-align:left">
+    <span class="badge-pill">Specialist Cabinet Sandbox • Task Queue &amp; Time Cap (1–600 min)</span>
+    <h1>[Specialist Name Placeholder] — Active Workbench</h1>
+    <p>Engineers claim open tickets, submit completion notes, and log spent minutes (server-validated 1–600 min cap per submission).</p>
+  </section>
+  <section>
+    <h2>Available Queue (Click to Claim Ticket)</h2>
+    <div id="p-queue" class="service-card" style="text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem">
+      <div><strong>#105 — [Open Ticket: Configure Direct Bank Sync &amp; Tax Rules]</strong><p style="margin:.25rem 0 0;font-size:.88rem;color:var(--text-muted)">Client: [Acme Corp] • Time budget: 90 min</p></div>
+      <button type="button" class="en-btn" onclick="claimTicket(this)">Take Ticket</button>
+    </div>
+  </section>
+  <section>
+    <h2>Your Active Ticket (Submit Result &amp; Spent Minutes)</h2>
+    <div id="p-active" class="service-card" style="text-align:left">
+      <strong>#103 — [Active Task: Custom Report &amp; Webhook Setup]</strong>
+      <p style="margin:.3rem 0 .75rem;font-size:.88rem;color:var(--text-muted)">Status: <span id="p-st" style="color:var(--accent);font-weight:700">In Progress</span></p>
+      <form onsubmit="event.preventDefault();submitWork()">
+        <textarea id="p-res" rows="2" placeholder="[Write completion report for dispatcher review...]" required style="margin-bottom:.6rem"></textarea>
+        <div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap">
+          <input type="number" id="p-mins" min="1" max="600" value="45" required style="width:140px;margin:0">
+          <span style="font-size:.85rem;color:var(--text-muted)">minutes spent (capped at 600)</span>
+          <button type="submit" class="en-btn">Submit for Review</button>
+        </div>
+      </form>
+      <p id="p-ok" style="display:none;color:#4ade80;margin-top:.65rem;font-size:.88rem"></p>
+    </div>
+  </section>
+</div>
+<script>
+function claimTicket(btn){
+  btn.textContent='Claimed!'; btn.disabled=true; btn.style.opacity='.6';
+}
+function submitWork(){
+  const m=Math.max(1,Math.min(600,parseInt(document.getElementById('p-mins').value||'1',10)));
+  document.getElementById('p-st').textContent='On Review ('+m+' min logged)';
+  document.getElementById('p-st').style.color='#facc15';
+  const ok=document.getElementById('p-ok');
+  ok.textContent='Work submitted asynchronously! Dispatcher notified, '+m+' min queued for client balance deduction.';
+  ok.style.display='block';
+}
+</script>
+</body></html>

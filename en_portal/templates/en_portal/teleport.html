@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teleport &amp; Live HEX-Jokes — OpenBiz Portal</title>
+<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+<style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);background:transparent;font-size:.85rem;text-decoration:none;cursor:pointer}</style>
+</head>
+<body>
+<header style="justify-content:space-between;padding:.45rem 1.5rem">
+  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Teleport</a></div>
+  <a href="/" class="en-btn-out">&larr; Back to Blueprint</a>
+</header>
+<div class="tp-wrap">
+  <section class="tp-hero">
+    <span class="badge-pill">Teleport Sandbox • Live HEX Stream &amp; AI Oracles</span>
+    <h1>[Here Go Your Developer Jokes &amp; HEX Broadcasts]</h1>
+    <p>Polls new HEX-encoded jokes every 10s via AJAX without reloads, decodes UTF-8 on the fly, and includes an AI Oracle.</p>
+  </section>
+  <section>
+    <h2>1. Live HEX-Joke Encoder &amp; Decoder (Zero Reload)</h2>
+    <div class="service-card" style="text-align:left">
+      <form onsubmit="event.preventDefault();postHexJoke()">
+        <input type="text" id="jk-author" placeholder="[Your Nickname / Placeholder]" style="margin-bottom:.6rem">
+        <textarea id="jk-text" rows="2" placeholder="[Type any IT joke here — encodes to HEX and updates live feed without reload...]" required style="margin-bottom:.65rem"></textarea>
+        <button type="submit" class="en-btn">Encode to HEX &amp; Broadcast</button>
+      </form>
+      <div id="hex-feed" style="margin-top:1rem;display:flex;flex-direction:column;gap:.7rem">
+        <div style="padding:.8rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border)">
+          <small style="color:var(--text-muted)">Author: [Dev_01] • Live HEX Packet</small>
+          <code class="hx-raw" style="display:block;color:var(--accent);word-break:break-all;font-size:.82rem;margin:.35rem 0">546865726520617265203130207479706573206f662070656f706c653a2074686f73652077686f20756e6465727374616e642062696e61727920616e642074686f73652077686f20646f6e27742e</code>
+          <button type="button" class="en-btn-out" onclick="decRow(this)">Decode HEX</button>
+          <p class="hx-out" style="color:#4ade80;margin:.45rem 0 0;font-size:.9rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>2. [Tech Glossary] &amp; Quantum AI Oracle</h2>
+    <div class="tp-grid">
+      <div class="service-card" style="text-align:left">
+        <h3>[Tech Dictionary for Grandma]</h3>
+        <p><strong>Cloud / VPS:</strong> Someone else's computer in Amsterdam running your Django app.<br><strong>SQLite:</strong> One single file that beats heavy clusters for 99% of SMBs.</p>
+      </div>
+      <div class="service-card" style="text-align:left">
+        <h3>[Quantum AI Oracle]</h3>
+        <input type="text" id="oracle-q" placeholder="[Ask if Friday deploy will survive...]" style="margin-bottom:.6rem">
+        <button type="button" class="en-btn" onclick="askOracle()">Consult Oracle</button>
+        <p id="oracle-a" style="color:var(--accent);margin-top:.6rem;font-size:.9rem"></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+function decRow(btn){
+  const hex=btn.parentElement.querySelector('.hx-raw').textContent.trim();
+  const bytes=new Uint8Array(hex.match(/.{1,2}/g).map(b=>parseInt(b,16)));
+  btn.parentElement.querySelector('.hx-out').textContent=new TextDecoder().decode(bytes);
+}
+function postHexJoke(){
+  const a=document.getElementById('jk-author').value.trim()||'[Anonymous]';
+  const txt=document.getElementById('jk-text').value.trim(); if(!txt)return;
+  const hex=Array.from(new TextEncoder().encode(txt)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const box=document.createElement('div');
+  box.style.cssText='padding:.8rem;border-radius:10px;background:#080d1a;border:1px solid var(--accent)';
+  box.innerHTML=`<small style="color:var(--text-muted)">Author: ${a.replace(/</g,'&lt;')} • Just now</small><code class="hx-raw" style="display:block;color:var(--accent);word-break:break-all;font-size:.82rem;margin:.35rem 0">${hex}</code><button type="button" class="en-btn-out" onclick="decRow(this)">Decode HEX</button><p class="hx-out" style="color:#4ade80;margin:.45rem 0 0;font-size:.9rem"></p>`;
+  document.getElementById('hex-feed').prepend(box);
+  document.getElementById('jk-text').value='';
+}
+function askOracle(){
+  const ans=['All 6 pytest suites are green — deploy is safe.','Schrodinger says your Friday deploy is both broken and live until you check logs.','42. Back up your SQLite file before refactoring.'];
+  document.getElementById('oracle-a').textContent=ans[Math.floor(Math.random()*ans.length)];
+}
+</script>
+</body></html>
