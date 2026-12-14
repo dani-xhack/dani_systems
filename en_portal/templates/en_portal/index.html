@@ -138,10 +138,10 @@ python manage.py runserver</pre>
   <section id="donate">
     <h2>Support Open Source &amp; Future Releases</h2>
     <div class="service-card" style="max-width:720px;margin:0 auto;text-align:center">
-      <p style="margin-bottom:1rem">OpenBiz Portal is shared freely to empower independent engineers and founders worldwide. Even if nobody donates, the code stays 100% open — and if it saves you weeks of work, you can support the author directly:</p>
+      <p style="margin-bottom:1rem">OpenBiz Portal is shared freely to empower independent engineers and founders worldwide. Even if nobody donates, the code stays 100% open — and if it saves you weeks of work, you can support the author directly (minimum recommended donation: <strong>$5</strong>, e.g. in <strong>USDT TRC-20</strong>):</p>
       <div style="display:flex;flex-direction:column;gap:.75rem;text-align:left">
         <div style="padding:.75rem 1rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">
-          <div><strong style="color:var(--accent)">USDT (TRC20 / TON):</strong> <code id="w-usdt" style="font-size:.84rem">{{ donate_usdt|default:"Configure DONATE_USDT in .env" }}</code></div>
+          <div><strong style="color:var(--accent)">USDT (TRC-20, min $5):</strong> <code id="w-usdt" style="font-size:.84rem">{{ donate_usdt|default:"Configure DONATE_USDT in .env" }}</code></div>
           {% if donate_usdt %}<button type="button" class="tp-btn" onclick="copyW('w-usdt', this)">Copy</button>{% endif %}
         </div>
         <div style="padding:.75rem 1rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">
