@@ -54,7 +54,7 @@ teleport_en = _en_wrap(tp_views.teleport_index)
 cabinet_en = _en_wrap(web_views.cabinet)
 partner_en = _en_wrap(web_views.partner_cabinet)
 manage_en = _en_wrap(web_views.manage_tickets)
-register_en = _en_wrap(web_views.register_view)
+register_en = _en_wrap(web_views.register_user)
 
 def robots_txt(request):
     return HttpResponse("User-agent: *\nAllow: /\nSitemap: https://danisystems.top", content_type="text/plain")
