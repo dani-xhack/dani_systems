@@ -32,14 +32,15 @@
     <h2 style="margin:0 auto .5rem">[Here Go Your Flagship Services &amp; Instant Lead Form]</h2>
     <p style="margin:0 auto 1rem;max-width:720px;line-height:1.55"><b>How it works in your portal:</b> Visitors pick services from your dropdown, submit contacts via AJAX without page reloads, and trigger instant webhook alerts to your messenger.</p>
 
-    <form class="contact-form" style="max-width:100%" onsubmit="event.preventDefault();document.getElementById('demo-ok').style.display='block'">
+    <form id="en-lead-form" class="contact-form" style="max-width:100%" onsubmit="submitEnLead(event)">
+      {% csrf_token %}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.65rem">
-        <input type="text" placeholder="[Placeholder: Client Name / Company]" required style="margin:0">
-        <input type="text" placeholder="[Placeholder: Phone / Telegram / Email]" required style="margin:0">
-        <input type="text" value="[Placeholder: Selected Service #1, Service #2]" readonly style="margin:0">
+        <input type="text" name="name" placeholder="[Placeholder: Client Name / Company]" required style="margin:0">
+        <input type="text" name="contact" placeholder="[Placeholder: Phone / Telegram / Email]" required style="margin:0">
+        <input type="text" name="message" value="[Placeholder: Selected Service #1, Service #2]" style="margin:0">
       </div>
       <div style="margin-top:.65rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
-        <button type="submit" class="en-btn">Submit Demo Lead (AJAX)</button>
+        <button type="submit" class="en-btn">Submit Live Lead (PostgreSQL AJAX)</button>
         <a href="{{ repo_url }}" target="_blank" rel="noopener" class="en-btn-out">Fork Clean Repo on GitHub</a>
       </div>
     </form>
@@ -196,7 +197,9 @@
   <a href="/cabinet/" class="nav-link">Client Cabinet</a>
   <a href="/partner/" class="nav-link">Partner Cabinet</a>
   <a href="/manage/" class="nav-link">CRM &amp; Admin</a>
-  <a href="/register/" class="nav-link">Register / Login</a>
+  <a href="/register/" class="nav-link">Register</a>
+  <a href="/login/" class="nav-link">Login</a>
+  <a href="/admin/" class="nav-link">Django Admin</a>
   <a href="/teleport/" class="nav-link" style="color:#4ade80;font-weight:700">Teleport &amp; HEX &rarr;</a>
   <hr style="border:none;border-top:1px solid var(--glass-border);margin:.4rem 0">
   <a href="{{ repo_url }}" target="_blank" rel="noopener" class="nav-link" style="color:var(--accent);font-weight:700">Fork on GitHub &rarr;</a>
@@ -209,6 +212,12 @@
 </footer>
 
 <script>
+async function submitEnLead(e){
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const r = await fetch('/', {method:'POST', body:fd});
+  if(r.ok){ document.getElementById('demo-ok').style.display='block'; e.target.reset(); }
+}
 function calcDemo(){
   const t = parseInt(document.getElementById('demo-tier').value, 10);
   const m = parseInt(document.getElementById('demo-months').value, 10);

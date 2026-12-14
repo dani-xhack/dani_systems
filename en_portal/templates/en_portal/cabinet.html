@@ -3,56 +3,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Client Cabinet Blueprint — OpenBiz Portal</title>
+<title>Client Cabinet — OpenBiz Portal</title>
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
 <style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:.85rem}</style>
 </head>
 <body>
 <header style="justify-content:space-between;padding:.45rem 1.5rem">
   <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Client Cabinet</a></div>
-  <a href="/" class="en-btn-out">&larr; Back to Blueprint</a>
+  <div style="display:flex;gap:.5rem"><a href="/manage/" class="en-btn-out">CRM Panel</a><a href="/logout/" class="en-btn-out">Logout</a></div>
 </header>
 <div class="tp-wrap">
   <section class="tp-hero" style="text-align:left">
-    <span class="badge-pill">Client Cabinet Sandbox • Prepaid Minute Balance &amp; Live Tickets</span>
-    <h1>Welcome, [Client Name / Company Placeholder]</h1>
+    <span class="badge-pill">Real Client Cabinet • PostgreSQL + XSS Sanitized</span>
+    <h1>Welcome, {{ request.user.username }}</h1>
     <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.8rem">
-      <div class="pill" style="flex:1 1 200px"><b>Prepaid Support Balance</b><span style="color:#4ade80;font-size:1.05rem;font-weight:700">240 / 300 minutes left</span></div>
-      <div class="pill" style="flex:1 1 200px"><b>Company Profile &amp; Tax ID</b><span>[Here go client's saved company details]</span></div>
+      <div class="pill" style="flex:1 1 200px"><b>Prepaid Support Balance</b><span style="color:#4ade80;font-size:1.05rem;font-weight:700">{{ profile.balance_minutes }} minutes left</span></div>
+      <div class="pill" style="flex:1 1 200px"><b>Company / Contact</b><span>{{ profile.company_name|default:"[Your Client Profile]" }}</span></div>
     </div>
   </section>
   <section>
-    <h2>Create New Support Ticket (AJAX Without Reload)</h2>
+    <h2>Create New Support Ticket</h2>
     <div class="service-card" style="text-align:left">
-      <form onsubmit="event.preventDefault();addClientTicket()">
-        <input type="text" id="ct-subj" placeholder="[Ticket Subject: e.g., Configure API / Cloud Setup]" required style="margin-bottom:.6rem">
-        <textarea id="ct-desc" rows="2" placeholder="[Describe your task — appears instantly in the ticket board below]" required style="margin-bottom:.65rem"></textarea>
+      <form method="POST" action="/cabinet/">
+        {% csrf_token %}
+        <input type="text" name="subject" placeholder="[Ticket Subject: e.g., Configure API / Cloud Setup]" required style="margin-bottom:.6rem">
+        <textarea name="description" rows="2" placeholder="[Describe your task — saved directly to PostgreSQL]" required style="margin-bottom:.65rem"></textarea>
         <button type="submit" class="en-btn">Submit Ticket</button>
       </form>
     </div>
   </section>
   <section>
-    <h2>Your Tickets (Live Status Updates)</h2>
-    <div id="ct-list" style="display:flex;flex-direction:column;gap:.75rem">
+    <h2>Your Tickets ({{ tickets|length }})</h2>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      {% for t in tickets %}
       <div class="service-card" style="text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem">
-        <div><strong>#102 — [Sample Task: Initial Cloud Setup &amp; Migration]</strong><p style="margin:.25rem 0 0;font-size:.88rem;color:var(--text-muted)">Result: Base migrated. Time logged: 60 min.</p></div>
-        <span style="padding:.25rem .7rem;border-radius:12px;background:rgba(74,222,128,.15);color:#4ade80;font-size:.82rem;font-weight:700">Completed</span>
+        <div>
+          <strong>#{{ t.id }} — {{ t.subject }}</strong>
+          <p style="margin:.25rem 0 0;font-size:.88rem;color:var(--text-muted)">{{ t.description }}</p>
+          {% if t.result %}<p style="margin:.25rem 0 0;font-size:.85rem;color:#4ade80">Result: {{ t.result }} ({{ t.time_spent }} min)</p>{% endif %}
+          {% if t.revision_comment %}<p style="margin:.25rem 0 0;font-size:.85rem;color:#f87171">Revision note: {{ t.revision_comment }}</p>{% endif %}
+        </div>
+        <span style="padding:.25rem .7rem;border-radius:12px;background:rgba(0,210,255,.15);color:var(--accent);font-size:.82rem;font-weight:700">{{ t.get_status_display }}</span>
       </div>
-      <div class="service-card" style="text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem">
-        <div><strong>#103 — [Sample Task: Custom Report &amp; Webhook Setup]</strong><p style="margin:.25rem 0 0;font-size:.88rem;color:var(--text-muted)">Assigned to specialist. Live status updates automatically.</p></div>
-        <span style="padding:.25rem .7rem;border-radius:12px;background:rgba(0,210,255,.15);color:var(--accent);font-size:.82rem;font-weight:700">In Progress</span>
-      </div>
+      {% empty %}
+      <p style="color:var(--text-muted)">No tickets yet. Create your first ticket above!</p>
+      {% endfor %}
     </div>
   </section>
 </div>
-<script>
-function addClientTicket(){
-  const s=document.getElementById('ct-subj').value.trim(),d=document.getElementById('ct-desc').value.trim(); if(!s)return;
-  const row=document.createElement('div'); row.className='service-card';
-  row.style.cssText='text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;border-color:var(--accent)';
-  row.innerHTML=`<div><strong>#104 — ${s.replace(/</g,'&lt;')}</strong><p style="margin:.25rem 0 0;font-size:.88rem;color:var(--text-muted)">${d.replace(/</g,'&lt;')}</p></div><span style="padding:.25rem .7rem;border-radius:12px;background:rgba(250,204,21,.15);color:#facc15;font-size:.82rem;font-weight:700">New (Queued)</span>`;
-  document.getElementById('ct-list').prepend(row);
-  document.getElementById('ct-subj').value=''; document.getElementById('ct-desc').value='';
-}
-</script>
 </body></html>

@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — OpenBiz Portal</title>
+<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+<style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:.85rem}</style>
+</head>
+<body>
+<header style="justify-content:space-between;padding:.45rem 1.5rem">
+  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Login</a></div>
+  <div style="display:flex;gap:.5rem"><a href="/register/" class="en-btn-out">Register</a><a href="/" class="en-btn-out">&larr; Home</a></div>
+</header>
+<div class="tp-wrap">
+  <section class="tp-hero" style="max-width:480px;margin:0 auto;text-align:left">
+    <span class="badge-pill">Sign In to OpenBiz Portal</span>
+    <h1>Account Login</h1>
+    {% if error %}<p style="color:#f87171;font-size:.9rem;margin-bottom:.75rem">{{ error }}</p>{% endif %}
+    <form method="POST" action="/login/">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="[Username]" required style="margin-bottom:.6rem">
+      <input type="password" name="password" placeholder="[Password]" required style="margin-bottom:.75rem">
+      <button type="submit" class="en-btn" style="width:100%">Sign In</button>
+    </form>
+  </section>
+</div>
+</body></html>

@@ -3,42 +3,46 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registration &amp; Auth Blueprint — OpenBiz Portal</title>
+<title>Register — OpenBiz Portal</title>
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
 <style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;font-size:.85rem;cursor:pointer}</style>
 </head>
 <body>
 <header style="justify-content:space-between;padding:.45rem 1.5rem">
-  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Registration</a></div>
-  <a href="/" class="en-btn-out">&larr; Back to Blueprint</a>
+  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Register</a></div>
+  <div style="display:flex;gap:.5rem"><a href="/login/" class="en-btn-out">Login</a><a href="/" class="en-btn-out">&larr; Home</a></div>
 </header>
 <div class="tp-wrap">
-  <section class="tp-hero" style="max-width:560px;margin:0 auto;text-align:left">
-    <span class="badge-pill">Role-Based Registration Blueprint • Client &amp; Partner</span>
-    <h1>Create Account ([Client] or [Specialist])</h1>
+  <section class="tp-hero" style="max-width:540px;margin:0 auto;text-align:left">
+    <span class="badge-pill">Live PostgreSQL Registration • Client or Specialist</span>
+    <h1>Create Real Account</h1>
+    {% if error %}<p style="color:#f87171;font-size:.9rem;margin-bottom:.75rem">{{ error }}</p>{% endif %}
     <div style="display:flex;gap:.5rem;margin-bottom:1rem">
-      <button type="button" class="en-btn" id="r-cl" onclick="setRole('client')">Client Account</button>
-      <button type="button" class="en-btn-out" id="r-pt" onclick="setRole('partner')">Partner / Specialist (80/20)</button>
+      <button type="button" class="en-btn" id="r-cl" onclick="setRole('client')">Client (300 min)</button>
+      <button type="button" class="en-btn-out" id="r-pt" onclick="setRole('partner')">Specialist (80/20)</button>
     </div>
-    <form onsubmit="event.preventDefault();document.getElementById('reg-ok').style.display='block'">
-      <input type="text" placeholder="[Username / Login]" required style="margin-bottom:.6rem">
-      <input type="text" placeholder="[Phone / Contact Handle]" required style="margin-bottom:.6rem">
-      <input type="password" placeholder="[Password]" required style="margin-bottom:.65rem">
+    <form method="POST" action="/register/">
+      {% csrf_token %}
+      <input type="hidden" name="role" id="role-inp" value="client">
+      <input type="text" name="username" placeholder="[Username / Login]" required style="margin-bottom:.6rem">
+      <input type="text" name="contact" placeholder="[Company Name or Contact Handle]" required style="margin-bottom:.6rem">
+      <input type="password" name="password" placeholder="[Password]" required style="margin-bottom:.65rem">
       <label id="pt-offer" style="display:none;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--text-muted);margin-bottom:.7rem">
-        <input type="checkbox" style="accent-color:var(--accent);margin-top:2px">
-        <span>[Placeholder: I accept the Partner Terms (80/20 revenue split) and confirm legal entity status]</span>
+        <input type="checkbox" id="pt-chk" style="accent-color:var(--accent);margin-top:2px">
+        <span>[Placeholder: I accept the Specialist Partner Agreement (80/20 split)]</span>
       </label>
-      <button type="submit" class="en-btn" style="width:100%">Register in Sandbox</button>
+      <button type="submit" class="en-btn" style="width:100%">Create Account &amp; Enter Cabinet</button>
     </form>
-    <p id="reg-ok" style="display:none;color:#4ade80;margin-top:.65rem;font-size:.88rem">Account blueprint submitted! In production, redirects straight to /cabinet/ or /partner/.</p>
   </section>
 </div>
 <script>
-function setRole(role){
-  const isPt = role==='partner';
-  document.getElementById('pt-offer').style.display = isPt ? 'flex' : 'none';
-  document.getElementById('r-cl').className = isPt ? 'en-btn-out' : 'en-btn';
-  document.getElementById('r-pt').className = isPt ? 'en-btn' : 'en-btn-out';
+function setRole(r){
+  const isPt=r==='partner';
+  document.getElementById('role-inp').value=r;
+  document.getElementById('pt-offer').style.display=isPt?'flex':'none';
+  document.getElementById('pt-chk').required=isPt;
+  document.getElementById('r-cl').className=isPt?'en-btn-out':'en-btn';
+  document.getElementById('r-pt').className=isPt?'en-btn':'en-btn-out';
 }
 </script>
 </body></html>
