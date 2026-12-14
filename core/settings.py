@@ -129,3 +129,15 @@ if os.environ.get('PG_PASSWORD'):
         },
     }
     DATABASE_ROUTERS = ['en_portal.db_router.HostDatabaseRouter']
+
+if os.environ.get('PG_PASSWORD'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'dani_systems_ru',
+            'USER': 'dani_db',
+            'PASSWORD': os.environ['PG_PASSWORD'],
+            'HOST': '127.0.0.1',
+            'PORT': '5432',
+        }
+    }
