@@ -3,84 +3,99 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teleport &amp; Live HEX-Jokes — OpenBiz Portal</title>
+<title>Teleport | [Your Brand Name]</title>
+<meta name="description" content="Юмористический портал Dani Systems: шутки про 1С и автоматизацию, анекдоты в HEX-коде, словарь для бабульки и оракулы КЧБ и ВКИ.">
+<link rel="canonical" href="https://danisystems.top">
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
-<style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);background:transparent;font-size:.85rem;text-decoration:none;cursor:pointer}</style>
+
 </head>
 <body>
-<header style="justify-content:space-between;padding:.45rem 1.5rem">
-  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Teleport</a></div>
-  <a href="/" class="en-btn-out">&larr; Back to Blueprint</a>
+<header class="site-header">
+<div class="logo"><a href="/">[Your Brand Name]</a></div>
+<nav class="top-nav">
+<a href="/">Home</a>
+<a href="/#blog-demo">Blog</a>
+<a href="{% if user.is_authenticated %}{% if user.is_staff %}/manage/{% elif user.partner %}/partner/{% else %}/cabinet/{% endif %}{% else %}/login/{% endif %}" rel="nofollow" class="tp-btn">{% if user.is_authenticated %}Кабинет{% else %}Войти{% endif %}</a>
+</nav>
 </header>
+
 <div class="tp-wrap">
-  <section class="tp-hero">
-    <span class="badge-pill">Teleport Live • PostgreSQL HEX Stream (Auto-Polls Every 10s)</span>
-    <h1>[Here Go Your Developer Jokes &amp; HEX Broadcasts]</h1>
-    <p>Submit an IT joke — server encodes it to hexadecimal in PostgreSQL, broadcasts via JSON API every 10s, and decodes safely via DOM.</p>
-  </section>
-  <section>
-    <h2>1. Broadcast New HEX Joke (Saved to PostgreSQL)</h2>
-    <div class="service-card" style="text-align:left">
-      <form method="POST" action="/teleport/">
-        {% csrf_token %}
-        <input type="text" name="author" placeholder="[Your Nickname / Placeholder]" style="margin-bottom:.6rem">
-        <textarea name="text" rows="2" placeholder="[Type any IT joke — stored in HEX and streamed live...]" required style="margin-bottom:.65rem"></textarea>
-        <button type="submit" class="en-btn">Encode &amp; Publish to Live Feed</button>
-      </form>
-      <div id="hex-feed" style="margin-top:1rem;display:flex;flex-direction:column;gap:.7rem">
-        {% for j in jokes %}
-        <div style="padding:.8rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border)">
-          <small style="color:var(--text-muted)">Author: {{ j.author }}</small>
-          <code class="hx-raw" style="display:block;color:var(--accent);word-break:break-all;font-size:.82rem;margin:.35rem 0">{{ j.hex }}</code>
-          <button type="button" class="en-btn-out" onclick="decRow(this)">Decode HEX</button>
-          <p class="hx-out" style="color:#4ade80;margin:.45rem 0 0;font-size:.9rem"></p>
-        </div>
-        {% empty %}
-        <p style="color:var(--text-muted)">No HEX jokes yet — post the first one above!</p>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  <section>
-    <h2>2. [Tech Dictionary] &amp; Quantum AI Oracle</h2>
-    <div class="tp-grid">
-      <div class="service-card" style="text-align:left">
-        <h3>[Tech Glossary for Grandma]</h3>
-        <p><strong>Cloud / VPS:</strong> Someone else's computer in Amsterdam running your Django app.<br><strong>PostgreSQL:</strong> Industrial-grade database keeping RU &amp; EN portals cleanly isolated.</p>
-      </div>
-      <div class="service-card" style="text-align:left">
-        <h3>[Quantum AI Oracle]</h3>
-        <input type="text" id="oracle-q" placeholder="[Ask if Friday deploy will survive...]" style="margin-bottom:.6rem">
-        <button type="button" class="en-btn" onclick="askOracle()">Consult Oracle</button>
-        <p id="oracle-a" style="color:var(--accent);margin-top:.6rem;font-size:.9rem"></p>
-      </div>
-    </div>
-  </section>
+<section class="tp-hero">
+<h1>🌌 Teleport to Another Reality</h1>
+<p>Entertainment &amp; developer humor hub of [Your Brand Name]. No taxes, deadlines, or broken databases — only black holes, spiral-galactic servers, Collider Chat-Bot (CCB), and Vacuum Continuum AI (VCAI).</p>
+</section>
+
+<section id="jokes">
+<h2>[Here Go Your Developer Jokes]</h2>
+{% if request.GET.joke_sent %}<p style="color:var(--accent);font-weight:600;text-align:center;margin-bottom:1rem">Joke submitted to live feed!</p>{% endif %}
+{% if jokes %}<div class="tp-grid">{% for j in jokes %}<div class="service-card"><p style="white-space:pre-wrap">{{j.text}}</p><small style="color:var(--text-muted)"><b>— {{j.name}}</b> ({{j.created_at|date:"d.m.Y"}})</small></div>{% endfor %}</div>{% endif %}
+<div class="service-card tp-form-card">
+<h3>Add a Joke</h3>
+<form method="POST">{% csrf_token %}<input type="hidden" name="form_type" value="joke"><input name="name" placeholder="[Your Name / Handle]" required class="tp-input"><textarea name="text" rows="2" placeholder="[Your joke text here...]" required class="tp-input"></textarea><button class="tp-btn tp-btn-full">Publish Joke</button></form>
 </div>
+</section>
+
+<section id="hex-jokes">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem"><h2 style="margin:0">[Here Go Your HEX-Encoded Jokes]</h2><small style="color:var(--text-muted)">Live refresh 10s</small></div>
+{% if request.GET.hex_sent %}<p style="color:var(--accent);font-weight:600;text-align:center;margin-bottom:1rem">HEX joke encoded &amp; published!</p>{% endif %}
+<div id="hex-live" class="tp-hex-box">
+{% for h in hex_jokes %}
+<div class="service-card">
+<div class="ht tp-hex-code" data-id="{{h.id}}" data-hex="{{h.hex}}" data-open="0">{{h.hex}}</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><small style="color:var(--text-muted)"><b>— {{h.name}}</b></small><button type="button" class="tp-btn" onclick="tHex(this)">Decode HEX</button></div>
+</div>
+{% empty %}<p style="color:var(--text-muted);margin:auto">HEX broadcast feed is quiet — post the first one below.</p>{% endfor %}
+</div>
+<div class="service-card tp-form-card">
+<h3>Add HEX-Encoded Joke</h3>
+<form method="POST">{% csrf_token %}<input type="hidden" name="form_type" value="hex"><input name="name" placeholder="[Your Callsign]" required class="tp-input"><textarea name="text" rows="2" placeholder="[Plain text — automatically encoded to HEX...]" required class="tp-input"></textarea><button class="tp-btn tp-btn-full">Encode &amp; Publish HEX</button></form>
+</div>
+</section>
+
+<section>
+<h2>Словарь для бабульки</h2>
+<div class="tp-grid">
+<div class="service-card"><h3>Блокчейн</h3><p>Тетрадка в клеточку у подъезда: если одна бабушка зачеркнёт долг за соль, остальные сразу поднимут крик.</p></div>
+<div class="service-card"><h3>1С:Фреш</h3><p>Бухгалтерия на облачке — не сгорит, даже если кот опрокинет чай на гудящий ящик под столом.</p></div>
+<div class="service-card"><h3>IPFS</h3><p>Банка огурцов, кусочки которой спрятаны по всем погребам: один завалит, а огурцы всё равно соберутся.</p></div>
+<div class="service-card"><h3>AI</h3><p>Начитанный внучок-отличник, отвечающий уверенным голосом даже когда сам всё выдумал.</p></div>
+<div class="service-card"><h3>Сервер</h3><p>Железный шкаф в чулане, который жужжит как холодильник «Бирюса» и держит на плечах интернет.</p></div>
+<div class="service-card"><h3>Хакер</h3><p>Соседский парень в капюшоне, который чинит телевизор пультом без батареек.</p></div>
+<div class="service-card"><h3>АУСН</h3><p>Налоговый автопилот: торгуешь пирожками, а умная машина сама считает налог без бумажек.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Оракулы измерения</h2>
+<div class="service-card" style="max-width:620px;margin:0 auto;text-align:center">
+<div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem">
+<button type="button" class="tp-btn" onclick="oBot('КЧБ')">Спроси у КЧБ</button>
+<button type="button" class="tp-btn" onclick="oBot('ВКИ')">Спроси у ВКИ</button>
+</div>
+<div id="bb" style="display:none;text-align:left">
+<p id="bt" style="color:var(--accent);font-weight:600;margin-bottom:.5rem"></p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="bq" placeholder="Ваш вопрос..." class="tp-input" style="flex:1;min-width:200px;margin:0" onkeydown="if(event.key==='Enter')aBot()"><button type="button" class="tp-btn" onclick="aBot()">Отправить</button></div>
+<div id="ba" class="tp-bot-ans"></div>
+</div>
+</div>
+</section>
+
+<div style="text-align:center;margin:.5rem 0 1rem"><a href="/" class="tp-btn">← Вернуться в 1С:Фреш и Т-Бизнес</a></div>
+</div>
+
+<footer>
+<p>&copy; 2026 Dani Systems. Все права защищены.</p>
+<p style="margin-top:.4rem;font-size:.82rem">{{ platform_short_requisites }}</p>
+</footer>
+
 <script>
-function decRow(btn){
-  const hex=btn.parentElement.querySelector('.hx-raw').textContent.trim();
-  const bytes=new Uint8Array(hex.match(/.{1,2}/g).map(b=>parseInt(b,16)));
-  btn.parentElement.querySelector('.hx-out').textContent=new TextDecoder().decode(bytes);
-}
-function askOracle(){
-  const ans=['All 6 pytest suites are green — deploy is safe.','Schrodinger says Friday deploy is both broken and live until you check logs.','42. Back up your database before refactoring.'];
-  document.getElementById('oracle-a').textContent=ans[Math.floor(Math.random()*ans.length)];
-}
-setInterval(async()=>{
-  const r=await fetch('/teleport/hex/'); if(!r.ok)return;
-  const data=await r.json(); const feed=document.getElementById('hex-feed');
-  if(!data.jokes||!data.jokes.length)return;
-  feed.textContent='';
-  data.jokes.forEach(j=>{
-    const card=document.createElement('div');
-    card.style.cssText='padding:.8rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border)';
-    const sm=document.createElement('small'); sm.style.color='var(--text-muted)'; sm.textContent='Author: '+j.author;
-    const cd=document.createElement('code'); cd.className='hx-raw'; cd.style.cssText='display:block;color:var(--accent);word-break:break-all;font-size:.82rem;margin:.35rem 0'; cd.textContent=j.hex;
-    const bt=document.createElement('button'); bt.type='button'; bt.className='en-btn-out'; bt.textContent='Decode HEX'; bt.onclick=function(){decRow(bt);};
-    const out=document.createElement('p'); out.className='hx-out'; out.style.cssText='color:#4ade80;margin:.45rem 0 0;font-size:.9rem';
-    card.append(sm,cd,bt,out); feed.appendChild(card);
-  });
-},10000);
+let cb='КЧБ';
+const A={'КЧБ':['Я отправил ваш вопрос в другую галактику, ответ придет через 4 световых года','Разгоняю протоны... звук взрыва ...Ой, протон улетел. Повторите вопрос через 100 лет','Моя нейросеть на основе черной дыры говорит, что это будет стоить 10 000 рублей. Но если подождете, пока Вселенная остынет, будет скидка 10%','Ваш вопрос нарушает законы физики. Перезагрузите Вселенную и попробуйте снова','Я бы ответил, но меня сейчас засасывает в горизонт событий. Перезвоните позже'],'ВКИ':['Согласно моим расчетам на основе отрицательной вакуумной волны, ответ уже существует. Но вы находитесь в неправильной временной линии','Стоимость равна массе покоя вашего сервера, умноженной на скорость света в вакууме. Но я могу сделать скидку, если вы согласитесь аннигилировать одну старую базу','Ваш запрос обработан. Результат: 42. Если вас это не устраивает — обратитесь в соседнюю вселенную','Я не зависаю. Я просто жду, пока квантовая запутанность восстановит баланс','Отрицательная вакуумная волна говорит, что вы должны мне 100 рублей. Шутка. Или нет']};
+function oBot(b){cb=b;document.getElementById('bb').style.display='block';document.getElementById('bt').textContent=b+' на связи:';document.getElementById('ba').style.display='none';document.getElementById('bq').focus();}
+function aBot(){if(!document.getElementById('bq').value.trim())return;const l=A[cb],x=document.getElementById('ba');x.textContent='';const s=document.createElement('b');s.textContent=cb+': ';x.append(s,document.createTextNode(l[Math.floor(Math.random()*l.length)]));x.style.display='block';}
+function tHex(btn){const b=btn.closest('.service-card').querySelector('.ht');if(b.dataset.open==='0'){try{const c=b.dataset.hex.replace(/(?:0x|\\x)/gi,'').replace(/[^0-9a-fA-F]/g,'');const bytes=new Uint8Array(c.match(/.{1,2}/g).map(x=>parseInt(x,16)));let txt=new TextDecoder('utf-8').decode(bytes);if(txt.includes('\uFFFD'))txt=new TextDecoder('windows-1251').decode(bytes);b.textContent=txt;}catch(e){b.textContent='Ошибка HEX-кода';}b.className='ht tp-hex-plain';b.dataset.open='1';btn.textContent='Зашифровать';}else{b.textContent=b.dataset.hex;b.className='ht tp-hex-code';b.dataset.open='0';btn.textContent='Расшифровать';}}
+setInterval(async()=>{const ids=[...document.querySelectorAll('.ht[data-open="1"]')].map(e=>e.dataset.id);try{const r=await fetch(location.href);if(!r.ok)return;const d=new DOMParser().parseFromString(await r.text(),'text/html'),n=d.getElementById('hex-live');if(n){document.getElementById('hex-live').innerHTML=n.innerHTML;ids.forEach(id=>{const el=document.querySelector(`.ht[data-id="${id}"]`);if(el)tHex(el.closest('.service-card').querySelector('button'));});}}catch(e){}},10000);
+if(history.replaceState&&(location.search.includes('joke_sent')||location.search.includes('hex_sent')))history.replaceState(null,null,location.pathname);
 </script>
-</body></html>
+</body>
+</html>

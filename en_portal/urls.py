@@ -1,18 +1,22 @@
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import path
-from . import views
+from teleport import views as tp_views
+from web import views as web_views
+from . import views as en_views
 
 urlpatterns = [
-    path('', views.index, name='en_index'),
-    path('register/', views.register_view, name='en_register'),
-    path('login/', views.login_view, name='en_login'),
-    path('logout/', views.logout_view, name='en_logout'),
-    path('cabinet/', views.cabinet_view, name='en_cabinet'),
-    path('partner/', views.partner_view, name='en_partner'),
-    path('manage/', views.manage_view, name='en_manage'),
-    path('teleport/', views.teleport_view, name='en_teleport'),
-    path('teleport/hex/', views.teleport_hex_api, name='en_teleport_hex'),
+    path('', en_views.index, name='en_index'),
+    path('teleport/', en_views.teleport_en, name='teleport'),
+    path('cabinet/', en_views.cabinet_en, name='cabinet'),
+    path('partner/', en_views.partner_en, name='partner_cabinet'),
+    path('manage/', en_views.manage_en, name='manage_tickets'),
+    path('register/client/', en_views.register_en, {'role': 'client'}, name='register_client'),
+    path('register/partner/', en_views.register_en, {'role': 'partner'}, name='register_partner'),
+    path('register/', en_views.register_en, {'role': 'client'}, name='en_register'),
+    path('login/', auth_views.LoginView.as_view(template_name='en_portal/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout'),
     path('admin/', admin.site.urls),
-    path('robots.txt', views.robots_txt, name='en_robots'),
-    path('sitemap.xml', views.sitemap_xml, name='en_sitemap'),
+    path('robots.txt', en_views.robots_txt, name='en_robots'),
+    path('sitemap.xml', en_views.sitemap_xml, name='en_sitemap'),
 ]

@@ -2,27 +2,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login — OpenBiz Portal</title>
-<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
-<style>.en-btn{padding:.45rem .95rem;border-radius:10px;background:var(--accent);color:#06101f;font-weight:700;font-size:.85rem;border:none;cursor:pointer}.en-btn-out{padding:.42rem .9rem;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:.85rem}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | [Your Brand Name]</title>
+    <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
 </head>
 <body>
-<header style="justify-content:space-between;padding:.45rem 1.5rem">
-  <div class="logo" style="margin:0;font-size:1.2rem"><a href="/" style="color:inherit;text-decoration:none">[Your Brand] • Login</a></div>
-  <div style="display:flex;gap:.5rem"><a href="/register/" class="en-btn-out">Register</a><a href="/" class="en-btn-out">&larr; Home</a></div>
-</header>
-<div class="tp-wrap">
-  <section class="tp-hero" style="max-width:480px;margin:0 auto;text-align:left">
-    <span class="badge-pill">Sign In to OpenBiz Portal</span>
-    <h1>Account Login</h1>
-    {% if error %}<p style="color:#f87171;font-size:.9rem;margin-bottom:.75rem">{{ error }}</p>{% endif %}
-    <form method="POST" action="/login/">
-      {% csrf_token %}
-      <input type="text" name="username" placeholder="[Username]" required style="margin-bottom:.6rem">
-      <input type="password" name="password" placeholder="[Password]" required style="margin-bottom:.75rem">
-      <button type="submit" class="en-btn" style="width:100%">Sign In</button>
-    </form>
-  </section>
-</div>
-</body></html>
+    <header>
+        <div class="logo">[Your Brand Name]</div>
+    </header>
+
+    <div class="site-wrapper" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+        <main style="width: 100%; max-width: 400px;">
+            <h2>Sign In to Cabinet</h2>
+            
+            {% if form.errors %}
+                <p style="color: #ff6b6b; text-align: center; margin-bottom: 1rem;">Invalid username or password.</p>
+            {% endif %}
+
+            <form method="post" class="contact-form">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 1.2rem; font-size: .92rem;">No account yet? <a href="{% url 'register_client' %}" style="color: var(--accent); text-decoration: none; font-weight: 600;">Register</a></p>
+            <p style="text-align: center; margin-top: .8rem;">
+                <a href="/" style="color: var(--accent); text-decoration: none;">← Back to Home</a>
+            </p>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Dani Systems. Все права защищены.</p>
+    </footer>
+</body>
+</html>

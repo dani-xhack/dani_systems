@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM &amp; Dispatcher | [Your Brand Name]</title>
+<link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:1.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.tbl-box{overflow-x:auto;margin-bottom:1.8rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--glass-border)}
+th{color:var(--accent);font-weight:600;white-space:nowrap}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(0,210,255,.08)}
+tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accent)}
+.badge{display:inline-block;padding:.22rem .65rem;border-radius:12px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.08)}
+.b-new{color:#38bdf8;border:1px solid #38bdf8}
+.b-prog{color:#fbbf24;border:1px solid #fbbf24}
+.b-rev{color:#c084fc;border:1px solid #c084fc}
+.b-done{color:#4ade80;border:1px solid #4ade80}
+.det-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start}
+@media(max-width:800px){.det-grid{grid-template-columns:1fr}}
+.inp{width:100%;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--glass-border);background:rgba(15,23,42,.85);color:#fff;font-family:inherit;font-size:.92rem;margin-bottom:.8rem;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<h1 style="margin:0;font-size:1.6rem">CRM &amp; Ticket Dispatcher</h1>
+<div style="display:flex;gap:.8rem;align-items:center">
+<a href="/admin/" class="btn" style="padding:.45rem 1rem;font-size:.88rem;margin:0;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);box-shadow:none">Системная админка</a>
+<a href="/" class="btn" style="padding:.45rem 1rem;font-size:.88rem;margin:0">На сайт</a>
+</div>
+</div>
+
+{% if review_tickets %}
+<div class="glass-bg service-card tbl-box" style="padding:1.2rem;text-align:left;border-color:#c084fc">
+<h2 style="font-size:1.15rem;color:#c084fc;margin-bottom:.8rem">Заявки на проверку ({{ review_tickets|length }})</h2>
+<table>
+<thead><tr><th>№</th><th>Client</th><th>Задача</th><th>Партнёр</th><th>Остаток пакета</th><th>Дата</th></tr></thead>
+<tbody>
+{% for t in review_tickets %}
+<tr onclick="openTicket(this)"
+    data-id="{{ t.id }}"
+    data-title="{{ t.title|escapejs }}"
+    data-desc="{{ t.description|escapejs }}"
+    data-client="{{ t.client.user.username|escapejs }}"
+    data-mins="{{ t.client.minutes_left }}"
+    data-partner="{{ t.partner_id|default:'' }}"
+    data-status="{{ t.status }}"
+    data-comment="{{ t.admin_comment|default:''|escapejs }}">
+<td>#{{ t.id }}</td>
+<td><b>{{ t.client.user.username }}</b></td>
+<td>{{ t.title }}</td>
+<td>{{ t.partner.user.username|default:"—" }}</td>
+<td>{{ t.client.minutes_left }} мин</td>
+<td>{{ t.created_at|date:"d.m H:i" }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+<div class="glass-bg service-card tbl-box" style="padding:1.2rem;text-align:left">
+<h2 style="font-size:1.15rem;color:var(--accent);margin-bottom:.8rem">Все заявки ({{ tickets|length }})</h2>
+<table>
+<thead><tr><th>№</th><th>Client</th><th>Задача</th><th>Status</th><th>Партнёр</th><th>Остаток пакета</th><th>Дата</th></tr></thead>
+<tbody>
+{% for t in tickets %}
+<tr onclick="openTicket(this)"
+    data-id="{{ t.id }}"
+    data-title="{{ t.title|escapejs }}"
+    data-desc="{{ t.description|escapejs }}"
+    data-client="{{ t.client.user.username|escapejs }}"
+    data-mins="{{ t.client.minutes_left }}"
+    data-partner="{{ t.partner_id|default:'' }}"
+    data-status="{{ t.status }}"
+    data-comment="{{ t.admin_comment|default:''|escapejs }}">
+<td>#{{ t.id }}</td>
+<td><b>{{ t.client.user.username }}</b></td>
+<td>{{ t.title }}</td>
+<td>
+{% if t.status == 'new' %}<span class="badge b-new">Новая</span>
+{% elif t.status == 'in_progress' %}<span class="badge b-prog">В работе</span>
+{% elif t.status == 'on_review' %}<span class="badge b-rev">На проверке</span>
+{% else %}<span class="badge b-done">Закрыта</span>{% endif %}
+</td>
+<td>{{ t.partner.user.username|default:"—" }}</td>
+<td>{{ t.client.minutes_left }} мин</td>
+<td>{{ t.created_at|date:"d.m H:i" }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:1.5rem">Заявок от зарегистрированных клиентов пока нет.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<div id="detail-panel" class="glass-bg service-card" style="padding:1.4rem;text-align:left;border-color:var(--accent)">
+<p id="det-placeholder" style="color:var(--text-muted);margin:0;text-align:center">Нажмите на любую строку в таблице выше, чтобы открыть детали заявки, остаток часов и назначить партнёра.</p>
+<div id="det-body" style="display:none">
+<div class="det-grid">
+<div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;flex-wrap:wrap;gap:.5rem">
+<h3 id="det-title" style="margin:0;color:var(--accent)"></h3>
+<span id="det-client-badge" style="font-size:.88rem;color:var(--text-muted)"></span>
+</div>
+<div id="det-desc" style="white-space:pre-wrap;background:rgba(0,0,0,.22);padding:1rem;border-radius:12px;border:1px solid var(--glass-border);line-height:1.55;margin-bottom:1rem"></div>
+
+<div id="review-actions" style="display:none;background:rgba(192,132,252,.08);border:1px solid #c084fc;border-radius:14px;padding:1rem">
+<strong style="color:#c084fc;display:block;margin-bottom:.6rem">Проверка выполненной работы:</strong>
+<form id="review-form" method="POST">
+{% csrf_token %}
+<textarea name="comment" id="det-comment" rows="2" placeholder="Комментарий при возврате на доработку (необязательно при закрытии)..." class="inp"></textarea>
+<div style="display:flex;gap:.8rem;flex-wrap:wrap">
+<button type="submit" name="action" value="close" class="btn" style="margin:0;background:#22c55e;color:#0f172a">Закрыть заявку</button>
+<button type="submit" name="action" value="rework" class="btn" style="margin:0;background:rgba(248,113,113,.2);border:1px solid #f87171;color:#fca5a5;box-shadow:none">Return for Revision</button>
+</div>
+</form>
+</div>
+</div>
+
+<div style="background:rgba(255,255,255,.04);padding:1rem;border-radius:14px;border:1px solid var(--glass-border)">
+<form id="update-form" method="POST">
+{% csrf_token %}
+<label style="display:block;font-size:.85rem;color:var(--text-muted);margin-bottom:.3rem">Исполнитель (партнёр):</label>
+<select name="partner_id" id="det-partner" class="inp" onchange="this.form.submit()">
+<option value="">— Не назначен (делаю сам) —</option>
+{% for p in partners %}
+<option value="{{ p.id }}">{{ p.user.username }}</option>
+{% endfor %}
+</select>
+
+<label style="display:block;font-size:.85rem;color:var(--text-muted);margin-bottom:.3rem">Статус заявки:</label>
+<select name="status" id="det-status" class="inp" style="margin-bottom:0" onchange="this.form.submit()">
+<option value="new">Новая</option>
+<option value="in_progress">В работе</option>
+<option value="on_review">На проверке</option>
+<option value="closed">Закрыта</option>
+</select>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function openTicket(row){
+    document.querySelectorAll('tbody tr').forEach(r=>r.classList.remove('active-row'));
+    row.classList.add('active-row');
+    const id=row.dataset.id, mins=parseInt(row.dataset.mins||'0',10), hrs=(mins/60).toFixed(1);
+    document.getElementById('det-placeholder').style.display='none';
+    document.getElementById('det-body').style.display='block';
+    document.getElementById('det-title').textContent='Заявка #'+id+': '+row.dataset.title;
+    const cb=document.getElementById('det-client-badge');cb.textContent='Клиент: '+row.dataset.client+' · Остаток: '+mins+' мин ('+hrs+' ч)';
+    document.getElementById('det-desc').textContent=row.dataset.desc;
+    document.getElementById('det-partner').value=row.dataset.partner;
+    document.getElementById('det-status').value=row.dataset.status;
+    document.getElementById('det-comment').value=row.dataset.comment;
+    document.getElementById('update-form').action='/manage/update/'+id+'/';
+    document.getElementById('review-form').action='/manage/review/'+id+'/';
+    document.getElementById('review-actions').style.display=(row.dataset.status==='on_review')?'block':'none';
+    document.getElementById('detail-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const firstRow=document.querySelector('tbody tr[data-id]');
+if(firstRow)openTicket(firstRow);
+</script>
+</body></html>
+
