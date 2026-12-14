@@ -3,165 +3,210 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenBiz Portal — Ultra-Light Django Business Portal, Live CRM &amp; CI/CD Engine</title>
-<meta name="description" content="OpenBiz Portal: ultra-light Django + SQLite business portal &amp; CRM with live AJAX ticket status updates, pytest suite, GitHub Actions Ubuntu CI/CD, and Teleport HEX-jokes.">
+<title>OpenBiz Portal — Live Mirror Blueprint (Your Brand, CRM, Calculator &amp; Teleport)</title>
+<meta name="description" content="Live mirror demo of OpenBiz Portal: ultra-light Django + SQLite business portal &amp; CRM template with placeholders for your brand, services, diplomas, and HEX-jokes.">
 <link rel="canonical" href="https://danisystems.top">
 <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
 </head>
 <body>
-<header class="site-header">
-  <div class="logo"><a href="/">OpenBiz Portal</a></div>
-  <nav class="top-nav">
-    <a href="#manifesto">Manifesto</a>
-    <a href="#capabilities">Capabilities</a>
-    <a href="#cicd">CI/CD &amp; Pytest</a>
-    <a href="#teleport">Teleport &amp; HEX</a>
-    <a href="#setup">Setup Guide</a>
-    <a href="#donate">Donate</a>
-    <a href="{{ repo_url }}" target="_blank" rel="noopener" class="tp-btn">Fork on GitHub</a>
-  </nav>
+<header>
+  <div class="logo"><a href="/" style="color:inherit;text-decoration:none">[Your Brand / Logo Here]</a></div>
+  <button type="button" class="nav-dots-btn" aria-label="Menu" onclick="document.querySelector('.navbar').classList.toggle('open')">
+    <span></span><span></span><span></span><span></span>
+  </button>
 </header>
 
-<div class="tp-wrap">
-  <section id="manifesto" class="tp-hero">
-    <span class="badge-pill">OpenBiz Portal • Free &amp; Open Source (AGPLv3) • Zero Bloat</span>
-    <h1>Ultra-Light Django Business Portal, Live CRM &amp; Indestructible CI/CD Engine</h1>
-    <p style="margin-bottom:.8rem">I built this portal from scratch for my own IT automation and consulting business because commercial CRMs are bloated, expensive, and demand heavy cloud servers. I needed an indestructible, ultra-fast engine on <strong>Django + SQLite + Gunicorn + Nginx</strong> that runs on the cheapest Ubuntu VPS, updates ticket statuses live without page reloads, runs automated <code>pytest</code> checks on every push, and ranks in search engines out of the box.</p>
-    <p>Now I have stripped out all my personal credentials and released <strong>OpenBiz Portal</strong> to humanity for free. Fork the clean repository, drop in your own logo and copy, and launch your business infrastructure in 5 minutes.</p>
-    <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem">
-      <a href="{{ repo_url }}" target="_blank" rel="noopener" class="btn">Fork Clean Template on GitHub</a>
-      <a href="#setup" class="tp-btn">5-Minute Setup Guide</a>
-      <a href="#donate" class="tp-btn">Support Author (Crypto)</a>
+<div class="site-wrapper">
+<aside class="navbar">
+  <div class="nav-group">
+    <span class="nav-title">Portal Blueprint</span>
+    <a href="#hero-form">Your Lead Form</a>
+    <a href="#about">Your Photo &amp; Diplomas</a>
+    <a href="#pricing">Your Services &amp; Calc</a>
+    <a href="#teleport-demo">Teleport &amp; HEX Jokes</a>
+    <a href="#blog-demo">Your SEO Blog</a>
+    <a href="#donate">Crypto Donate ($5+)</a>
+  </div>
+  <div class="nav-group">
+    <span class="nav-title">Open Source</span>
+    <a href="{{ repo_url }}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Fork on GitHub &rarr;</a>
+  </div>
+</aside>
+
+<main>
+  <section id="hero-form" class="hero">
+    <span class="badge-pill">OpenBiz Portal • Live 1:1 Template Mirror • Free &amp; Open Source (AGPLv3)</span>
+    <h1>[Your Main Headline: Services, Automation &amp; Client Portal]</h1>
+
+    <div class="tb-hero-box">
+      <div class="tb-hero-head">
+        <span class="tb-tag">[Your Partner / Flagship Offer Badge]</span>
+        <h2>[Here Go Your Core Services &amp; Instant Lead Form]</h2>
+        <p class="tb-how"><strong>How it works in your portal:</strong> Visitors pick services from your custom dropdown, submit contacts via AJAX without page reloads, and trigger instant webhook notifications to your messenger.</p>
+      </div>
+      <form class="lead-form" onsubmit="event.preventDefault();this.querySelector('.demo-ok').style.display='block'">
+        <div class="tb-grid">
+          <input type="text" placeholder="[Placeholder: Client Name / Company]" required>
+          <input type="text" placeholder="[Placeholder: Phone / Telegram / Email]" required>
+          <input type="text" value="[Placeholder: Selected Service #1, Service #2]" readonly>
+        </div>
+        <button type="submit" class="btn">Submit Demo Lead (AJAX Without Reload)</button>
+        <p class="demo-ok" style="display:none;color:#4ade80;margin-top:.65rem;font-size:.9rem">Demo lead submitted asynchronously! In production, this saves to CRM and fires your webhook.</p>
+      </form>
+    </div>
+
+    <p class="hero-sub">[Here goes your concise value proposition: explain how you solve client tasks fast, transparently, and without bloated corporate bureaucracy.]</p>
+    <div class="hero-actions">
+      <a href="{{ repo_url }}" target="_blank" rel="noopener" class="btn">Fork Clean Repo on GitHub</a>
+      <a href="#pricing" class="btn-outline">Explore Calculator Blueprint</a>
+    </div>
+
+    <div class="trust-pills">
+      <div class="pill"><b>[Your USP #1]</b><span>Ultra-light Django 6 + SQLite + Gunicorn + Nginx stack with zero bloat.</span></div>
+      <div class="pill"><b>[Your USP #2]</b><span>Zero-media-query fluid CSS powered by clamp() &amp; Grid.</span></div>
+      <div class="pill"><b>[Your USP #3]</b><span>Live ticket status updates &amp; prepaid minute balance in client cabinet.</span></div>
     </div>
   </section>
 
-  <section id="blueprint">
-    <h2>Template Placeholders — Drop In Your Own Brand</h2>
-    <div class="tp-grid">
-      <div class="service-card">
-        <h3>[Your Logo &amp; Hero Pitch]</h3>
-        <p>Replace the brand name, headline, and value proposition with your own business identity and primary AJAX lead-capture form.</p>
-      </div>
-      <div class="service-card">
-        <h3>[Your Services &amp; Calculator]</h3>
-        <p>Configure your own consulting packages, hourly support tiers, and interactive price calculator with instant form submission.</p>
-      </div>
-      <div class="service-card">
-        <h3>[Your Portrait &amp; Diplomas]</h3>
-        <p>Showcase your photo, diplomas, and partner certificates with built-in diagonal watermark protection and fullscreen lightbox.</p>
+  <section id="about" class="about">
+    <h2>Why [Your Brand Name]?</h2>
+    <div class="founder-row">
+      <figure class="founder-photo">
+        <div style="width:100%;aspect-ratio:4/5;border-radius:14px;border:1px dashed var(--accent);background:#080d1a;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;color:var(--accent);font-size:.85rem">[Here Goes Your Founder Portrait Photo]</div>
+        <figcaption><b style="color:var(--text-main)">[Your Name]</b><br>[Founder / Lead Engineer]</figcaption>
+      </figure>
+      <div class="founder-bio">
+        <p>[Here goes your personal story: I built this portal from scratch for my own business because commercial CRMs are bloated and expensive. Now I share the clean engine with humanity so anyone can deploy a fast portal in 5 minutes.]</p>
+        <p>[Second paragraph: describe your engineering experience, SLA guarantees, and how clients track tasks in real time without page reloads.]</p>
       </div>
     </div>
-  </section>
-
-  <section id="capabilities">
-    <h2>Everything You Get Out of the Box</h2>
-    <div class="tp-grid">
-      <div class="service-card">
-        <h3>1. Ultra-Light Stack (Zero Bloat)</h3>
-        <p>Pure <strong>Django 6 + SQLite + Gunicorn + Nginx</strong>. No heavy React/Vue bundles, no Webpack build steps, no Docker monsters, no Redis overhead. Boots in milliseconds on minimal RAM.</p>
-      </div>
-      <div class="service-card">
-        <h3>2. Live AJAX &amp; Auto-Updating Ticket Statuses</h3>
-        <p>Forms, reviews, calculators, and client/dispatcher ticket boards update asynchronously via <code>fetch()</code> without page reloads — status changes appear live on screen alongside instant messenger webhooks.</p>
-      </div>
-      <div class="service-card">
-        <h3>3. Full CRM &amp; Minute-Balance Billing</h3>
-        <p>Client cabinet with real-time ticket statuses and prepaid minute balance, Specialist cabinet with validated time logging (1–600 min cap), and Dispatcher panel with review/return workflows.</p>
-      </div>
-      <div class="service-card">
-        <h3>4. Zero-Media-Query Fluid CSS</h3>
-        <p>A single compact stylesheet powered by modern CSS <code>clamp()</code>, Grid, and Flexbox. Adapts smoothly from 4K monitors to mobile screens with a 4-dot mobile menu and zero <code>@media</code> queries.</p>
-      </div>
-      <div class="service-card">
-        <h3>5. Production Security Hardening</h3>
-        <p>3-layer XSS protection (<code>SanitizePostMiddleware</code>, template auto-escaping, safe DOM nodes), fail-closed <code>DEBUG=False</code> checks, CSP headers, and legal consent checkboxes.</p>
-      </div>
-      <div class="service-card">
-        <h3>6. SEO Engine &amp; Markdown Blog</h3>
-        <p>Built-in technical blog with safe internal cross-linking parser, automatic prev/next article cards, Schema.org JSON-LD markup, dynamic <code>sitemap.xml</code>, and <code>robots.txt</code>.</p>
-      </div>
-    </div>
-  </section>
-  <section id="cicd">
-    <h2>Indestructible Ubuntu CI/CD Pipeline &amp; Automated Pytest Suite</h2>
-    <div class="service-card" style="max-width:880px;margin:0 auto">
-      <p style="margin-bottom:1rem">Deploy with zero fear of breaking production. Every commit flows through an automated verification and delivery pipeline tailored for any clean Ubuntu VPS:</p>
-      <div style="padding:.85rem 1rem;border-radius:10px;background:#080d1a;border:1px solid rgba(0,210,255,.35);font-family:monospace;font-size:.86rem;color:var(--accent);margin-bottom:1rem;text-align:center">
-        Local Repo (Laptop) &rarr; git push &rarr; GitHub Actions (pytest) &rarr; SSH Auto-Deploy to Ubuntu VPS &rarr; Gunicorn Restart
-      </div>
-      <div class="tp-grid" style="margin-bottom:0">
-        <div class="service-card" style="background:#080d1a">
-          <h3>Automated Pytest Regression Suite</h3>
-          <p>Covers XSS payload sanitization, AJAX endpoints, tariff parameter validation, partner time-logging caps, and Teleport HEX-joke encoding before any release goes live.</p>
-        </div>
-        <div class="service-card" style="background:#080d1a">
-          <h3>One-Command Rollback &amp; Baseline Tags</h3>
-          <p>Every stable release is pinned with a Git baseline tag (<code>baseline-YYYY-MM-DD</code>) and paired with a <code>PROJECT_MAP.md</code> architecture cheatsheet for instant recovery.</p>
+    <div class="docs-grid">
+      <div class="doc-card">
+        <div style="height:165px;border-radius:10px;border:1px dashed var(--accent);background:#080d1a;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;color:var(--accent);font-size:.86rem;margin-bottom:.75rem">[Here Goes Your Official Partner Certificate Scan + Auto Watermark]</div>
+        <div>
+          <h3>[Your Partner Certificate]</h3>
+          <p>Click-to-zoom fullscreen lightbox with automatic diagonal watermark protection built in.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="teleport">
-    <h2>Signature Easter Egg: «Teleport» &amp; Live HEX-Jokes Module</h2>
-    <div class="service-card" style="max-width:880px;margin:0 auto">
-      <p style="margin-bottom:.85rem">No engineering portal has a soul without developer humor. <strong>OpenBiz Portal</strong> ships with a standalone interactive entertainment hub (<code>/teleport/</code>) nobody else has:</p>
-      <div class="tp-grid" style="margin-bottom:0">
-        <div class="service-card" style="background:#080d1a">
-          <h3>Live HEX-Encoded Jokes Feed</h3>
-          <p>Visitors submit IT jokes that automatically encode into raw hexadecimal strings and stream into a live feed polling every 10 seconds via AJAX without reloads — with one-click client-side UTF-8 / Windows-1251 decoding.</p>
-        </div>
-        <div class="service-card" style="background:#080d1a">
-          <h3>Tech Glossary &amp; Quantum AI Oracles</h3>
-          <p>Includes a plain-language tech dictionary («Blockchain, Cloud, IPFS, AI explained for Grandma») and interactive comedic AI Oracles answering user questions with quantum-physics excuses.</p>
+      <div class="doc-card">
+        <div style="height:165px;border-radius:10px;border:1px dashed var(--accent);background:#080d1a;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;color:var(--accent);font-size:.86rem;margin-bottom:.75rem">[Here Goes Your Diploma / License Scan + Auto Watermark]</div>
+        <div>
+          <h3>[Your Diploma / Credential]</h3>
+          <p>Showcase verified qualifications to boost trust and conversion on your landing page.</p>
         </div>
       </div>
     </div>
   </section>
+  <section id="pricing" class="services">
+    <h2>[Your Packages &amp; Interactive Price Calculator]</h2>
+    <div class="cards">
+      <div class="service-card">
+        <h3>[Your Starter Package]</h3>
+        <div class="price">from $99</div>
+        <p>[Here goes your starter package description: initial setup, migration, and configuration for new clients.]</p>
+      </div>
+      <div class="service-card">
+        <h3>[Your Monthly Support Bundle]</h3>
+        <div class="price">from $149 / mo</div>
+        <p>[Here goes your retainer bundle: 300 prepaid support minutes tracked transparently in the client cabinet.]</p>
+      </div>
+    </div>
 
-  <section id="setup">
-    <h2>How to Implement &amp; Self-Host OpenBiz Portal (5 Minutes)</h2>
-    <div class="service-card" style="max-width:880px;margin:0 auto">
-      <pre style="background:#080d1a;padding:1rem;border-radius:10px;border:1px solid var(--glass-border);overflow-x:auto;font-size:.85rem;line-height:1.6;color:var(--accent);margin-bottom:1rem">git clone https://github.com
-cd openbiz-portal
-python3 -m venv venv &amp;&amp; source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env   # Set DJANGO_SECRET_KEY, brand name &amp; webhook URL
-pytest                 # Run full automated test suite
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver</pre>
-      <p style="margin:0;color:var(--text-muted);font-size:.92rem"><strong>Ubuntu Server Production Setup:</strong> Clone to <code>/var/www/openbiz</code>, configure a systemd <code>gunicorn</code> Unix socket service, proxy static assets via Nginx with Let's Encrypt SSL, and add your VPS SSH key to GitHub Secrets for automatic CI/CD deployment on every <code>git push</code>.</p>
+    <div class="service-card" style="max-width:780px;margin:1.5rem auto 0;text-align:left">
+      <h3 style="margin-bottom:.75rem">[Live Interactive Calculator Blueprint]</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-bottom:.85rem">
+        <select id="demo-tier" onchange="calcDemo()">
+          <option value="100">[Tier A — Basic ($100)]</option>
+          <option value="250" selected>[Tier B — Pro ($250)]</option>
+        </select>
+        <select id="demo-months" onchange="calcDemo()">
+          <option value="1">1 month</option>
+          <option value="6">6 months</option>
+          <option value="12">12 months</option>
+        </select>
+      </div>
+      <label style="display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;cursor:pointer">
+        <input type="checkbox" id="demo-addon" checked onchange="calcDemo()">
+        <span>[Optional Add-on Service — $99 one-time]</span>
+      </label>
+      <div style="font-size:1.15rem;font-weight:700;color:var(--accent)">Estimated Total: $<span id="demo-total">349</span></div>
     </div>
   </section>
 
-  <section id="donate">
-    <h2>Support Open Source &amp; Future Releases</h2>
-    <div class="service-card" style="max-width:720px;margin:0 auto;text-align:center">
-      <p style="margin-bottom:1rem">OpenBiz Portal is shared freely to empower independent engineers and founders worldwide. Even if nobody donates, the code stays 100% open — and if it saves you weeks of work, you can support the author directly (minimum recommended donation: <strong>$5</strong>, e.g. in <strong>USDT TRC-20</strong>):</p>
-      <div style="display:flex;flex-direction:column;gap:.75rem;text-align:left">
-        <div style="padding:.75rem 1rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">
-          <div><strong style="color:var(--accent)">USDT (TRC-20, min $5):</strong> <code id="w-usdt" style="font-size:.84rem">{{ donate_usdt|default:"Configure DONATE_USDT in .env" }}</code></div>
+  <section id="teleport-demo" class="about">
+    <h2>Signature Feature: «Teleport» &amp; [Here Go Your HEX-Jokes]</h2>
+    <div class="service-card" style="text-align:left">
+      <p style="margin-bottom:.85rem"><strong>Nobody else has this:</strong> Built right into the engine at <code>/teleport/</code> is a live developer hub with an AJAX-polling HEX-joke stream, plain-language tech glossary, and AI Oracles.</p>
+      <div style="padding:.85rem 1rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);margin-bottom:.75rem">
+        <small style="color:var(--text-muted);display:block;margin-bottom:.3rem">[Live HEX Broadcast Preview — Auto-refreshes every 10s without page reload]</small>
+        <code id="hex-sample" style="color:var(--accent);word-break:break-all;font-size:.84rem">5b4865726520676f20796f7572204954202620484558206a6f6b6573215d</code>
+        <div style="margin-top:.6rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+          <button type="button" class="tp-btn" onclick="decodeHexDemo()">Decode HEX in 1 Click</button>
+          <span id="hex-decoded" style="color:#4ade80;font-size:.9rem"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog-demo" class="about">
+    <h2>[Here Go Your SEO Articles &amp; Internal Cross-Linking]</h2>
+    <div class="cards">
+      <div class="service-card" style="text-align:left">
+        <small style="color:var(--text-muted)">YYYY-MM-DD</small>
+        <h3>[Your SEO Article #1 Title]</h3>
+        <p>[Article excerpt with automatic Schema.org JSON-LD, dynamic sitemap.xml, and safe internal markdown links.]</p>
+      </div>
+      <div class="service-card" style="text-align:left">
+        <small style="color:var(--text-muted)">YYYY-MM-DD</small>
+        <h3>[Your SEO Article #2 Title]</h3>
+        <p>[Automatically linked to previous/next posts via built-in navigation cards and lead capture CTA at the bottom.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="about">
+    <h2>Indestructible CI/CD Stack &amp; Support Open Source</h2>
+    <div class="service-card" style="text-align:left">
+      <p style="margin-bottom:.75rem"><strong>Full Stack Included:</strong> Django 6 + SQLite + Gunicorn + Nginx + Zero-Media-Query CSS + Live AJAX Ticket Statuses + Automated <code>pytest</code> Suite + GitHub Actions Ubuntu CI/CD.</p>
+      <div style="padding:.75rem 1rem;border-radius:10px;background:#080d1a;border:1px solid rgba(0,210,255,.35);font-family:monospace;font-size:.84rem;color:var(--accent);margin-bottom:1rem;text-align:center">
+        Local Repo &rarr; git push &rarr; GitHub Actions (pytest) &rarr; SSH Auto-Deploy to Ubuntu VPS &rarr; Gunicorn Restart
+      </div>
+      <p style="margin-bottom:.85rem">This template is free for humanity (AGPLv3). If it saves you weeks of work, support the author (recommended minimum: <strong>$5</strong> in <strong>USDT TRC-20</strong>):</p>
+      <div style="display:flex;flex-direction:column;gap:.65rem">
+        <div style="padding:.65rem .9rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <div><strong style="color:var(--accent)">USDT (TRC-20, min $5):</strong> <code id="w-usdt" style="font-size:.83rem">{{ donate_usdt|default:"Configure DONATE_USDT in .env" }}</code></div>
           {% if donate_usdt %}<button type="button" class="tp-btn" onclick="copyW('w-usdt', this)">Copy</button>{% endif %}
         </div>
-        <div style="padding:.75rem 1rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">
-          <div><strong style="color:var(--accent)">TON:</strong> <code id="w-ton" style="font-size:.84rem">{{ donate_ton|default:"Configure DONATE_TON in .env" }}</code></div>
+        <div style="padding:.65rem .9rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <div><strong style="color:var(--accent)">TON:</strong> <code id="w-ton" style="font-size:.83rem">{{ donate_ton|default:"Configure DONATE_TON in .env" }}</code></div>
           {% if donate_ton %}<button type="button" class="tp-btn" onclick="copyW('w-ton', this)">Copy</button>{% endif %}
         </div>
-        <div style="padding:.75rem 1rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">
-          <div><strong style="color:var(--accent)">Bitcoin (BTC):</strong> <code id="w-btc" style="font-size:.84rem">{{ donate_btc|default:"Configure DONATE_BTC in .env" }}</code></div>
+        <div style="padding:.65rem .9rem;border-radius:10px;background:#080d1a;border:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <div><strong style="color:var(--accent)">Bitcoin (BTC):</strong> <code id="w-btc" style="font-size:.83rem">{{ donate_btc|default:"Configure DONATE_BTC in .env" }}</code></div>
           {% if donate_btc %}<button type="button" class="tp-btn" onclick="copyW('w-btc', this)">Copy</button>{% endif %}
         </div>
       </div>
     </div>
   </section>
+</main>
 </div>
 
 <footer>
-  <p>&copy; 2026 OpenBiz Portal Initiative. Built with Django &amp; shared freely under AGPLv3.</p>
+  <p>&copy; 2026 [Your Brand Name] • Powered by OpenBiz Portal (AGPLv3) • <a href="{{ repo_url }}" target="_blank" rel="noopener" style="color:var(--accent)">GitHub Repository</a></p>
 </footer>
 
 <script>
+function calcDemo(){
+  const t = parseInt(document.getElementById('demo-tier').value, 10);
+  const m = parseInt(document.getElementById('demo-months').value, 10);
+  const a = document.getElementById('demo-addon').checked ? 99 : 0;
+  document.getElementById('demo-total').textContent = (t * m) + a;
+}
+function decodeHexDemo(){
+  const hex = document.getElementById('hex-sample').textContent.trim();
+  const bytes = new Uint8Array(hex.match(/.{1,2}/g).map(b => parseInt(b, 16)));
+  document.getElementById('hex-decoded').textContent = new TextDecoder().decode(bytes);
+}
 function copyW(id, btn){
   const txt = document.getElementById(id).textContent.trim();
   navigator.clipboard.writeText(txt).then(()=>{ const old=btn.textContent; btn.textContent='Copied!'; setTimeout(()=>btn.textContent=old, 1500); });
