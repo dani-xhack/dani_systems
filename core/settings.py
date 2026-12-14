@@ -105,3 +105,6 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'
+
+if 'open.danisystems.top' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('open.danisystems.top')
