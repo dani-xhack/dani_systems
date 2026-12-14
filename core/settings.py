@@ -27,11 +27,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'web',
     'teleport',
-    'en_portal',
 ]
 
 MIDDLEWARE = [
-    'en_portal.middleware.HostRouterMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -128,7 +126,6 @@ if os.environ.get('PG_PASSWORD'):
             'PORT': '5432',
         },
     }
-    DATABASE_ROUTERS = ['en_portal.db_router.HostDatabaseRouter']
 
 if os.environ.get('PG_PASSWORD'):
     DATABASES = {
