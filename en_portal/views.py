@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from web.models import ClientProfile, HexJoke, Lead, Partner, Post, Ticket
+from web.models import ClientProfile, Joke, Lead, Partner, Post, Ticket
 
 def _base_ctx():
     return {
@@ -125,20 +125,23 @@ def manage_view(request):
     ctx['leads'] = Lead.objects.all().order_by('-created_at')[:15]
     return render(request, 'en_portal/manage.html', ctx)
 
+def _get_en_hex_jokes(limit=20):
+    qs = Joke.objects.filter(is_published=True, text__startswith='[HEX]').order_by('-created_at')[:limit]
+    return [{'id': j.id, 'author': j.name, 'hex': j.text[5:]} for j in qs]
+
 def teleport_view(request):
     if request.method == 'POST':
         author = request.POST.get('author', '').strip()[:50] or 'Anonymous'
         raw = request.POST.get('text', '').strip()[:600]
         if raw:
-            HexJoke.objects.create(author=author, hex_code=raw.encode('utf-8').hex(), is_approved=True)
+            Joke.objects.create(name=author, text='[HEX]' + raw.encode('utf-8').hex(), is_published=True)
             return redirect('/teleport/')
     ctx = _base_ctx()
-    ctx['jokes'] = HexJoke.objects.filter(is_approved=True).order_by('-created_at')[:20]
+    ctx['jokes'] = _get_en_hex_jokes(20)
     return render(request, 'en_portal/teleport.html', ctx)
 
 def teleport_hex_api(request):
-    items = [{'id': j.id, 'author': j.author, 'hex': j.hex_code} for j in HexJoke.objects.filter(is_approved=True).order_by('-created_at')[:15]]
-    return JsonResponse({'jokes': items})
+    return JsonResponse({'jokes': _get_en_hex_jokes(15)})
 
 def robots_txt(request):
     return HttpResponse("User-agent: *\nAllow: /\nSitemap: https://danisystems.top", content_type="text/plain")
