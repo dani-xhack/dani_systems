@@ -30,7 +30,7 @@
 </tr></thead>
 <tbody>
 {% for t in tickets %}
-<tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-sc="{{t.status}}" data-st="{{t.get_status_display}}" data-cl="{{t.client_name}}" data-ph="{{t.phone|default:'нет'}}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''}}" data-tm="{{t.time_spent}}" data-rm="{{t.remaining_time}}" data-rv="{{t.revision_comment|default:''}}">
+<tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-sc="{{t.status}}" data-st="{{t.get_status_display}}" data-cl="{{t.client_name}}" data-ph="{{t.phone|default:'нет'}}" data-ds="{{t.description|escapejs}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''|escapejs}}" data-tm="{{t.time_spent}}" data-rm="{{t.remaining_time}}" data-rv="{{t.revision_comment|default:''|escapejs}}">
 <td class="tc">#{{t.id}}</td>
 <td class="tc"><strong>{{t.subject}}</strong>{% if t.revision_comment %}<br><small style="color:#ff6b6b">⚠ Доработка</small>{% endif %}</td>
 <td class="tc">{{t.client_name}}</td>
@@ -87,16 +87,19 @@ const tag=document.activeElement.tagName;
 if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
 const act=document.querySelector('.tr.act'),id=act?act.dataset.id:null;
 try{
-const res=await fetch(location.href);if(!res.ok)return;
+const res=await fetch(location.href,{headers:{'X-Requested-With':'XMLHttpRequest'}});if(!res.ok)return;
 const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+const nt=doc.querySelector('input[name=csrfmiddlewaretoken]');
+if(nt)document.querySelectorAll('input[name=csrfmiddlewaretoken]').forEach(el=>el.value=nt.value);
 const nl=doc.getElementById('live-area');
 if(nl){
 const hadBox=!!document.getElementById('detail-box');
 document.getElementById('live-area').innerHTML=nl.innerHTML;
 if(!hadBox&&doc.getElementById('detail-box')){location.reload();return;}
-if(id){const nr=document.querySelector(`.tr[data-id="${id}"]`);if(nr)sel(nr);}
+const nr=(id&&document.querySelector(`.tr[data-id="${id}"]`))||document.querySelector('.tr[data-id]');
+if(nr)sel(nr);
 }}catch(e){}
-},10000);
+},5000);
 </script>
 </body></html>
 
