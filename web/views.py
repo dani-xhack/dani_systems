@@ -354,7 +354,7 @@ def review_ticket_admin(request, ticket_id):
             ticket.revision_comment = ''
             ticket.save()
         elif action == 'rework':
-            comment = request.POST.get('revision_comment', '').strip()
+            comment = (request.POST.get('comment') or request.POST.get('revision_comment') or '').strip()
             ticket.revision_comment = comment or 'Требуется доработка.'
             ticket.status = 'in_progress'
             ticket.save()

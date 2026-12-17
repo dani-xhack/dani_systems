@@ -79,7 +79,7 @@ g('d-rm').textContent=d.rm;g('d-tm').textContent=d.tm;g('d-d').textContent=d.ds;
 g('d-rvb').style.display=d.rv?'block':'none';g('d-rv').textContent=d.rv;
 g('d-rsb').style.display=d.rs?'block':'none';g('d-rs').textContent=d.rs;
 const f=g('cf');
-if(d.sc==='in_progress'){f.action='/partner/complete/'+d.id+'/';f.querySelector('textarea').value=d.rs||'';f.style.display='block';}
+if(d.sc==='in_progress'){const cur=f.action;f.action='/partner/complete/'+d.id+'/';if(!cur.endsWith('/'+d.id+'/'))f.querySelector('textarea').value=d.rs||'';f.style.display='block';}
 else{f.style.display='none';}
 }
 setInterval(async()=>{
