@@ -61,6 +61,10 @@ select.da option{background:#0f172a;color:#fff}
         <input type="text" name="inn" value="{{ profile.inn }}" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
         <input type="text" name="kpp" value="{{ profile.kpp }}" placeholder="КПП (только для ООО)" class="da" style="margin-bottom:0">
       </div>
+      <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
+  <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
+  <span>Согласен на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
+</label>
       <button type="submit" class="btn" style="margin-top:.8rem;padding:.5rem 1.2rem;font-size:.88rem">Сохранить профиль</button>
     </form>
   </details>
@@ -99,7 +103,11 @@ select.da option{background:#0f172a;color:#fff}
           <div id="cab-desc" style="font-size:.82rem;color:var(--text-muted);line-height:1.4"></div>
           <div style="font-size:1.15rem;font-weight:700;color:var(--accent);margin-top:.2rem">Итого к оплате: <span id="cab-sum">22 600 ₽</span></div>
         </div>
-        <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Оставить предзаказ →</button>
+        <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
+  <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
+  <span>Согласен на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
+</label>
+      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Оставить предзаказ →</button>
       </div>
     </form>
   </details>
@@ -122,6 +130,10 @@ select.da option{background:#0f172a;color:#fff}
       <p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .6rem;line-height:1.45">
         Данные из профиля: <b style="color:var(--text-main)">{{ user.last_name|default:user.username }}</b> • <b style="color:var(--text-main)">{{ user.first_name|default:"телефон не указан" }}</b>{% if profile.company_name or profile.inn %} • {{ profile.company_name|default:"ИП/ООО" }} (ИНН {{ profile.inn|default:"—" }}){% endif %}
       </p>
+      <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
+  <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
+  <span>Согласен на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
+</label>
       <button type="submit" class="btn" style="margin-top:.8rem;padding:.55rem 1.3rem;font-size:.9rem">Отправить заявку на подключение →</button>
       <p id="cab-tb-ok" style="display:none;color:#4ade80;font-weight:600;margin:.7rem 0 0;font-size:.9rem">Заявка принята! Передаю данные на подключение в Т-Бизнес и свяжусь с вами.</p>
     </form>
@@ -155,6 +167,10 @@ select.da option{background:#0f172a;color:#fff}
 <form method="POST" style="margin:0">{% csrf_token %}
 <input type="text" name="subject" placeholder="Тема обращения (например: Настройка отчёта 1С)" required class="da">
 <textarea name="description" rows="3" placeholder="Опишите задачу или проблему..." required class="da"></textarea>
+<label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
+  <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
+  <span>Согласен на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
+</label>
 <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
 <select name="priority" class="da" style="width:220px;margin-bottom:0">
 <option value="normal">Приоритет: Обычно</option>
