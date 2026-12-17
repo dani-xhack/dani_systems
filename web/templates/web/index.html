@@ -52,7 +52,7 @@
 </div>
 <div style="width:100%;text-align:left">
 <form id="tb-home-form" method="POST" action="/" class="contact-form" style="max-width:100%">
-{% csrf_token %}
+{% csrf_token %}<input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="dd-box" id="dd-box">
   <button type="button" class="dd-btn" onclick="document.getElementById('dd-list').classList.toggle('open')">
     <span id="dd-label">Выберите продукты Т-Бизнес (можно несколько)...</span>
@@ -330,7 +330,7 @@
 <div class="service-card" style="max-width:520px;margin:0 auto;text-align:left">
 <h3 style="margin-bottom:1rem;text-align:center;color:var(--accent)">Оставить отзыв</h3>
 <form method="POST" class="contact-form" style="margin:0 auto;max-width:100%">
-{% csrf_token %}
+{% csrf_token %}<input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <input type="hidden" name="form_type" value="review">
 <input type="text" name="name" placeholder="Ваше имя или компания" required>
 <select name="rating" style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:rgba(15,23,42,.8);color:#fff;font-family:inherit;font-size:1rem">
@@ -353,7 +353,7 @@
 <p style="color:var(--accent);font-weight:bold;margin-bottom:1rem">Спасибо! Ваша заявка отправлена. Я свяжусь с вами в ближайшее время.</p>
 {% endif %}
 <form method="POST" class="contact-form">
-{% csrf_token %}
+{% csrf_token %}<input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <input type="text" name="name" placeholder="Ваше имя" required>
 <input type="tel" name="phone" placeholder="Телефон или MAX" required>
 <label style="display:flex;align-items:flex-start;gap:.6rem;text-align:left;font-size:.82rem;color:var(--text-muted);line-height:1.35;margin:.2rem 0 .4rem">

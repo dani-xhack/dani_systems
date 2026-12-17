@@ -40,7 +40,7 @@
 {% if jokes %}<div class="tp-grid">{% for j in jokes %}<div class="service-card"><p style="white-space:pre-wrap">{{j.text}}</p><small style="color:var(--text-muted)"><b>— {{j.name}}</b> ({{j.created_at|date:"d.m.Y"}})</small></div>{% endfor %}</div>{% endif %}
 <div class="service-card tp-form-card">
 <h3>Добавить шутку</h3>
-<form method="POST">{% csrf_token %}<input type="hidden" name="form_type" value="joke"><input name="name" placeholder="Ваше имя" required class="tp-input"><textarea name="text" rows="2" placeholder="Текст шутки..." required class="tp-input"></textarea><button class="tp-btn tp-btn-full">Отправить на модерацию</button></form>
+<form method="POST">{% csrf_token %}<input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="form_type" value="joke"><input name="name" placeholder="Ваше имя" required class="tp-input"><textarea name="text" rows="2" placeholder="Текст шутки..." required class="tp-input"></textarea><button class="tp-btn tp-btn-full">Отправить на модерацию</button></form>
 </div>
 </section>
 
@@ -57,7 +57,7 @@
 </div>
 <div class="service-card tp-form-card">
 <h3>Добавить HEX-анекдот</h3>
-<form method="POST">{% csrf_token %}<input type="hidden" name="form_type" value="hex"><input name="name" placeholder="Ваш позывной" required class="tp-input"><textarea name="text" rows="2" placeholder="Обычный текст (автоматически переведётся в HEX)..." required class="tp-input"></textarea><button class="tp-btn tp-btn-full">Отправить HEX на модерацию</button></form>
+<form method="POST">{% csrf_token %}<input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="form_type" value="hex"><input name="name" placeholder="Ваш позывной" required class="tp-input"><textarea name="text" rows="2" placeholder="Обычный текст (автоматически переведётся в HEX)..." required class="tp-input"></textarea><button class="tp-btn tp-btn-full">Отправить HEX на модерацию</button></form>
 </div>
 </section>
 
