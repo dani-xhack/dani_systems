@@ -335,6 +335,8 @@ def update_ticket_admin(request, ticket_id):
         if ticket.partner and ticket.partner_id != old_partner_id and status == 'new':
             ticket.status = 'in_progress'
         elif status in dict(Ticket.STATUS_CHOICES):
+            if status == 'closed' and ticket.status != 'closed':
+                ticket.result = 'Задача выполнена и проверена специалистами Dani Systems.'
             ticket.status = status
 
         ticket.save()
