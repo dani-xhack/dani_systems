@@ -44,18 +44,18 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 {% for t in review_tickets %}
 <tr onclick="openTicket(this)"
     data-id="{{ t.id }}"
-    data-title="{{ t.title|escapejs }}"
+    data-title="{{ t.subject|escapejs }}"
     data-desc="{{ t.description|escapejs }}"
-    data-client="{{ t.client.user.username|escapejs }}"
-    data-mins="{{ t.client.minutes_left }}"
+    data-client="{{ t.client_name|escapejs }}"
+    data-mins="{{ t.remaining_time }}"
     data-partner="{{ t.partner_id|default:'' }}"
     data-status="{{ t.status }}"
-    data-comment="{{ t.admin_comment|default:''|escapejs }}">
+    data-comment="{{ t.revision_comment|default:''|escapejs }}">
 <td>#{{ t.id }}</td>
-<td><b>{{ t.client.user.username }}</b></td>
-<td>{{ t.title }}</td>
+<td><b>{{ t.client_name }}</b></td>
+<td>{{ t.subject }}</td>
 <td>{{ t.partner.user.username|default:"—" }}</td>
-<td>{{ t.client.minutes_left }} мин</td>
+<td>{{ t.remaining_time }} мин</td>
 <td>{{ t.created_at|date:"d.m H:i" }}</td>
 </tr>
 {% endfor %}
@@ -71,16 +71,16 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 {% for t in tickets %}
 <tr onclick="openTicket(this)"
     data-id="{{ t.id }}"
-    data-title="{{ t.title|escapejs }}"
+    data-title="{{ t.subject|escapejs }}"
     data-desc="{{ t.description|escapejs }}"
-    data-client="{{ t.client.user.username|escapejs }}"
-    data-mins="{{ t.client.minutes_left }}"
+    data-client="{{ t.client_name|escapejs }}"
+    data-mins="{{ t.remaining_time }}"
     data-partner="{{ t.partner_id|default:'' }}"
     data-status="{{ t.status }}"
-    data-comment="{{ t.admin_comment|default:''|escapejs }}">
+    data-comment="{{ t.revision_comment|default:''|escapejs }}">
 <td>#{{ t.id }}</td>
-<td><b>{{ t.client.user.username }}</b></td>
-<td>{{ t.title }}</td>
+<td><b>{{ t.client_name }}</b></td>
+<td>{{ t.subject }}</td>
 <td>
 {% if t.status == 'new' %}<span class="badge b-new">Новая</span>
 {% elif t.status == 'in_progress' %}<span class="badge b-prog">В работе</span>
@@ -88,7 +88,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 {% else %}<span class="badge b-done">Закрыта</span>{% endif %}
 </td>
 <td>{{ t.partner.user.username|default:"—" }}</td>
-<td>{{ t.client.minutes_left }} мин</td>
+<td>{{ t.remaining_time }} мин</td>
 <td>{{ t.created_at|date:"d.m H:i" }}</td>
 </tr>
 {% empty %}
