@@ -167,8 +167,17 @@ def cabinet(request):
             form = TicketForm(request.POST)
             if form.is_valid():
                 t = form.save(commit=False)
-                t.user, t.client_name, t.phone = request.user, request.user.username, request.user.first_name
+                t.user = request.user
+                t.client_name = request.user.last_name or request.user.username
+                t.phone = request.user.first_name
                 t.save()
+                try:
+                    send_max_lead(
+                        f"Обращение в поддержку #{t.id}: {t.subject}",
+                        f"Клиент: {t.client_name} ({request.user.username}) | {t.phone or 'без тел.'}\n{t.description[:400]}"
+                    )
+                except Exception:
+                    pass
                 return redirect('cabinet')
     return render(request, 'web/cabinet.html', {'tickets': Ticket.objects.filter(user=request.user).order_by('-created_at'), 'form': form, 'profile': profile, 'invoices': Invoice.objects.filter(user=request.user).order_by('-created_at')})
 
