@@ -20,6 +20,11 @@ class AdminIsolationMiddleware:
             if u and (u.is_staff or u.is_superuser):
                 return redirect('/login/?admin_blocked=1')
 
+        if path.startswith(ADMIN_GATE_PATH) and request.method == 'GET':
+            u = getattr(request, 'user', None)
+            if u and u.is_authenticated and (u.is_staff or u.is_superuser) and request.session.get('admin_gate_ok'):
+                return redirect('/admin/')
+
         if path.startswith(ADMIN_GATE_PATH) and request.method == 'POST':
             resp = self.get_response(request)
             if getattr(request, 'user', None) and request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser):
