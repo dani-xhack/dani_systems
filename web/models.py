@@ -75,6 +75,18 @@ class Ticket(models.Model):
     def remaining_time(self):
         return self.time_limit - self.time_spent
 
+
+    @property
+    def partner_report(self):
+        return (self.result or '').split('---CLIENT---')[0].strip()
+
+    @property
+    def client_reply(self):
+        raw = self.result or ''
+        if '---CLIENT---' in raw:
+            return raw.split('---CLIENT---', 1)[1].strip()
+        return raw.strip()
+
     def __str__(self):
         return f"{self.subject} - {self.client_name}"
 

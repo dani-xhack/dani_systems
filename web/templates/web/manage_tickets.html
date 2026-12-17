@@ -52,7 +52,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
     data-partner="{{ t.partner_id|default:'' }}"
     data-status="{{ t.status }}"
     data-comment="{{ t.revision_comment|default:''|escapejs }}"
-    data-result="{{ t.result|default:''|escapejs }}"
+    data-result="{{ t.partner_report|escapejs }}"
     data-spent="{{ t.time_spent|default:0 }}">
 <td>#{{ t.id }}</td>
 <td><b>{{ t.client_name }}</b></td>
@@ -81,7 +81,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
     data-partner="{{ t.partner_id|default:'' }}"
     data-status="{{ t.status }}"
     data-comment="{{ t.revision_comment|default:''|escapejs }}"
-    data-result="{{ t.result|default:''|escapejs }}"
+    data-result="{{ t.partner_report|escapejs }}"
     data-spent="{{ t.time_spent|default:0 }}">
 <td>#{{ t.id }}</td>
 <td><b>{{ t.client_name }}</b></td>
