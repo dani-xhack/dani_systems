@@ -241,6 +241,8 @@ const act=document.querySelector('.tr.act'),id=act?act.dataset.id:null;
 try{
 const res=await fetch(location.href);if(!res.ok)return;
 const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+const nt=doc.querySelector('input[name=csrfmiddlewaretoken]');
+if(nt)document.querySelectorAll('input[name=csrfmiddlewaretoken]').forEach(el=>el.value=nt.value);
 const nl=doc.getElementById('live-area');
 if(nl){
 const hadBox=!!document.getElementById('detail-box');
