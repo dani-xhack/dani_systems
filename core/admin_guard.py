@@ -20,21 +20,20 @@ class AdminIsolationMiddleware:
             if u and (u.is_staff or u.is_superuser):
                 return redirect('/login/?admin_blocked=1')
 
-        if path.startswith(ADMIN_GATE_PATH) and request.method == 'GET':
+        if path.startswith(ADMIN_GATE_PATH):
             u = getattr(request, 'user', None)
-            if u and u.is_authenticated and (u.is_staff or u.is_superuser) and request.session.get('admin_gate_ok'):
+            if request.method == 'GET' and u and u.is_authenticated and (u.is_staff or u.is_superuser):
                 return redirect('/admin/')
-
-        if path.startswith(ADMIN_GATE_PATH) and request.method == 'POST':
             resp = self.get_response(request)
-            if getattr(request, 'user', None) and request.user.is_authenticated and (request.user.is_staff or request.user.is_superuser):
+            u = getattr(request, 'user', None)
+            if request.method == 'POST' and u and u.is_authenticated and (u.is_staff or u.is_superuser):
                 request.session['admin_gate_ok'] = True
                 return redirect('/admin/')
             return resp
 
         if path.startswith('/admin/') or path.startswith('/manage/'):
             u = getattr(request, 'user', None)
-            if not (u and u.is_authenticated and (u.is_staff or u.is_superuser) and request.session.get('admin_gate_ok')):
+            if not (u and u.is_authenticated and (u.is_staff or u.is_superuser)):
                 if u and u.is_authenticated:
                     logout(request)
                 return HttpResponseNotFound('<h1>404 Not Found</h1>')
