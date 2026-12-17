@@ -179,7 +179,15 @@ def cabinet(request):
                 except Exception:
                     pass
                 return redirect('cabinet')
-    return render(request, 'web/cabinet.html', {'tickets': Ticket.objects.filter(user=request.user).order_by('-created_at'), 'form': form, 'profile': profile, 'invoices': Invoice.objects.filter(user=request.user).order_by('-created_at')})
+    all_user_tickets = Ticket.objects.filter(user=request.user).order_by('-created_at')
+    return render(request, 'web/cabinet.html', {
+        'tickets': all_user_tickets,
+        'active_tickets': all_user_tickets.exclude(status='closed'),
+        'closed_tickets': all_user_tickets.filter(status='closed'),
+        'form': form,
+        'profile': profile,
+        'invoices': Invoice.objects.filter(user=request.user).order_by('-created_at'),
+    })
 
 def _num_to_rub_words(n):
     u1 = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять']

@@ -162,14 +162,15 @@ select.da option{background:#0f172a;color:#fff}
 
 <div id="live-area">
 {% if tickets %}
-<h3 style="margin-bottom:.8rem">Мои заявки ({{tickets|length}})</h3>
-<div class="service-card" style="padding:.8rem;margin-bottom:1.5rem;overflow-x:auto">
+<h3 style="margin-bottom:.8rem">Активные заявки ({{active_tickets|length}})</h3>
+{% if active_tickets %}
+<div class="service-card" style="padding:.8rem;margin-bottom:1.2rem;overflow-x:auto">
 <table style="width:100%;border-collapse:collapse;font-size:.9rem;text-align:left">
 <thead><tr style="border-bottom:1px solid var(--glass-border);color:var(--text-muted)">
 <th class="tc">№</th><th class="tc">Тема</th><th class="tc">Приоритет</th><th class="tc">Остаток пакета</th><th class="tc">Статус</th>
 </tr></thead>
 <tbody>
-{% for t in tickets %}
+{% for t in active_tickets %}
 <tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-st="{{t.get_status_display}}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{% if t.status == 'closed' or t.status == 'on_review' %}{{t.result|default:''}}{% endif %}" data-rm="{{t.remaining_time}}" data-tm="{{t.time_spent}}">
 <td class="tc">#{{t.id}}</td>
 <td class="tc"><strong>{{t.subject}}</strong></td>
@@ -179,6 +180,29 @@ select.da option{background:#0f172a;color:#fff}
 </tr>
 {% endfor %}
 </tbody></table></div>
+{% else %}<p style="color:#94a3b8;margin-bottom:1.2rem">Активных заявок сейчас нет.</p>{% endif %}
+
+{% if closed_tickets %}
+<details style="margin-bottom:1.5rem;background:rgba(0,0,0,.2);padding:.8rem 1rem;border-radius:12px">
+  <summary style="cursor:pointer;font-weight:600;color:var(--text-muted);font-size:.92rem">Архив выполненных заявок ({{closed_tickets|length}})</summary>
+  <div style="margin-top:.8rem;overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:.88rem;text-align:left">
+  <thead><tr style="border-bottom:1px solid var(--glass-border);color:var(--text-muted)">
+  <th class="tc">№</th><th class="tc">Тема</th><th class="tc">Затрачено</th><th class="tc">Остаток пакета</th><th class="tc">Статус</th>
+  </tr></thead>
+  <tbody>
+  {% for t in closed_tickets %}
+  <tr class="tr {% if not active_tickets and forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-st="{{t.get_status_display}}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''}}" data-rm="{{t.remaining_time}}" data-tm="{{t.time_spent}}">
+  <td class="tc">#{{t.id}}</td>
+  <td class="tc">{{t.subject}}</td>
+  <td class="tc">{{t.time_spent}} м.</td>
+  <td class="tc">{{t.remaining_time}} м.</td>
+  <td class="tc"><span style="color:#4ade80">{{t.get_status_display}}</span></td>
+  </tr>
+  {% endfor %}
+  </tbody></table></div>
+</details>
+{% endif %}
 {% else %}<p style="color:#94a3b8">У вас пока нет обращений. Создайте первую заявку выше.</p>{% endif %}
 </div>
 
