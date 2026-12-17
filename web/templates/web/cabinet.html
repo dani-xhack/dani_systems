@@ -53,13 +53,13 @@ select.da option{background:#0f172a;color:#fff}
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="profile">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:.8rem">
-        <input type="text" name="full_name" value="{{ user.last_name }}" placeholder="Фамилия, имя, отчество" class="da" style="margin-bottom:0">
-        <input type="tel" name="phone" value="{{ user.first_name }}" placeholder="Телефон для связи" class="da" style="margin-bottom:0">
+        <input type="text" name="full_name" value="{{ user.last_name }}" placeholder="Фамилия, имя, отчество *" required class="da" style="margin-bottom:0">
+        <input type="tel" name="phone" value="{{ user.first_name }}" placeholder="Телефон для связи *" required class="da" style="margin-bottom:0">
       </div>
-      <input type="text" name="company_name" value="{{ profile.company_name }}" placeholder="ИП Иванов Иван Иванович или ООО «Ромашка» (если открыто)" class="da">
+      <input type="text" name="company_name" value="{{ profile.company_name }}" placeholder="ИП Иванов Иван Иванович или ООО «Ромашка» (необязательно, если бизнес ещё не открыт)" class="da">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
-        <input type="text" name="inn" value="{{ profile.inn }}" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
-        <input type="text" name="kpp" value="{{ profile.kpp }}" placeholder="КПП (только для ООО)" class="da" style="margin-bottom:0">
+        <input type="text" name="inn" value="{{ profile.inn }}" placeholder="ИНН (необязательно)" class="da" style="margin-bottom:0">
+        <input type="text" name="kpp" value="{{ profile.kpp }}" placeholder="КПП (необязательно, только для ООО)" class="da" style="margin-bottom:0">
       </div>
       <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
   <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
