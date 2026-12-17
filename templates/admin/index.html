@@ -3,10 +3,10 @@
 <div style="margin-bottom:1.2rem;padding:.85rem 1.1rem;border-radius:10px;border:1px solid #2a3950;background:#111c33;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem">
   <div>
     <strong style="color:#38bdf8">Ссылка для регистрации партнёра:</strong>
-    <code id="pt-reg-url" style="margin-left:.4rem;color:#e2e8f0">https://danisystems.top\</code\>
+    <code id="pt-reg-url" style="margin-left:.4rem;color:#e2e8f0">{{ request.scheme }}://{{ request.get_host }}{% url 'register_partner' %}</code>
   </div>
   <div style="display:flex;gap:.5rem">
-    <a href="/register/partner/" target="_blank" class="button" style="padding:.4rem .85rem">Открыть</a>
+    <a href="{% url 'register_partner' %}" target="_blank" class="button" style="padding:.4rem .85rem">Открыть</a>
     <button type="button" class="button" style="padding:.4rem .85rem" onclick="navigator.clipboard.writeText(document.getElementById('pt-reg-url').textContent.trim());this.textContent='Скопировано!';setTimeout(()=>this.textContent='Скопировать',1500)">Скопировать</button>
   </div>
 </div>
