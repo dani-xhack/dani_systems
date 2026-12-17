@@ -128,8 +128,18 @@ def cabinet(request):
                 total += 2500; lines.append("Настройка обмена с банком (разово) — 2 500 ₽")
             if lines:
                 summary = "; ".join(lines) + f" | Итого: {total} ₽"
-                Lead.objects.create(name=f"[Предзаказ 1С:Фреш] {profile.company_name or request.user.username} ({summary[:120]})", phone=request.user.first_name or request.user.username)
-                try: send_max_lead(f"Предзаказ 1С:Фреш ({total} ₽)", f"{profile.company_name or request.user.username} | {request.user.first_name}\n{summary}")
+                cname = request.user.last_name or profile.company_name or request.user.username
+                cphone = request.user.first_name or ''
+                Lead.objects.create(name=f"[Предзаказ 1С:Фреш] {cname} ({summary[:120]})", phone=cphone or request.user.username)
+                Ticket.objects.create(
+                    user=request.user,
+                    client_name=cname[:100],
+                    phone=cphone[:30],
+                    subject=f"[Предзаказ 1С:Фреш] Расчёт на {total} ₽",
+                    description=summary,
+                    status='in_progress',
+                )
+                try: send_max_lead(f"Предзаказ 1С:Фреш ({total} ₽)", f"{cname} | {cphone}\n{summary}")
                 except Exception: pass
                 return redirect('/cabinet/?preorder=1')
         elif act == 'tbank':
