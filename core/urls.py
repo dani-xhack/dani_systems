@@ -20,6 +20,7 @@ def custom_logout(request):
 urlpatterns = [
     path('google5b718e68621c5980.html', lambda r: HttpResponse('google-site-verification: google5b718e68621c5980.html', content_type='text/html; charset=utf-8')),
     path('yandex_16a5a184e564aa33.html', lambda r: HttpResponse('<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: 16a5a184e564aa33</body>\n</html>', content_type='text/html; charset=utf-8')),
+    path('xhack-adm/', admin.site.login, name='admin_secret_gate'),
     path('admin/', admin.site.urls),
     path('login/', auth_views.LoginView.as_view(template_name='web/login.html'), name='login'),
     path('logout/', custom_logout, name='logout'),
