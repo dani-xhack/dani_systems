@@ -294,7 +294,7 @@ def manage_tickets(request):
     if not request.user.is_authenticated or not request.user.is_staff:
         return redirect('/admin/login/?next=/manage/')
 
-    review_tickets = Ticket.objects.filter(status='on_review').order_by('-created_at')
+    review_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').exclude(subject__startswith='[Предзаказ 1С:Фреш]').filter(status='on_review').order_by('-created_at')
     all_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').order_by('-created_at')
     partners = Partner.objects.filter(is_active=True)
     return render(request, 'web/manage_tickets.html', {
