@@ -336,7 +336,8 @@ def update_ticket_admin(request, ticket_id):
             ticket.status = 'in_progress'
         elif status in dict(Ticket.STATUS_CHOICES):
             if status == 'closed' and ticket.status != 'closed':
-                ticket.result = 'Задача выполнена и проверена специалистами Dani Systems.'
+                partner_note = (ticket.result or '').split('---CLIENT---')[0].strip()
+                ticket.result = f"{partner_note}\n---CLIENT---\nЗадача выполнена и проверена специалистами Dani Systems." 
             ticket.status = status
 
         ticket.save()
@@ -352,8 +353,9 @@ def review_ticket_admin(request, ticket_id):
         action = request.POST.get('action')
 
         if action == 'close':
-            custom_reply = (request.POST.get('comment') or '').strip()
-            ticket.result = custom_reply or 'Задача выполнена и проверена специалистами Dani Systems.'
+            custom_reply = (request.POST.get('comment') or '').strip() or 'Задача выполнена и проверена специалистами Dani Systems.'
+            partner_note = (ticket.result or '').split('---CLIENT---')[0].strip()
+            ticket.result = f"{partner_note}\n---CLIENT---\n{custom_reply}" 
             ticket.status = 'closed'
             ticket.revision_comment = ''
             ticket.save()

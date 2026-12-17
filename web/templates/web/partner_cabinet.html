@@ -56,7 +56,7 @@
 <p style="font-size:.9rem;margin-bottom:.75rem"><b>Клиент:</b> <span id="d-c">{{f.client_name}}</span> (<span id="d-p">{{f.phone|default:"нет"}}</span>) | <b>Осталось:</b> <b id="d-rm" style="color:#4ade80">{{f.remaining_time}}</b> мин. (затрачено: <span id="d-tm">{{f.time_spent}}</span>)</p>
 <div id="d-rvb" style="{% if not f.revision_comment %}display:none;{% endif %}background:rgba(255,107,107,.15);border:1px solid #ff6b6b;padding:.8rem;border-radius:10px;margin-bottom:.8rem;color:#fecaca"><b>Замечание:</b> <span id="d-rv">{{f.revision_comment|default:""}}</span></div>
 <p id="d-d" style="background:rgba(0,0,0,.2);padding:.9rem;border-radius:10px;white-space:pre-wrap;font-size:.95rem">{{f.description}}</p>
-<p id="d-rsb" style="{% if not f.result %}display:none;{% endif %}margin-top:.8rem;color:#4ade80"><b>Отчёт:</b> <span id="d-rs">{{f.result|default:""}}</span></p>
+<p id="d-rsb" style="{% if not f.result %}display:none;{% endif %}margin-top:.8rem;color:#4ade80"><b>Отчёт:</b> <span id="d-rs"></span><script>document.getElementById("d-rs").textContent=({{f.result|default:""|escapejs}}).split("---CLIENT---")[0].trim();</script></p>
 <form id="cf" method="POST" action="{% url 'complete_ticket' f.id %}" style="{% if f.status != 'in_progress' %}display:none;{% endif %}margin-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem">
 {% csrf_token %}<h4 style="margin-bottom:.6rem;color:var(--accent)">Сдать заявку</h4>
 <textarea name="result" rows="3" class="da" placeholder="Что сделано..." required style="margin-bottom:.6rem">{{f.result|default:''}}</textarea>
@@ -73,7 +73,7 @@
 <script>
 function sel(r){
 document.querySelectorAll('.tr').forEach(x=>x.classList.remove('act'));r.classList.add('act');
-const d=r.dataset,g=id=>document.getElementById(id);
+const d=Object.assign({},r.dataset),g=id=>document.getElementById(id);if(d.rs)d.rs=d.rs.split('---CLIENT---')[0].trim();
 g('d-t').textContent='#'+d.id+' — '+d.sub;g('d-s').textContent=d.st;g('d-c').textContent=d.cl;g('d-p').textContent=d.ph;
 g('d-rm').textContent=d.rm;g('d-tm').textContent=d.tm;g('d-d').textContent=d.ds;g('d-dt').textContent=d.dt;
 g('d-rvb').style.display=d.rv?'block':'none';g('d-rv').textContent=d.rv;

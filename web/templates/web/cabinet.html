@@ -216,7 +216,7 @@ select.da option{background:#0f172a;color:#fff}
 <p style="font-size:.9rem;margin-bottom:.75rem"><b>Осталось по пакету:</b> <b id="d-rm" style="color:#4ade80">{{f.remaining_time}}</b> мин. (затрачено: <span id="d-tm">{{f.time_spent}}</span> мин.)</p>
 <p id="d-d" style="background:rgba(0,0,0,.2);padding:.9rem;border-radius:10px;white-space:pre-wrap;font-size:.95rem">{{f.description}}</p>
 <div id="d-rsb" style="{% if not f.result or f.status != 'closed' %}display:none;{% endif %}margin-top:1rem;background:rgba(74,222,128,.1);border:1px solid #4ade80;padding:.8rem;border-radius:10px;color:#bbf7d0">
-<b>Ответ специалиста:</b> <span id="d-rs">{{f.result|default:""}}</span>
+<b>Ответ специалиста:</b> <span id="d-rs"></span><script>(function(){var raw="{{f.result|default:""|escapejs}}";document.getElementById("d-rs").textContent=(raw.indexOf("---CLIENT---")!==-1?raw.split("---CLIENT---")[1]:raw).trim();})();</script>
 </div>
 <p style="font-size:.8rem;color:#94a3b8;margin-top:.8rem">Создана: <span id="d-dt">{{f.created_at|date:"d.m.Y H:i"}}</span></p>
 </div>
@@ -229,7 +229,7 @@ select.da option{background:#0f172a;color:#fff}
 <script>
 function sel(r){
 document.querySelectorAll('.tr').forEach(x=>x.classList.remove('act'));r.classList.add('act');
-const d=r.dataset,g=id=>document.getElementById(id);
+const d=Object.assign({},r.dataset),g=id=>document.getElementById(id);if(d.rs)d.rs=(d.rs.includes('---CLIENT---')?d.rs.split('---CLIENT---')[1]:d.rs).trim();
 g('d-t').textContent='#'+d.id+' — '+d.sub;g('d-s').textContent=d.st;g('d-rm').textContent=d.rm;
 g('d-tm').textContent=d.tm;g('d-d').textContent=d.ds;g('d-dt').textContent=d.dt;
 g('d-rsb').style.display=d.rs?'block':'none';g('d-rs').textContent=d.rs;
