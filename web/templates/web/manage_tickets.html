@@ -35,6 +35,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 </div>
 </div>
 
+<div id="manage-live-wrap">
 {% if review_tickets %}
 <div class="glass-bg service-card tbl-box" style="padding:1.2rem;text-align:left;border-color:#c084fc">
 <h2 style="font-size:1.15rem;color:#c084fc;margin-bottom:.8rem">Заявки на проверку ({{ review_tickets|length }})</h2>
@@ -96,6 +97,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 {% endfor %}
 </tbody>
 </table>
+</div>
 </div>
 
 <div id="detail-panel" class="glass-bg service-card" style="padding:1.4rem;text-align:left;border-color:var(--accent)">
@@ -178,10 +180,10 @@ setInterval(async () => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const activeEl = document.querySelector('tbody tr.active-row');
     const activeId = activeEl ? activeEl.dataset.id : null;
-    const oldBoxes = document.querySelectorAll('.tbl-box');
-    const newBoxes = doc.querySelectorAll('.tbl-box');
-    if (oldBoxes.length === newBoxes.length) {
-      oldBoxes.forEach((box, i) => { box.innerHTML = newBoxes[i].innerHTML; });
+    const oldWrap = document.getElementById('manage-live-wrap');
+    const newWrap = doc.getElementById('manage-live-wrap');
+    if (oldWrap && newWrap && oldWrap.innerHTML !== newWrap.innerHTML) {
+      oldWrap.innerHTML = newWrap.innerHTML;
       if (activeId) {
         const restored = document.querySelector(`tbody tr[data-id="${activeId}"]`);
         if (restored) restored.classList.add('active-row');
