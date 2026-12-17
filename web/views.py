@@ -350,6 +350,8 @@ def review_ticket_admin(request, ticket_id):
         action = request.POST.get('action')
 
         if action == 'close':
+            custom_reply = (request.POST.get('comment') or '').strip()
+            ticket.result = custom_reply or 'Задача выполнена и проверена специалистами Dani Systems.'
             ticket.status = 'closed'
             ticket.revision_comment = ''
             ticket.save()

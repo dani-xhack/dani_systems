@@ -120,7 +120,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 <div id="det-result-box" style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4);border-radius:10px;padding:.75rem .9rem;margin-bottom:.8rem;font-size:.92rem;color:#dcfce7;white-space:pre-wrap"></div>
 <form id="review-form" method="POST">
 {% csrf_token %}
-<textarea name="comment" id="det-comment" rows="2" placeholder="Комментарий при возврате на доработку (необязательно при закрытии)..." class="inp"></textarea>
+<textarea name="comment" id="det-comment" rows="2" placeholder="Комментарий партнёру (при возврате) или финальный ответ клиенту (при закрытии; если пусто — подставится универсальный ответ)..." class="inp"></textarea>
 <div style="display:flex;gap:.8rem;flex-wrap:wrap">
 <button type="submit" name="action" value="close" class="btn" style="margin:0;background:#22c55e;color:#0f172a">Закрыть заявку</button>
 <button type="submit" name="action" value="rework" class="btn" style="margin:0;background:rgba(248,113,113,.2);border:1px solid #f87171;color:#fca5a5;box-shadow:none">Вернуть на доработку</button>
