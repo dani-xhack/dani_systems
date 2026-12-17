@@ -171,12 +171,12 @@ select.da option{background:#0f172a;color:#fff}
 </tr></thead>
 <tbody>
 {% for t in active_tickets %}
-<tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-st="{{t.get_status_display}}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{% if t.status == 'closed' %}{{t.result|default:''}}{% endif %}" data-rm="{{t.remaining_time}}" data-tm="{{t.time_spent}}">
+<tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-st="{% if t.status == 'closed' %}Закрыта{% else %}В работе{% endif %}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{% if t.status == 'closed' %}{{t.result|default:''}}{% endif %}" data-rm="{{t.remaining_time}}" data-tm="{{t.time_spent}}">
 <td class="tc">#{{t.id}}</td>
 <td class="tc"><strong>{{t.subject}}</strong></td>
 <td class="tc">{% if t.priority == 'urgent' %}<span style="color:#ff6b6b">Срочно</span>{% else %}Обычно{% endif %}</td>
 <td class="tc"><b style="color:{% if t.remaining_time < 0 %}#ff6b6b{% else %}#4ade80{% endif %}">{{t.remaining_time}} м.</b></td>
-<td class="tc"><b style="color:var(--accent)">{{t.get_status_display}}</b></td>
+<td class="tc"><b style="color:var(--accent)">{% if t.status == 'closed' %}Закрыта{% else %}В работе{% endif %}</b></td>
 </tr>
 {% endfor %}
 </tbody></table></div>
@@ -192,12 +192,12 @@ select.da option{background:#0f172a;color:#fff}
   </tr></thead>
   <tbody>
   {% for t in closed_tickets %}
-  <tr class="tr {% if not active_tickets and forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-st="{{t.get_status_display}}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''}}" data-rm="{{t.remaining_time}}" data-tm="{{t.time_spent}}">
+  <tr class="tr {% if not active_tickets and forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-st="{% if t.status == 'closed' %}Закрыта{% else %}В работе{% endif %}" data-ds="{{t.description}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''}}" data-rm="{{t.remaining_time}}" data-tm="{{t.time_spent}}">
   <td class="tc">#{{t.id}}</td>
   <td class="tc">{{t.subject}}</td>
   <td class="tc">{{t.time_spent}} м.</td>
   <td class="tc">{{t.remaining_time}} м.</td>
-  <td class="tc"><span style="color:#4ade80">{{t.get_status_display}}</span></td>
+  <td class="tc"><span style="color:#4ade80">{% if t.status == 'closed' %}Закрыта{% else %}В работе{% endif %}</span></td>
   </tr>
   {% endfor %}
   </tbody></table></div>
@@ -211,7 +211,7 @@ select.da option{background:#0f172a;color:#fff}
 <div id="detail-box" class="service-card" style="padding:1.5rem">
 <div style="display:flex;justify-content:space-between;margin-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.5rem">
 <strong id="d-t" style="font-size:1.1rem">#{{f.id}} — {{f.subject}}</strong>
-<b id="d-s" style="color:var(--accent)">{{f.get_status_display}}</b>
+<b id="d-s" style="color:var(--accent)">{% if f.status == 'closed' %}Закрыта{% else %}В работе{% endif %}</b>
 </div>
 <p style="font-size:.9rem;margin-bottom:.75rem"><b>Осталось по пакету:</b> <b id="d-rm" style="color:#4ade80">{{f.remaining_time}}</b> мин. (затрачено: <span id="d-tm">{{f.time_spent}}</span> мин.)</p>
 <p id="d-d" style="background:rgba(0,0,0,.2);padding:.9rem;border-radius:10px;white-space:pre-wrap;font-size:.95rem">{{f.description}}</p>
