@@ -66,6 +66,7 @@ def test_leads_do_not_appear_on_manage_tickets(client):
 
     client.force_login(admin)
     assert client.get('/manage/').status_code == 302
+    client.force_login(admin)
     s = client.session
     s['admin_gate_ok'] = True
     s.save()
