@@ -111,10 +111,11 @@ select.da option{background:#0f172a;color:#fff}
         </button>
         <div class="dd-list" id="cab-dd-list"></div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem">
-        <input type="text" id="cab-f-comp" value="{{ profile.company_name }}" placeholder="Компания или ИП (если открыто)" class="da" style="margin-bottom:0">
-        <input type="text" id="cab-f-inn" value="{{ profile.inn }}" inputmode="numeric" maxlength="12" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
-      </div>
+      <input type="hidden" id="cab-f-comp" value="{{ profile.company_name }}">
+      <input type="hidden" id="cab-f-inn" value="{{ profile.inn }}">
+      <p style="font-size:.83rem;color:var(--text-muted);margin:0 0 .6rem">
+        {% if profile.inn or profile.company_name %}Реквизиты из профиля: <b style="color:var(--text-main)">{{ profile.company_name|default:"—" }}</b> (ИНН {{ profile.inn|default:"не указан" }}){% else %}Реквизиты ИП/ООО автоматически подтянутся из блока выше (если бизнес уже открыт).{% endif %}
+      </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin-top:.7rem">
         <input type="text" id="cab-f-fio" placeholder="Фамилия, имя, отчество" required class="da" style="margin-bottom:0">
         <input type="tel" id="cab-f-phone" value="{{ user.first_name }}" placeholder="Телефон для связи" required class="da" style="margin-bottom:0">
