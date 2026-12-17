@@ -48,16 +48,20 @@ select.da option{background:#0f172a;color:#fff}
     {% endif %}
   </div>
 
-  <details style="margin-bottom:1rem;background:rgba(0,0,0,.2);padding:.8rem 1rem;border-radius:12px">
-    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem">Реквизиты ИП / ООО для счетов и УПД {% if profile.inn %}(ИНН {{ profile.inn }}){% else %}(заполните для счёта){% endif %}</summary>
+  <details {% if not user.last_name or not user.first_name %}open{% endif %} style="margin-bottom:1rem;background:rgba(0,0,0,.2);padding:.8rem 1rem;border-radius:12px">
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem">Мои контакты и реквизиты ИП / ООО {% if profile.inn %}(ИНН {{ profile.inn }}){% elif user.last_name %}({{ user.last_name }}){% else %}(заполните один раз для заявок и счетов){% endif %}</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="profile">
-      <input type="text" name="company_name" value="{{ profile.company_name }}" placeholder="ИП Иванов Иван Иванович или ООО «Ромашка»" class="da">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:.8rem">
+        <input type="text" name="full_name" value="{{ user.last_name }}" placeholder="Фамилия, имя, отчество" class="da" style="margin-bottom:0">
+        <input type="tel" name="phone" value="{{ user.first_name }}" placeholder="Телефон для связи" class="da" style="margin-bottom:0">
+      </div>
+      <input type="text" name="company_name" value="{{ profile.company_name }}" placeholder="ИП Иванов Иван Иванович или ООО «Ромашка» (если открыто)" class="da">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
         <input type="text" name="inn" value="{{ profile.inn }}" placeholder="ИНН (10 или 12 цифр)" class="da" style="margin-bottom:0">
         <input type="text" name="kpp" value="{{ profile.kpp }}" placeholder="КПП (только для ООО)" class="da" style="margin-bottom:0">
       </div>
-      <button type="submit" class="btn" style="margin-top:.8rem;padding:.5rem 1.2rem;font-size:.88rem">Сохранить реквизиты</button>
+      <button type="submit" class="btn" style="margin-top:.8rem;padding:.5rem 1.2rem;font-size:.88rem">Сохранить профиль</button>
     </form>
   </details>
 
@@ -113,13 +117,11 @@ select.da option{background:#0f172a;color:#fff}
       </div>
       <input type="hidden" id="cab-f-comp" value="{{ profile.company_name }}">
       <input type="hidden" id="cab-f-inn" value="{{ profile.inn }}">
-      <p style="font-size:.83rem;color:var(--text-muted);margin:0 0 .6rem">
-        {% if profile.inn or profile.company_name %}Реквизиты из профиля: <b style="color:var(--text-main)">{{ profile.company_name|default:"—" }}</b> (ИНН {{ profile.inn|default:"не указан" }}){% else %}Реквизиты ИП/ООО автоматически подтянутся из блока выше (если бизнес уже открыт).{% endif %}
+      <input type="hidden" id="cab-f-fio" value="{{ user.last_name|default:user.username }}">
+      <input type="hidden" id="cab-f-phone" value="{{ user.first_name }}">
+      <p style="font-size:.84rem;color:var(--text-muted);margin:0 0 .6rem;line-height:1.45">
+        Данные из профиля: <b style="color:var(--text-main)">{{ user.last_name|default:user.username }}</b> • <b style="color:var(--text-main)">{{ user.first_name|default:"телефон не указан" }}</b>{% if profile.company_name or profile.inn %} • {{ profile.company_name|default:"ИП/ООО" }} (ИНН {{ profile.inn|default:"—" }}){% endif %}
       </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin-top:.7rem">
-        <input type="text" id="cab-f-fio" placeholder="Фамилия, имя, отчество" required class="da" style="margin-bottom:0">
-        <input type="tel" id="cab-f-phone" value="{{ user.first_name }}" placeholder="Телефон для связи" required class="da" style="margin-bottom:0">
-      </div>
       <button type="submit" class="btn" style="margin-top:.8rem;padding:.55rem 1.3rem;font-size:.9rem">Отправить заявку на подключение →</button>
       <p id="cab-tb-ok" style="display:none;color:#4ade80;font-weight:600;margin:.7rem 0 0;font-size:.9rem">Заявка принята! Передаю данные на подключение в Т-Бизнес и свяжусь с вами.</p>
     </form>

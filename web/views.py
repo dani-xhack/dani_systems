@@ -78,6 +78,13 @@ def cabinet(request):
     if request.method == 'POST':
         act = request.POST.get('action', 'ticket')
         if act == 'profile':
+            full_name = request.POST.get('full_name', '').strip()[:150]
+            phone = request.POST.get('phone', '').strip()[:30]
+            if full_name:
+                request.user.last_name = full_name
+            if phone:
+                request.user.first_name = phone
+            request.user.save(update_fields=['first_name', 'last_name'])
             profile.company_name = request.POST.get('company_name', '').strip()
             profile.inn = re.sub(r'\D', '', request.POST.get('inn', ''))[:12]
             profile.kpp = re.sub(r'\D', '', request.POST.get('kpp', ''))[:9]
