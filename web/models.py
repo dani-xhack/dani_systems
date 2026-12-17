@@ -65,7 +65,7 @@ class Ticket(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, verbose_name="Пользователь")
     partner = models.ForeignKey(Partner, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Партнёр")
     result = models.TextField(blank=True, null=True, verbose_name="Результат обработки")
-    time_limit = models.IntegerField(default=600, verbose_name="Лимит времени (мин)")
+    time_limit = models.IntegerField(default=300, verbose_name="Лимит времени (мин)")
     time_spent = models.IntegerField(default=0, verbose_name="Затрачено времени (мин)")
     revision_comment = models.TextField(blank=True, null=True, verbose_name="Комментарий на доработку")
 
