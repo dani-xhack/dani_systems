@@ -168,5 +168,27 @@ function openTicket(row){
 const firstRow=document.querySelector('tbody tr[data-id]');
 if(firstRow)openTicket(firstRow);
 </script>
+
+<script>
+setInterval(async () => {
+  try {
+    const res = await fetch(window.location.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+    if (!res.ok) return;
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const activeEl = document.querySelector('tbody tr.active-row');
+    const activeId = activeEl ? activeEl.dataset.id : null;
+    const oldBoxes = document.querySelectorAll('.tbl-box');
+    const newBoxes = doc.querySelectorAll('.tbl-box');
+    if (oldBoxes.length === newBoxes.length) {
+      oldBoxes.forEach((box, i) => { box.innerHTML = newBoxes[i].innerHTML; });
+      if (activeId) {
+        const restored = document.querySelector(`tbody tr[data-id="${activeId}"]`);
+        if (restored) restored.classList.add('active-row');
+      }
+    }
+  } catch (e) {}
+}, 8000);
+</script>
 </body></html>
 
