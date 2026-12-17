@@ -380,7 +380,6 @@
   <a href="{% if user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn btn-sm" style="text-align:center">Личный кабинет</a>
   {% else %}
   <a href="{% url 'login' %}" rel="nofollow" class="btn btn-sm" style="text-align:center">Войти в кабинет</a>
-  <a href="{% url 'register_client' %}" rel="nofollow" class="nav-link" style="text-align:center;font-size:.84rem;color:var(--text-muted)">Регистрация ИП / ООО</a>
   {% endif %}
 </aside>
 </div>
