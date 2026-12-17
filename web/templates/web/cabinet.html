@@ -137,15 +137,8 @@ select.da option{background:#0f172a;color:#fff}
       <button type="submit" class="btn" style="margin-top:.8rem;padding:.55rem 1.3rem;font-size:.9rem">Отправить заявку на подключение →</button>
       <p id="cab-tb-ok" style="display:none;color:#4ade80;font-weight:600;margin:.7rem 0 0;font-size:.9rem">Заявка принята! Передаю данные на подключение в Т-Бизнес и свяжусь с вами.</p>
     </form>
-  </details></td>
-          <td class="tc">{% if inv.is_provisioned %}<span style="color:#4ade80">Проведён</span>{% else %}<span style="color:var(--text-muted)">В обработке</span>{% endif %}</td>
-          <td class="tc"><a href="{% url 'invoice_print' inv.id %}" target="_blank" style="color:var(--accent)">Открыть счёт</a></td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% endif %}
+  </details>
+
 </div>
 
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
