@@ -37,6 +37,7 @@ MIDDLEWARE = [
     'core.xss_middleware.SanitizePostMiddleware',
     'core.xss_middleware.SecurityHeadersMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'core.admin_guard.AdminIsolationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]

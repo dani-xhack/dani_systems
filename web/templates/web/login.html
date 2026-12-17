@@ -16,6 +16,7 @@
         <main style="width:100%;max-width:400px;margin:0 auto;text-align:center">
             <h2>Вход в личный кабинет</h2>
             
+            {% if request.GET.admin_blocked %}<p style="color:#ff6b6b;text-align:center;margin-bottom:1rem;font-size:.9rem">Вход для администратора через клиентскую форму запрещён.</p>{% endif %}
             {% if form.errors %}
                 <p style="color: #ff6b6b; text-align: center; margin-bottom: 1rem;">Неверный логин или пароль.</p>
             {% endif %}

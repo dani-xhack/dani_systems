@@ -377,7 +377,7 @@
   <a href="#contact" class="nav-link" style="color:var(--accent);font-weight:600">Оставить заявку</a>
   <hr>
   {% if user.is_authenticated %}
-  <a href="{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn btn-sm" style="text-align:center">Личный кабинет</a>
+  <a href="{% if user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}" class="btn btn-sm" style="text-align:center">Личный кабинет</a>
   {% else %}
   <a href="{% url 'login' %}" rel="nofollow" class="btn btn-sm" style="text-align:center">Войти в кабинет</a>
   <a href="{% url 'register_client' %}" rel="nofollow" class="nav-link" style="text-align:center;font-size:.84rem;color:var(--text-muted)">Регистрация ИП / ООО</a>

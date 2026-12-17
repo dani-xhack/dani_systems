@@ -24,7 +24,7 @@
 <nav class="top-nav">
 <a href="/">На главную</a>
 <a href="{% url 'blog_list' %}">Блог</a>
-<a href="{% if user.is_authenticated %}{% if user.is_staff %}/manage/{% elif user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}{% else %}{% url 'login' %}{% endif %}" rel="nofollow" class="tp-btn">{% if user.is_authenticated %}Кабинет{% else %}Войти{% endif %}</a>
+<a href="{% if user.is_authenticated %}{% if user.partner %}{% url 'partner_cabinet' %}{% else %}{% url 'cabinet' %}{% endif %}{% else %}{% url 'login' %}{% endif %}" rel="nofollow" class="tp-btn">{% if user.is_authenticated %}Кабинет{% else %}Войти{% endif %}</a>
 </nav>
 </header>
 
