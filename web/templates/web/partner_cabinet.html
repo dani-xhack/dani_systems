@@ -30,7 +30,7 @@
 </tr></thead>
 <tbody>
 {% for t in tickets %}
-<tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-sc="{{t.status}}" data-st="{{t.get_status_display}}" data-cl="{{t.client_name}}" data-ph="{{t.phone|default:'нет'}}" data-ds="{{t.description|escapejs}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.result|default:''|escapejs}}" data-tm="{{t.time_spent}}" data-rm="{{t.remaining_time}}" data-rv="{{t.revision_comment|default:''|escapejs}}">
+<tr class="tr {% if forloop.first %}act{% endif %}" onclick="sel(this)" data-id="{{t.id}}" data-sub="{{t.subject}}" data-sc="{{t.status}}" data-st="{{t.get_status_display}}" data-cl="{{t.client_name}}" data-ph="{{t.phone|default:'нет'}}" data-ds="{{t.description|escapejs}}" data-dt="{{t.created_at|date:'d.m.Y H:i'}}" data-rs="{{t.partner_report}}" data-tm="{{t.time_spent}}" data-rm="{{t.remaining_time}}" data-rv="{{t.revision_comment|default:''|escapejs}}">
 <td class="tc">#{{t.id}}</td>
 <td class="tc"><strong>{{t.subject}}</strong>{% if t.revision_comment %}<br><small style="color:#ff6b6b">⚠ Доработка</small>{% endif %}</td>
 <td class="tc">{{t.client_name}}</td>
