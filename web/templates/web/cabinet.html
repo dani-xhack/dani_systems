@@ -144,7 +144,7 @@ select.da option{background:#0f172a;color:#fff}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
 <h3 style="margin-bottom:1rem;color:var(--accent)">Создать обращение в техподдержку</h3>
 <form method="POST" style="margin:0">{% csrf_token %}
-<input type="text" name="subject" placeholder="Тема обращения (например: Настройка отчёта 1С)" required class="da">
+<input type="text" name="subject" placeholder="Тема обращения (например: Настройка отчёта )" required class="da">
 <textarea name="description" rows="3" placeholder="Опишите задачу или проблему..." required class="da"></textarea>
 <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
   <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
