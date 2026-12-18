@@ -79,6 +79,7 @@
 </section>
 
 <hr class="hero-divider">
+{% comment %}
 <div id="fresh-1c" style="margin-bottom:.8rem">
 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 13 2 2 4-4"/></svg>
 </div>
@@ -89,7 +90,6 @@
 
 <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
 <a href="#contact" class="btn">Оставить предзаказ</a>
-<a href="#services" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">Посмотреть тарифы</a>
 </div>
 
 <div class="pill-grid">
@@ -99,6 +99,7 @@
 </div>
 </main>
 
+{% endcomment %}
 <section id="about" class="about">
 <h2>Почему Dani Systems?</h2>
 <div class="founder-row">
@@ -108,7 +109,7 @@
   </figure>
   <div class="founder-bio">
     <p>Я не просто перепродаю облачные тарифы — у меня профильный диплом программиста и практический опыт сопровождения малого бизнеса и ИП по всей России.</p>
-    <p>Сам настраиваю базы в облачного учёта под УСН, АУСН, Патент и ОСНО, подключаю банковские сервисы Т-Бизнес и настраиваю прямой обмен выписками. Поэтому мой пакет поддержки — это реальная инженерная помощь, а не чтение инструкций вслух.</p>
+    <p>Помогаю предпринимателям подобрать оптимальный банковский тариф и сервисы Т-Бизнес под УСН, АУСН, Патент и ОСНО, подключаю РКО, эквайринг и КЭП без лишних комиссий.</p>
   </div>
 </div>
 <div class="docs-grid">
@@ -129,6 +130,7 @@
 </div>
 </section>
 
+{% comment %}
 <section id="services" class="services">
 <h2>Тарифы и услуги</h2>
 <div class="services-grid">
@@ -278,6 +280,7 @@
 </details>
 </section>
 
+{% endcomment %}
 {% if latest_posts %}
 <section id="latest-blog" >
 <h2>Полезные статьи по АУСН и сервисам для бизнеса</h2>
@@ -369,9 +372,6 @@
 <aside class="side-nav" aria-label="Навигация по сайту">
   <div class="side-nav-title">Навигация</div>
   <a href="#tb-home-form" class="nav-link">Сервисы Т-Бизнес</a>
-  <a href="#fresh-1c" class="nav-link">облачного учёта (предзаказ)</a>
-  <a href="#services" class="nav-link">Тарифы и калькулятор</a>
-  <a href="#faq" class="nav-link">Частые вопросы</a>
   <a href="{% url 'blog_list' %}" class="nav-link">Статьи блога</a>
   <a href="#reviews" class="nav-link">Отзывы клиентов</a>
   <a href="#contact" class="nav-link" style="color:var(--accent);font-weight:600">Оставить заявку</a>
