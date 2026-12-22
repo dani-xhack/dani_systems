@@ -185,7 +185,7 @@
         <option value="none">Без подписки (уже есть 1С:Фреш)</option>
         <option value="trial">Тест-драйв 30 дней — Бесплатно (новые клиенты)</option>
         <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса)</option>
-        <option value="prof">Тариф «ПРОФ» (до 10 баз, 5 сеансов, 1С-Отчётность)</option>
+        <option value="prof">Тариф «ПРОФ» (БП + УНФ + ЗУП, 5 сеансов, 1С-Отчётность)</option>
       </select>
     </div>
 
@@ -456,7 +456,7 @@ if(window.history.replaceState&&(location.search.includes('success')||location.s
 const FRESH_PRICES={
   base:{6:9500,12:18100},
   prof:{1:7751,3:16755,6:30259,12:57000},
-  sess:{1:1680,3:3360,6:6300,12:12180}
+  sess:{1:1600,3:3200,6:6000,12:11600}
 };
 let calcSummary='';
 function updCalc(){

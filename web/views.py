@@ -67,7 +67,7 @@ def register_user(request, role='client'):
 
     return render(request, 'web/register.html', {'role': role, 'error': error})
 
-FRESH_PRICES = {'base': {6: 9500, 12: 18100}, 'prof': {1: 7751, 3: 16755, 6: 30259, 12: 57000}, 'sess': {1: 1680, 3: 3360, 6: 6300, 12: 12180}}
+FRESH_PRICES = {'base': {6: 9500, 12: 18100}, 'prof': {1: 7751, 3: 16755, 6: 30259, 12: 57000}, 'sess': {1: 1600, 3: 3200, 6: 6000, 12: 11600}}
 
 @login_required
 def cabinet(request):
