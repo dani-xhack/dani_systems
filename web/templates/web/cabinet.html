@@ -76,6 +76,7 @@ select.da option{background:#0f172a;color:#fff}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
         <select name="tariff" class="da" style="margin-bottom:0">
           <option value="base">1С:Фреш «Базовый» (6/12 мес.)</option>
+          <option value="base_rep">1С:Фреш «Базовый + 1С-Отчётность» (6/12 мес.)</option>
           <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес.)</option>
           <option value="trial">Тест-драйв 30 дней (0 ₽)</option>
           <option value="none">Без подписки 1С:Фреш</option>
@@ -253,7 +254,7 @@ if(id){const nr=document.querySelector(`.tr[data-id="${id}"]`);if(nr)sel(nr);}
 }}catch(e){}
 },10000);
 
-const FP={base:{6:9500,12:18100},prof:{3:16755,6:30259,12:57000,24:102600},sess:{3:3200,6:6000,12:11600,24:23200}};
+const FP={base:{6:9500,12:18100},base_rep:{6:14733,12:28465},prof:{3:16755,6:30259,12:57000,24:102600},sess:{3:3200,6:6000,12:11600,24:23200}};
 function updCabCalc(){
   const f=document.querySelector('input[name="action"][value="invoice"]')?.closest('form');
   if(!f)return;
@@ -268,9 +269,10 @@ function updCabCalc(){
   let lic=0, ltxt='Без подписки 1С:Фреш';
   if(tr==='trial')ltxt='Тест 1С:Фреш 30 дней (0 ₽)';
   else if(tr==='base'){lic=FP.base[m];ltxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr==='base_rep'){lic=FP.base_rep[m];ltxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr==='prof'){lic=FP.prof[m];ltxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   let sc=0;
-  if(se>0&&(tr==='base'||tr==='prof')){sc=se*FP.sess[m];ltxt+=` + ${se} сеанс. (${sc.toLocaleString('ru-RU')} ₽)`;}
+  if(se>0&&(tr==='base'||tr==='base_rep'||tr==='prof')){sc=se*FP.sess[m];ltxt+=` + ${se} сеанс. (${sc.toLocaleString('ru-RU')} ₽)`;}
   let srv=0, sl=[];
   if(f.srv_start.checked){srv+=4500;sl.push('«Старт» 4 500 ₽');}
   if(f.srv_comfort.checked){srv+=7500;sl.push('«Комфорт» 7 500 ₽');}

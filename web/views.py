@@ -67,7 +67,7 @@ def register_user(request, role='client'):
 
     return render(request, 'web/register.html', {'role': role, 'error': error})
 
-FRESH_PRICES = {'base': {6: 9500, 12: 18100}, 'prof': {3: 16755, 6: 30259, 12: 57000, 24: 102600}, 'sess': {3: 3200, 6: 6000, 12: 11600, 24: 23200}}
+FRESH_PRICES = {'base': {6: 9500, 12: 18100}, 'base_rep': {6: 14733, 12: 28465}, 'prof': {3: 16755, 6: 30259, 12: 57000, 24: 102600}, 'sess': {3: 3200, 6: 6000, 12: 11600, 24: 23200}}
 
 @login_required
 def cabinet(request):
@@ -114,7 +114,7 @@ def cabinet(request):
             elif tr in ('base', 'prof'):
                 lic = FRESH_PRICES[tr][mo]
                 total += lic
-                tname = "Базовый" if tr == 'base' else "ПРОФ"
+                tname = {"base": "Базовый", "base_rep": "Базовый + 1С-Отчётность"}.get(tr, "ПРОФ")
                 lines.append(f"Подписка 1С:Фреш «{tname}» ({mo} мес.) — {lic} ₽")
             if se > 0 and tr in ('base', 'prof'):
                 sc = se * FRESH_PRICES['sess'][mo]

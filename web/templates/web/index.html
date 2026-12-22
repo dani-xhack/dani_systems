@@ -186,6 +186,7 @@
         <option value="none">Без подписки (уже есть 1С:Фреш)</option>
         <option value="trial">Тест-драйв 30 дней — Бесплатно (новые клиенты)</option>
         <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса)</option>
+        <option value="base_rep">Тариф «Базовый + 1С-Отчётность» (1 база, 2 сеанса)</option>
         <option value="prof">Тариф «ПРОФ» (БП + УНФ + ЗУП, 5 сеансов, 1С-Отчётность)</option>
       </select>
     </div>
@@ -455,7 +456,7 @@ if(revForm){
 if(window.history.replaceState&&(location.search.includes('success')||location.search.includes('review_sent')))window.history.replaceState(null,null,window.location.pathname);
 
 const FRESH_PRICES={
-  base:{6:9500,12:18100},
+  base:{6:9500,12:18100},base_rep:{6:14733,12:28465},
   prof:{3:16755,6:30259,12:57000,24:102600},
   sess:{3:3200,6:6000,12:11600,24:23200}
 };
@@ -467,14 +468,15 @@ function updCalc(){
   if(!tr)return;
   Array.from(mo.options).forEach(o=>{
     const v=+o.value;
-    o.disabled=(tr.value==='base'&&(v===1||v===3))||(tr.value==='trial'&&v!==1)||(tr.value==='none');
+    o.disabled=((tr.value==='base'||tr.value==='base_rep')&&(v===1||v===3))||(tr.value==='trial'&&v!==1)||(tr.value==='none');
   });
-  if(tr.value==='base'&&(mo.value==='1'||mo.value==='3'))mo.value='12';
+  if((tr.value==='base'||tr.value==='base_rep')&&(mo.value==='1'||mo.value==='3'))mo.value='12';
   if(tr.value==='trial')mo.value='1';
   const m=+mo.value;
   let lic=0,licTxt='Без подписки 1С:Фреш';
   if(tr.value==='trial'){licTxt='Тест 1С:Фреш 30 дней (0 ₽)';}
-  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if((tr.value==='base'||tr.value==='base_rep')){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr.value==='base_rep'){lic=FRESH_PRICES.base_rep[m];licTxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   const sc=+se.value;
   let sCost=0;
