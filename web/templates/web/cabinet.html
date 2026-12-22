@@ -33,7 +33,7 @@ select.da option{background:#0f172a;color:#fff}
 </div>
 
 
-{% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Предзаказ принят!</b> Выставление счетов на оплату откроется сразу после завершения регистрации партнёрского статуса 1С:Фреш. Я свяжусь с вами в ближайшее время.</div>{% endif %}
+{% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заявка принята!</b> Расчёт сохранён — я свяжусь с вами в ближайшее время для подключения 1С:Фреш и выставления счёта.</div>{% endif %}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
     <div>
@@ -70,7 +70,7 @@ select.da option{background:#0f172a;color:#fff}
   </details>
 
   <details open style="background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
-    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Рассчитать стоимость и оставить предзаказ (выставление счетов откроется после активации партнёрского договора 1С:Фреш)</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Рассчитать стоимость и оставить заявку на подключение 1С:Фреш</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="invoice">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
@@ -107,7 +107,7 @@ select.da option{background:#0f172a;color:#fff}
   <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
   <span>Согласен на <a href="/privacy/" target="_blank" style="color:var(--accent)">обработку персональных данных (152-ФЗ)</a> и принимаю условия <a href="/offer/" target="_blank" style="color:var(--accent)">публичной оферты</a>.</span>
 </label>
-      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Оставить предзаказ →</button>
+      <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Отправить заявку →</button>
       </div>
     </form>
   </details>

@@ -130,16 +130,16 @@ def cabinet(request):
                 summary = "; ".join(lines) + f" | Итого: {total} ₽"
                 cname = request.user.last_name or profile.company_name or request.user.username
                 cphone = request.user.first_name or ''
-                Lead.objects.create(name=f"[Предзаказ 1С:Фреш] {cname} ({summary[:120]})", phone=cphone or request.user.username)
+                Lead.objects.create(name=f"[Заявка 1С:Фреш] {cname} ({summary[:120]})", phone=cphone or request.user.username)
                 Ticket.objects.create(
                     user=request.user,
                     client_name=cname[:100],
                     phone=cphone[:30],
-                    subject=f"[Предзаказ 1С:Фреш] Расчёт на {total} ₽",
+                    subject=f"[Заявка 1С:Фреш] Расчёт на {total} ₽",
                     description=summary,
                     status='in_progress',
                 )
-                try: send_max_lead(f"Предзаказ 1С:Фреш ({total} ₽)", f"{cname} | {cphone}\n{summary}")
+                try: send_max_lead(f"Заявка 1С:Фреш ({total} ₽)", f"{cname} | {cphone}\n{summary}")
                 except Exception: pass
                 return redirect('/cabinet/?preorder=1')
         elif act == 'tbank':
@@ -311,8 +311,8 @@ def manage_tickets(request):
     if not request.user.is_authenticated or not request.user.is_staff:
         return redirect('/admin/login/?next=/manage/')
 
-    review_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').exclude(subject__startswith='[Предзаказ 1С:Фреш]').filter(status='on_review').order_by('-created_at')
-    all_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').exclude(subject__startswith='[Предзаказ 1С:Фреш]').order_by('-created_at')
+    review_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').exclude(subject__startswith='[Предзаказ 1С:Фреш]').exclude(subject__startswith='[Заявка 1С:Фреш]').filter(status='on_review').order_by('-created_at')
+    all_tickets = Ticket.objects.exclude(subject__startswith='[Т-Бизнес]').exclude(subject__startswith='[Предзаказ 1С:Фреш]').exclude(subject__startswith='[Заявка 1С:Фреш]').order_by('-created_at')
     partners = Partner.objects.filter(is_active=True)
     return render(request, 'web/manage_tickets.html', {
         'review_tickets': review_tickets,
