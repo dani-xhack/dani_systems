@@ -468,14 +468,14 @@ function updCalc(){
   if(!tr)return;
   Array.from(mo.options).forEach(o=>{
     const v=+o.value;
-    o.disabled=((tr.value==='base'||tr.value==='base_rep')&&(v===1||v===3))||(tr.value==='trial'&&v!==1)||(tr.value==='none');
+    o.disabled=((tr.value==='base'||tr.value==='base_rep')&&(v!==6&&v!==12))||(tr.value==='trial')||(tr.value==='none');
   });
-  if((tr.value==='base'||tr.value==='base_rep')&&(mo.value==='1'||mo.value==='3'))mo.value='12';
-  if(tr.value==='trial')mo.value='1';
+  if((tr.value==='base'||tr.value==='base_rep')&&mo.value!=='6'&&mo.value!=='12')mo.value='12';
+  if(tr.value==='trial')mo.value='6';
   const m=+mo.value;
   let lic=0,licTxt='Без подписки 1С:Фреш';
   if(tr.value==='trial'){licTxt='Тест 1С:Фреш 30 дней (0 ₽)';}
-  else if((tr.value==='base'||tr.value==='base_rep')){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr.value==='base_rep'){lic=FRESH_PRICES.base_rep[m];licTxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   const sc=+se.value;

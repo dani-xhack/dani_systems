@@ -261,10 +261,10 @@ function updCabCalc(){
   const tr=f.tariff.value, mo=f.months, se=+f.sessions.value;
   Array.from(mo.options).forEach(o=>{
     const v=+o.value;
-    o.disabled=(tr==='base'&&(v===1||v===3))||(tr==='trial'&&v!==1)||(tr==='none');
+    o.disabled=((tr==='base'||tr==='base_rep')&&(v!==6&&v!==12))||(tr==='trial')||(tr==='none');
   });
-  if(tr==='base'&&(mo.value==='1'||mo.value==='3'))mo.value='12';
-  if(tr==='trial')mo.value='1';
+  if((tr==='base'||tr==='base_rep')&&mo.value!=='6'&&mo.value!=='12')mo.value='12';
+  if(tr==='trial')mo.value='6';
   const m=+mo.value;
   let lic=0, ltxt='Без подписки 1С:Фреш';
   if(tr==='trial')ltxt='Тест 1С:Фреш 30 дней (0 ₽)';
