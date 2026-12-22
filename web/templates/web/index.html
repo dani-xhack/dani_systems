@@ -184,10 +184,9 @@
       <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Тариф облака 1С:Фреш</label>
       <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
         <option value="none">Без подписки (уже есть 1С:Фреш)</option>
-        <option value="trial">Тест-драйв 30 дней — Бесплатно (новые клиенты)</option>
-        <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса)</option>
-        <option value="base_rep">Тариф «Базовый + 1С-Отчётность» (1 база, 2 сеанса)</option>
-        <option value="prof">Тариф «ПРОФ» (БП + УНФ + ЗУП, 5 сеансов, 1С-Отчётность)</option>
+        <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса) + 30 дней бесплатно при оплате</option>
+        <option value="base_rep">Тариф «Базовый + 1С-Отчётность» (1 база, 2 сеанса) + 30 дней бесплатно при оплате</option>
+        <option value="prof">Тариф «ПРОФ» (БП + УНФ + ЗУП, 5 сеансов, 1С-Отчётность) + 30 дней бесплатно при оплате</option>
       </select>
     </div>
 
@@ -468,19 +467,17 @@ function updCalc(){
   if(!tr)return;
   Array.from(mo.options).forEach(o=>{
     const v=+o.value;
-    o.disabled=((tr.value==='base'||tr.value==='base_rep')&&(v!==6&&v!==12))||(tr.value==='trial')||(tr.value==='none');
+    o.disabled=((tr.value==='base'||tr.value==='base_rep')&&(v!==6&&v!==12))||(tr.value==='none');
   });
   if((tr.value==='base'||tr.value==='base_rep')&&mo.value!=='6'&&mo.value!=='12')mo.value='12';
-  if(tr.value==='trial')mo.value='6';
   const m=+mo.value;
   let lic=0,licTxt='Без подписки 1С:Фреш';
-  if(tr.value==='trial'){licTxt='Тест 1С:Фреш 30 дней (0 ₽)';}
-  else if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
-  else if(tr.value==='base_rep'){lic=FRESH_PRICES.base_rep[m];licTxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
-  else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr.value==='base_rep'){lic=FRESH_PRICES.base_rep[m];licTxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
   const sc=+se.value;
   let sCost=0;
-  if(sc>0&&tr.value!=='none'&&tr.value!=='trial'){
+  if(sc>0&&tr.value!=='none'){
     sCost=sc*FRESH_PRICES.sess[m];
     licTxt+=` + ${sc} сеанс. (${sCost.toLocaleString('ru-RU')} ₽)`;
   }

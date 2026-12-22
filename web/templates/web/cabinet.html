@@ -75,10 +75,9 @@ select.da option{background:#0f172a;color:#fff}
       <input type="hidden" name="action" value="invoice">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
         <select name="tariff" class="da" style="margin-bottom:0">
-          <option value="base">1С:Фреш «Базовый» (6/12 мес.)</option>
-          <option value="base_rep">1С:Фреш «Базовый + 1С-Отчётность» (6/12 мес.)</option>
-          <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес.)</option>
-          <option value="trial">Тест-драйв 30 дней (0 ₽)</option>
+          <option value="base">1С:Фреш «Базовый» (6/12 мес. + 30 дней бесплатно)</option>
+          <option value="base_rep">1С:Фреш «Базовый + 1С-Отчётность» (6/12 мес. + 30 дней бесплатно)</option>
+          <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес. + 30 дней бесплатно)</option>
           <option value="none">Без подписки 1С:Фреш</option>
         </select>
         <select name="months" class="da" style="margin-bottom:0">
@@ -261,16 +260,14 @@ function updCabCalc(){
   const tr=f.tariff.value, mo=f.months, se=+f.sessions.value;
   Array.from(mo.options).forEach(o=>{
     const v=+o.value;
-    o.disabled=((tr==='base'||tr==='base_rep')&&(v!==6&&v!==12))||(tr==='trial')||(tr==='none');
+    o.disabled=((tr==='base'||tr==='base_rep')&&(v!==6&&v!==12))||(tr==='none');
   });
   if((tr==='base'||tr==='base_rep')&&mo.value!=='6'&&mo.value!=='12')mo.value='12';
-  if(tr==='trial')mo.value='6';
   const m=+mo.value;
   let lic=0, ltxt='Без подписки 1С:Фреш';
-  if(tr==='trial')ltxt='Тест 1С:Фреш 30 дней (0 ₽)';
-  else if(tr==='base'){lic=FP.base[m];ltxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
-  else if(tr==='base_rep'){lic=FP.base_rep[m];ltxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
-  else if(tr==='prof'){lic=FP.prof[m];ltxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  if(tr==='base'){lic=FP.base[m];ltxt=`1С:Фреш «Базовый» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr==='base_rep'){lic=FP.base_rep[m];ltxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr==='prof'){lic=FP.prof[m];ltxt=`1С:Фреш «ПРОФ» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
   let sc=0;
   if(se>0&&(tr==='base'||tr==='base_rep'||tr==='prof')){sc=se*FP.sess[m];ltxt+=` + ${se} сеанс. (${sc.toLocaleString('ru-RU')} ₽)`;}
   let srv=0, sl=[];

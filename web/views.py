@@ -109,13 +109,11 @@ def cabinet(request):
             elif tr == 'trial':
                 mo = 6
             lines, total = [], 0
-            if tr == 'trial':
-                lines.append("Подписка 1С:Фреш — Тест 30 дней — 0 ₽")
-            elif tr in ('base', 'base_rep', 'prof'):
+            if tr in ('base', 'base_rep', 'prof'):
                 lic = FRESH_PRICES[tr][mo]
                 total += lic
                 tname = {"base": "Базовый", "base_rep": "Базовый + 1С-Отчётность"}.get(tr, "ПРОФ")
-                lines.append(f"Подписка 1С:Фреш «{tname}» ({mo} мес.) — {lic} ₽")
+                lines.append(f"Подписка 1С:Фреш «{tname}» ({mo} мес. + 30 дней бесплатно) — {lic} ₽")
             if se > 0 and tr in ('base', 'base_rep', 'prof'):
                 sc = se * FRESH_PRICES['sess'][mo]
                 total += sc
