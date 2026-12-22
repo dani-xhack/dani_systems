@@ -71,7 +71,6 @@ def test_leads_do_not_appear_on_manage_tickets(client):
     assert 'Первичный Лид С Сайта' not in res.content.decode('utf-8')
 
 @pytest.mark.django_db
-@pytest.mark.skip(reason="Teleport temporarily disabled")
 def test_teleport_jokes_and_hex_jokes(client):
     client.post('/teleport/', {
         'form_type': 'hex',

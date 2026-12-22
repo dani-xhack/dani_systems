@@ -33,18 +33,18 @@ select.da option{background:#0f172a;color:#fff}
 </div>
 
 
-{% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Предзаказ принят!</b> Выставление счетов на оплату откроется сразу после завершения регистрации партнёрского статуса облачный сервис. Я свяжусь с вами в ближайшее время.</div>{% endif %}
+{% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Предзаказ принят!</b> Выставление счетов на оплату откроется сразу после завершения регистрации партнёрского статуса 1С:Фреш. Я свяжусь с вами в ближайшее время.</div>{% endif %}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
     <div>
-      <h3 style="margin:0 0 .3rem;color:var(--accent)">Сервисы и сопровождение: {{ profile.get_fresh_tariff_display }}</h3>
+      <h3 style="margin:0 0 .3rem;color:var(--accent)">Подписка 1С:Фреш: {{ profile.get_fresh_tariff_display }}</h3>
       <p style="margin:0;font-size:.88rem;color:var(--text-muted)">
         Сеансов: <b>{{ profile.fresh_sessions }}</b> &bull;
         Действует до: <b>{% if profile.fresh_expires_at %}{{ profile.fresh_expires_at|date:"d.m.Y" }}{% else %}ожидает активации{% endif %}</b>
       </p>
     </div>
     {% if profile.fresh_tariff != 'none' %}
-    <a href="{{ profile.fresh_url }}" target="_blank" class="btn" style="padding:.5rem 1.1rem;font-size:.88rem;margin:0">Войти в базу облачный сервис →</a>
+    <a href="{{ profile.fresh_url }}" target="_blank" class="btn" style="padding:.5rem 1.1rem;font-size:.88rem;margin:0">Войти в базу 1С:Фреш →</a>
     {% endif %}
   </div>
 
@@ -70,15 +70,15 @@ select.da option{background:#0f172a;color:#fff}
   </details>
 
   <details open style="background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
-    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Рассчитать стоимость и оставить предзаказ (выставление счетов откроется после активации партнёрского договора облачный сервис)</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Рассчитать стоимость и оставить предзаказ (выставление счетов откроется после активации партнёрского договора 1С:Фреш)</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="invoice">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
         <select name="tariff" class="da" style="margin-bottom:0">
-          <option value="base">облачный сервис «Базовый» (6/12 мес.)</option>
-          <option value="prof">облачный сервис «ПРОФ» (1/3/6/12 мес.)</option>
+          <option value="base">1С:Фреш «Базовый» (6/12 мес.)</option>
+          <option value="prof">1С:Фреш «ПРОФ» (1/3/6/12 мес.)</option>
           <option value="trial">Тест-драйв 30 дней (0 ₽)</option>
-          <option value="none">Без подписки облачный сервис</option>
+          <option value="none">Без подписки 1С:Фреш</option>
         </select>
         <select name="months" class="da" style="margin-bottom:0">
           <option value="1">1 месяц</option>
@@ -144,7 +144,7 @@ select.da option{background:#0f172a;color:#fff}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
 <h3 style="margin-bottom:1rem;color:var(--accent)">Создать обращение в техподдержку</h3>
 <form method="POST" style="margin:0">{% csrf_token %}
-<input type="text" name="subject" placeholder="Тема обращения (например: Настройка отчёта )" required class="da">
+<input type="text" name="subject" placeholder="Тема обращения (например: Настройка отчёта 1С)" required class="da">
 <textarea name="description" rows="3" placeholder="Опишите задачу или проблему..." required class="da"></textarea>
 <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
   <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
@@ -264,10 +264,10 @@ function updCabCalc(){
   if(tr==='base'&&(mo.value==='1'||mo.value==='3'))mo.value='12';
   if(tr==='trial')mo.value='1';
   const m=+mo.value;
-  let lic=0, ltxt='Без подписки облачный сервис';
-  if(tr==='trial')ltxt='Тест облачный сервис 30 дней (0 ₽)';
-  else if(tr==='base'){lic=FP.base[m];ltxt=`облачный сервис «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
-  else if(tr==='prof'){lic=FP.prof[m];ltxt=`облачный сервис «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  let lic=0, ltxt='Без подписки 1С:Фреш';
+  if(tr==='trial')ltxt='Тест 1С:Фреш 30 дней (0 ₽)';
+  else if(tr==='base'){lic=FP.base[m];ltxt=`1С:Фреш «Базовый» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  else if(tr==='prof'){lic=FP.prof[m];ltxt=`1С:Фреш «ПРОФ» (${m} мес.) — ${lic.toLocaleString('ru-RU')} ₽`;}
   let sc=0;
   if(se>0&&(tr==='base'||tr==='prof')){sc=se*FP.sess[m];ltxt+=` + ${se} сеанс. (${sc.toLocaleString('ru-RU')} ₽)`;}
   let srv=0, sl=[];
