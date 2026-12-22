@@ -76,19 +76,19 @@ select.da option{background:#0f172a;color:#fff}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
         <select name="tariff" class="da" style="margin-bottom:0">
           <option value="base">1С:Фреш «Базовый» (6/12 мес.)</option>
-          <option value="prof">1С:Фреш «ПРОФ» (1/3/6/12 мес.)</option>
+          <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес.)</option>
           <option value="trial">Тест-драйв 30 дней (0 ₽)</option>
           <option value="none">Без подписки 1С:Фреш</option>
         </select>
         <select name="months" class="da" style="margin-bottom:0">
-          <option value="1">1 месяц</option>
+          <option value="24">24 месяца</option>
           <option value="3">3 месяца</option>
           <option value="6">6 месяцев</option>
           <option value="12" selected>12 месяцев</option>
         </select>
         <select name="sessions" class="da" style="margin-bottom:0">
           <option value="0" selected>Доп. сеансы: 0</option>
-          <option value="1">+1 доп. сеанс</option>
+          <option value="24">24 месяца</option>
           <option value="2">+2 доп. сеанса</option>
           <option value="3">+3 доп. сеанса</option>
         </select>
@@ -252,7 +252,7 @@ if(id){const nr=document.querySelector(`.tr[data-id="${id}"]`);if(nr)sel(nr);}
 }}catch(e){}
 },10000);
 
-const FP={base:{6:9500,12:18100},prof:{1:7751,3:16755,6:30259,12:57000},sess:{1:1600,3:3200,6:6000,12:11600}};
+const FP={base:{6:9500,12:18100},prof:{3:16755,6:30259,12:57000,24:102600},sess:{3:3200,6:6000,12:11600,24:23200}};
 function updCabCalc(){
   const f=document.querySelector('input[name="action"][value="invoice"]')?.closest('form');
   if(!f)return;
