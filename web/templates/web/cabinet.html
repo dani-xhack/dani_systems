@@ -76,8 +76,8 @@ select.da option{background:#0f172a;color:#fff}
       <input type="hidden" name="action" value="invoice">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
         <select name="tariff" class="da" style="margin-bottom:0">
-          <option value="base">1С:Фреш «Базовый» (6/12 мес. + 30 дней бесплатно)</option>
-          <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес. + 30 дней бесплатно)</option>
+          <option value="base">1С:Фреш «Базовый» (6/12 мес.)</option>
+          <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес.)</option>
           <option value="none">Без подписки 1С:Фреш</option>
         </select>
         <select name="months" class="da" style="margin-bottom:0">
@@ -102,8 +102,7 @@ select.da option{background:#0f172a;color:#fff}
       <div style="margin:.8rem 0;padding:.85rem 1rem;border-radius:10px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem">
         <div>
           <div id="cab-desc" style="font-size:.82rem;color:var(--text-muted);line-height:1.4"></div>
-          <div style="font-size:1.15rem;font-weight:700;color:var(--accent);margin-top:.2rem"><div style="font-size:.8rem;color:var(--text-muted);margin:.35rem 0">1С-Отчётность для «Базового» (14 733 ₽ / 6 мес., 28 465 ₽ / 12 мес.), доп. базы (996 ₽/год), 1СПАРК Риски, распознавание первички и ЭДО сверх лимита оплачиваются отдельно.</div>
-          Итого к оплате: <span id="cab-sum">22 600 ₽</span></div>
+          <div style="font-size:1.15rem;font-weight:700;color:var(--accent);margin-top:.2rem">Итого к оплате: <span id="cab-sum">22 600 ₽</span></div>
         </div>
         <label style="display:flex;align-items:flex-start;gap:.55rem;text-align:left;font-size:.8rem;color:var(--text-muted);line-height:1.35;margin:.65rem 0 .2rem">
   <input type="checkbox" name="agree_pdn" checked required style="width:15px;height:15px;margin-top:2px;accent-color:var(--accent);cursor:pointer;flex-shrink:0">
@@ -111,26 +110,6 @@ select.da option{background:#0f172a;color:#fff}
 </label>
       <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Отправить заявку →</button>
       <div style="font-size:.8rem;color:var(--text-muted);margin-top:.55rem">Поддержка 1С:Фреш: «1С-Рарус» <b>+7 (499) 649-87-90</b> • круглосуточно <b>8-800-333-72-27</b> (support@1cfresh.com)</div>
-
-    {% if invoices %}
-    <div style="margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02)">
-      <h3 style="margin:0 0 .75rem;font-size:1.05rem">Мои счета на оплату</h3>
-      <div style="display:flex;flex-direction:column;gap:.55rem">
-        {% for inv in invoices %}
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .85rem;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.07)">
-          <div>
-            <b>Счёт № {{ inv.number }}</b> от {{ inv.created_at|date:"d.m.Y" }}
-            <span style="color:var(--text-muted);margin-left:.45rem">{{ inv.total_amount }} ₽</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem">
-            <span style="font-size:.82rem;color:var(--text-muted)">{{ inv.get_status_display }}</span>
-            <a href="/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-    {% endif %}
 
       </div>
     </form>
@@ -204,6 +183,27 @@ select.da option{background:#0f172a;color:#fff}
 </tr>
 {% endfor %}
 </tbody></table></div>
+
+{% if invoices %}
+    <div style="margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02)">
+      <h3 style="margin:0 0 .75rem;font-size:1.05rem">Мои счета на оплату</h3>
+      <div style="display:flex;flex-direction:column;gap:.55rem">
+        {% for inv in invoices %}
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .85rem;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.07)">
+          <div>
+            <b>Счёт № {{ inv.number }}</b> от {{ inv.created_at|date:"d.m.Y" }}
+            <span style="color:var(--text-muted);margin-left:.45rem">{{ inv.total_amount }} ₽</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem">
+            <span style="font-size:.82rem;color:var(--text-muted)">{{ inv.get_status_display }}</span>
+            <a href="/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
 {% else %}<p style="color:#94a3b8;margin-bottom:1.2rem">Активных заявок сейчас нет.</p>{% endif %}
 
 {% if closed_tickets %}
