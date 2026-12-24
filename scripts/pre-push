@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if [ -x "$REPO_ROOT/venv/bin/pytest" ]; then
+  PYTEST_BIN="$REPO_ROOT/venv/bin/pytest"
+else
+  PYTEST_BIN="pytest"
+fi
+
+OUT="$("$PYTEST_BIN" web/test_suite.py -q --tb=short 2>&1)"
+RC=$?
+echo "$OUT"
+
+SUMMARY="$(printf '%s\n' "$OUT" | tail -n 1)"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+COMMIT="$(git rev-parse --short HEAD)"
+
+if [ "$RC" -eq 0 ]; then
+  STATUS="OK"
+else
+  STATUS="FAIL (push отменён)"
+fi
+
+TITLE="[pytest ${STATUS}] ${BRANCH}@${COMMIT}"
+MSG="${SUMMARY:0:300}"
+
+ssh -o BatchMode=yes -o ConnectTimeout=5 ams \
+  "T=$(printf '%q' "$TITLE") M=$(printf '%q' "$MSG") bash -c 'cd /var/www/dani_systems && set -a && [ -f .env ] && . ./.env && set +a && venv/bin/python -c \"import os; from web.max_notify import send_max_lead; assert os.environ.get(\\\"MAX_BOT_TOKEN\\\") and os.environ.get(\\\"MAX_ADMIN_ID\\\"); send_max_lead(os.environ[\\\"T\\\"], os.environ[\\\"M\\\"]); print(\\\"MAX summary sent\\\")\"'" \
+  || echo "WARN: не удалось отправить сводку в MAX"
+
+exit "$RC"
