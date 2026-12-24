@@ -29,7 +29,7 @@ def _request(method: str, entity: str, params: dict | None = None, payload: dict
 
     query = dict(params or {})
     query["$format"] = "json"
-    url = f"{base}/{urllib.parse.quote(entity, safe='')}?{urllib.parse.urlencode(query)}"
+    url = f"{base}/{urllib.parse.quote(entity, safe='')}?{urllib.parse.urlencode(query, quote_via=urllib.parse.quote)}"
 
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
     headers = {"Authorization": f"Basic {auth}"}
