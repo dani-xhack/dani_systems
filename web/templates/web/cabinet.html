@@ -76,7 +76,6 @@ select.da option{background:#0f172a;color:#fff}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem">
         <select name="tariff" class="da" style="margin-bottom:0">
           <option value="base">1С:Фреш «Базовый» (6/12 мес. + 30 дней бесплатно)</option>
-          <option value="base_rep">1С:Фреш «Базовый + 1С-Отчётность» (6/12 мес. + 30 дней бесплатно)</option>
           <option value="prof">1С:Фреш «ПРОФ» (3/6/12/24 мес. + 30 дней бесплатно)</option>
           <option value="none">Без подписки 1С:Фреш</option>
         </select>
@@ -94,6 +93,7 @@ select.da option{background:#0f172a;color:#fff}
         </select>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;margin:.8rem 0;font-size:.88rem">
+        <label style="display:flex;gap:.45rem;align-items:center;font-size:.85rem;margin-top:.4rem"><input type="checkbox" name="opt_reporting" value="1" onchange="updCabCalc()"> <span id="cab-rep-label">Добавить 1С-Отчётность (+5 233 ₽ / 6 мес., +10 365 ₽ / 12 мес.)</span></label>
         <label><input type="checkbox" name="srv_start" value="1" checked> Пакет «Старт» (4 500 ₽)</label>
         <label><input type="checkbox" name="srv_comfort" value="1"> Пакет «Комфорт» (7 500 ₽)</label>
         <label><input type="checkbox" name="srv_bank" value="1"> Обмен с банком (2 500 ₽)</label>
@@ -269,6 +269,7 @@ function updCabCalc(){
   if(tr==='base'){lic=FP.base[m];ltxt=`1С:Фреш «Базовый» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr==='base_rep'){lic=FP.base_rep[m];ltxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr==='prof'){lic=FP.prof[m];ltxt=`1С:Фреш «ПРОФ» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  if(f.opt_reporting){f.opt_reporting.disabled=(tr!=='base');if(tr!=='base')f.opt_reporting.checked=false;const rl=document.getElementById('cab-rep-label');if(rl)rl.textContent=tr==='prof'?'1С-Отчётность уже включена в «ПРОФ» (1 ИП/юрлицо)':'Добавить 1С-Отчётность (+5 233 ₽ / 6 мес., +10 365 ₽ / 12 мес.)';}
   let sc=0;
   if(se>0&&(tr==='base'||tr==='base_rep'||tr==='prof')){sc=se*FP.sess[m];ltxt+=` + ${se} сеанс. (${sc.toLocaleString('ru-RU')} ₽)`;}
   let srv=0, sl=[];

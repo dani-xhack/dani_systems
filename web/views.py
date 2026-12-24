@@ -94,6 +94,8 @@ def cabinet(request):
             tr = request.POST.get('tariff', 'base')
             if tr not in ('none', 'base', 'base_rep', 'prof'):
                 tr = 'base'
+            if tr == 'base' and request.POST.get('opt_reporting'):
+                tr = 'base_rep'
             try:
                 mo = int(request.POST.get('months', 12) or 12)
             except (ValueError, TypeError):

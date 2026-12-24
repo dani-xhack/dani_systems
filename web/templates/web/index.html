@@ -185,9 +185,9 @@
       <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
         <option value="none">Без подписки (уже есть 1С:Фреш)</option>
         <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса) + 30 дней бесплатно при оплате</option>
-        <option value="base_rep">Тариф «Базовый + 1С-Отчётность» (1 база, 2 сеанса) + 30 дней бесплатно при оплате</option>
         <option value="prof">Тариф «ПРОФ» (БП + УНФ + ЗУП, 5 сеансов, 1С-Отчётность) + 30 дней бесплатно при оплате</option>
       </select>
+    <label id="c-rep-wrap" style="display:flex;gap:.5rem;align-items:center;margin-top:.55rem;font-size:.88rem;cursor:pointer"><input type="checkbox" id="c-reporting" onchange="updCalc()"> <span id="c-rep-label">Добавить 1С-Отчётность (+5 233 ₽ за 6 мес. / +10 365 ₽ за 12 мес.)</span></label>
     </div>
 
     <div>
@@ -476,6 +476,7 @@ function updCalc(){
   if(tr.value==='base'){lic=FRESH_PRICES.base[m];licTxt=`1С:Фреш «Базовый» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr.value==='base_rep'){lic=FRESH_PRICES.base_rep[m];licTxt=`1С:Фреш «Базовый + 1С-Отчётность» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
   else if(tr.value==='prof'){lic=FRESH_PRICES.prof[m];licTxt=`1С:Фреш «ПРОФ» (${m} мес. + 30 дней бесплатно) — ${lic.toLocaleString('ru-RU')} ₽`;}
+  const repCb=document.getElementById('c-reporting'),repLbl=document.getElementById('c-rep-label');if(repCb){repCb.disabled=(tr.value!=='base');if(tr.value!=='base')repCb.checked=false;if(repLbl)repLbl.textContent=tr.value==='prof'?'1С-Отчётность уже включена в «ПРОФ» (1 ИП/юрлицо)':'Добавить 1С-Отчётность (+5 233 ₽ за 6 мес. / +10 365 ₽ за 12 мес.)';}
   const sc=+se.value;
   let sCost=0;
   if(sc>0&&tr.value!=='none'){
