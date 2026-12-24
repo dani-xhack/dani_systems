@@ -15,7 +15,7 @@ th{color:var(--accent);font-weight:600;white-space:nowrap}
 tbody tr{cursor:pointer;transition:background .15s}
 tbody tr:hover{background:rgba(0,210,255,.08)}
 tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accent)}
-.badge{display:inline-block;padding:.22rem .65rem;border-radius:12px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.08)}
+.badge{display:inline-block;padding:.22rem .65rem;border-radius:12px;font-size:.8rem;font-weight:600;background:transparent}
 .b-new{color:#38bdf8;border:1px solid #38bdf8}
 .b-prog{color:#fbbf24;border:1px solid #fbbf24}
 .b-rev{color:#c084fc;border:1px solid #c084fc}
@@ -30,7 +30,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 <div class="top">
 <h1 style="margin:0;font-size:1.6rem">Управление заявками</h1>
 <div style="display:flex;gap:.8rem;align-items:center">
-<a href="/xhack-adm/" class="btn" style="padding:.45rem 1rem;font-size:.88rem;margin:0;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);box-shadow:none">Системная админка</a>
+<a href="/xhack-adm/" class="btn" style="padding:.45rem 1rem;font-size:.88rem;margin:0;background:transparent;border:1px solid var(--glass-border);box-shadow:none">Системная админка</a>
 <a href="/" class="btn" style="padding:.45rem 1rem;font-size:.88rem;margin:0">На сайт</a>
 </div>
 </div>
@@ -129,7 +129,7 @@ tbody tr.active-row{background:rgba(0,210,255,.16);outline:1px solid var(--accen
 </div>
 </div>
 
-<div style="background:rgba(255,255,255,.04);padding:1rem;border-radius:14px;border:1px solid var(--glass-border)">
+<div style="background:transparent;padding:1rem;border-radius:14px;border:1px solid var(--glass-border)">
 <form id="update-form" method="POST">
 {% csrf_token %}
 <label style="display:block;font-size:.85rem;color:var(--text-muted);margin-bottom:.3rem">Исполнитель (партнёр):</label>

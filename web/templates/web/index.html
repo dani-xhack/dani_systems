@@ -88,7 +88,7 @@
 
 <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
 <a href="#contact" class="btn">Подключить 1С:Фреш</a>
-<a href="#services" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">Посмотреть тарифы</a>
+<a href="#services" class="btn" style="background:transparent;border:1px solid var(--glass-border);box-shadow:none">Посмотреть тарифы</a>
 </div>
 
 <div class="pill-grid">
@@ -182,7 +182,7 @@
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
     <div>
       <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Тариф облака 1С:Фреш</label>
-      <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+      <select id="c-tariff" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:transparent;border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
         <option value="none">Без подписки (уже есть 1С:Фреш)</option>
         <option value="base" selected>Тариф «Базовый» (1 база, 2 сеанса) + 30 дней бесплатно при оплате</option>
         <option value="prof">Тариф «ПРОФ» (БП + УНФ + ЗУП, 5 сеансов, 1С-Отчётность) + 30 дней бесплатно при оплате</option>
@@ -192,7 +192,7 @@
 
     <div>
       <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Срок подписки 1С:Фреш</label>
-      <select id="c-months" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+      <select id="c-months" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:transparent;border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
         <option value="24">24 месяца</option>
         <option value="3">3 месяца</option>
         <option value="6">6 месяцев</option>
@@ -202,7 +202,7 @@
 
     <div>
       <label style="display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.35rem">Доп. сеансы (рабочие места)</label>
-      <select id="c-sessions" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
+      <select id="c-sessions" onchange="updCalc()" style="width:100%;padding:.6rem .75rem;border-radius:10px;background:transparent;border:1px solid var(--glass-border);color:var(--text-main);font-size:.92rem">
         <option value="0" selected>Не требуется (включено в тариф)</option>
         <option value="1">+1 доп. сеанс</option>
         <option value="2">+2 доп. сеанса</option>
@@ -295,7 +295,7 @@
 {% endfor %}
 </div>
 <div style="margin-top:1.4rem;text-align:center">
-<a href="/blog/" class="btn" style="background:rgba(255,255,255,.06);border:1px solid var(--glass-border);box-shadow:none">Все статьи блога</a>
+<a href="/blog/" class="btn" style="background:transparent;border:1px solid var(--glass-border);box-shadow:none">Все статьи блога</a>
 </div>
 </section>
 {% endif %}
@@ -341,7 +341,7 @@
 <option value="2">Оценка: ★★☆☆☆ (2 из 5)</option>
 <option value="1">Оценка: ★☆☆☆☆ (1 из 5)</option>
 </select>
-<textarea name="text" rows="3" placeholder="Напишите пару слов о нашей работе..." required style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:1rem"></textarea>
+<textarea name="text" rows="3" placeholder="Напишите пару слов о нашей работе..." required style="width:100%;padding:.9rem 1.2rem;border-radius:15px;border:1px solid var(--glass-border);background:transparent;color:#fff;font-family:inherit;font-size:1rem"></textarea>
 <button type="submit" class="btn">Отправить отзыв</button>
 </form>
 </div>
