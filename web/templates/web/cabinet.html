@@ -33,6 +33,7 @@ select.da option{background:#0f172a;color:#fff}
 </div>
 
 
+<script>if(window.history.replaceState&&(location.search.includes('preorder')||location.search.includes('need_requisites')))window.history.replaceState(null,null,window.location.pathname);</script>
 {% if request.GET.need_requisites %}<div style="background:rgba(248,113,113,.14);border:1px solid #f87171;color:#fecaca;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заполните реквизиты перед выставлением счёта:</b> укажите наименование организации/ИП и корректный ИНН (10 или 12 цифр) в блоке профиля выше и сохраните.</div>{% endif %}
 {% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заявка принята!</b> Расчёт сохранён — я свяжусь с вами в ближайшее время для подключения 1С:Фреш и выставления счёта.</div>{% endif %}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
@@ -163,6 +164,26 @@ select.da option{background:#0f172a;color:#fff}
 </form>
 </div>
 
+{% if invoices %}
+    <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)">
+      <h3 style="margin:0 0 .75rem;font-size:1.05rem">Мои счета на оплату</h3>
+      <div style="display:flex;flex-direction:column;gap:.55rem">
+        {% for inv in invoices %}
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.06)">
+          <div>
+            <b>Счёт № {{ inv.number }}</b> от {{ inv.created_at|date:"d.m.Y" }}
+            <span style="color:var(--text-muted);margin-left:.45rem">{{ inv.total_amount }} ₽</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem">
+            <span style="font-size:.82rem;color:var(--text-muted)">{{ inv.get_status_display }}</span>
+            <a href="/cabinet/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
 <div id="live-area">
 {% if tickets %}
 <h3 style="margin-bottom:.8rem">Активные заявки ({{active_tickets|length}})</h3>
@@ -184,25 +205,7 @@ select.da option{background:#0f172a;color:#fff}
 {% endfor %}
 </tbody></table></div>
 
-{% if invoices %}
-    <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)">
-      <h3 style="margin:0 0 .75rem;font-size:1.05rem">Мои счета на оплату</h3>
-      <div style="display:flex;flex-direction:column;gap:.55rem">
-        {% for inv in invoices %}
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.06)">
-          <div>
-            <b>Счёт № {{ inv.number }}</b> от {{ inv.created_at|date:"d.m.Y" }}
-            <span style="color:var(--text-muted);margin-left:.45rem">{{ inv.total_amount }} ₽</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:.75rem">
-            <span style="font-size:.82rem;color:var(--text-muted)">{{ inv.get_status_display }}</span>
-            <a href="/cabinet/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-    {% endif %}
+
 
 {% else %}<p style="color:#94a3b8;margin-bottom:1.2rem">Активных заявок сейчас нет.</p>{% endif %}
 
