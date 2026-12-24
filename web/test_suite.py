@@ -89,7 +89,11 @@ def test_teleport_jokes_and_hex_jokes(client):
 
 
 @pytest.mark.django_db
-def test_audit_fixes_profile_tariff_and_partner_time(client):
+def test_audit_fixes_profile_tariff_and_partner_time(client, monkeypatch):
+    import web.unf_odata as unf_odata
+    import web.views as views
+    monkeypatch.setattr(unf_odata, 'create_unf_invoice', lambda *a, **kw: {'number': ''})
+    monkeypatch.setattr(views, 'send_max_lead', lambda *a, **kw: None)
     from django.contrib.auth.models import User
     from web.models import Partner, Ticket, ClientProfile
     u = User.objects.create_user(username='audit_client', password='Password123!')
@@ -106,3 +110,74 @@ def test_audit_fixes_profile_tariff_and_partner_time(client):
     client.post(f'/partner/complete/{t.id}/', {'result': 'Готово', 'time_spent': '999999'})
     t.refresh_from_db()
     assert t.time_spent == 600
+
+
+@pytest.mark.django_db
+def test_official_fresh_pricing_and_support_contacts(client):
+    from web.views import FRESH_PRICES
+
+    assert FRESH_PRICES['base'] == {6: 9500, 12: 18100}
+    assert FRESH_PRICES['base_rep'] == {6: 14733, 12: 28465}
+    assert FRESH_PRICES['prof'] == {3: 16755, 6: 30259, 12: 57000, 24: 102600}
+    assert FRESH_PRICES['sess'] == {3: 3200, 6: 6000, 12: 11600, 24: 23200}
+
+    home_html = client.get('/').content.decode('utf-8')
+    assert 'предзаказ' not in home_html.lower()
+    assert 'value="trial"' not in home_html
+    assert 'base_rep:{6:14733,12:28465}' in home_html
+    assert '+7 (499) 649-87-90' in home_html
+    assert '8-800-333-72-27' in home_html
+
+    offer_html = client.get('/offer/').content.decode('utf-8')
+    assert '+ 30 дней бесплатно' in offer_html
+    assert '3, 6, 12 или 24 месяца' in offer_html
+
+
+@pytest.mark.django_db
+def test_cabinet_invoice_creates_local_invoice_and_calls_unf(client, monkeypatch):
+    from django.contrib.auth.models import User
+    from web.models import ClientProfile, Invoice, Ticket
+    import web.unf_odata as unf_odata
+    import web.views as views
+
+    captured = {}
+
+    def fake_create_unf_invoice(client_name, items, client_inn="", comment="", posted=False):
+        captured['client_name'] = client_name
+        captured['items'] = items
+        captured['client_inn'] = client_inn
+        captured['posted'] = posted
+        return {'ref_key': '00000000-0000-0000-0000-000000000001', 'number': 'НФ00-000777', 'total': 19233}
+
+    monkeypatch.setattr(unf_odata, 'create_unf_invoice', fake_create_unf_invoice)
+    monkeypatch.setattr(views, 'send_max_lead', lambda *args, **kwargs: None)
+
+    u = User.objects.create_user(username='unf_test_client', password='Password123!')
+    ClientProfile.objects.update_or_create(
+        user=u,
+        defaults={'company_name': 'ООО Ромашка', 'inn': '7701234567'},
+    )
+    client.force_login(u)
+
+    res = client.post('/cabinet/', {
+        'action': 'invoice',
+        'tariff': 'base_rep',
+        'months': '6',
+        'sessions': '0',
+        'srv_start': '1',
+    })
+    assert res.status_code == 302
+    assert captured['posted'] is False
+    assert captured['client_inn'] == '7701234567'
+    assert len(captured['items']) == 2
+    assert captured['items'][0][1] == 14733
+    assert captured['items'][1][1] == 4500
+
+    inv = Invoice.objects.get(number='НФ00-000777')
+    assert inv.user == u
+    assert inv.total_amount == 19233
+    assert inv.status == 'unpaid'
+    assert len(inv.items_text.splitlines()) == 2
+
+    ticket = Ticket.objects.filter(user=u).latest('id')
+    assert 'Счёт УНФ: НФ00-000777' in ticket.description

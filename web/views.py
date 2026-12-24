@@ -150,7 +150,7 @@ def cabinet(request):
                         unf_note = f" | Счёт УНФ: {unf_number}"
                 except Exception as exc:
                     unf_note = f" | Ошибка УНФ: {exc}"
-                inv_num = (unf_number or f"DS-{int(datetime.now().timestamp())}")[:30]
+                inv_num = (unf_number or f"DS-{int(__import__('time').time())}")[:30]
                 if Invoice.objects.filter(number=inv_num).exists():
                     inv_num = f"{inv_num[:22]}-{Invoice.objects.count() + 1}"[:30]
                 Invoice.objects.create(
