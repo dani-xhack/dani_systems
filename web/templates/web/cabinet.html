@@ -33,6 +33,7 @@ select.da option{background:#0f172a;color:#fff}
 </div>
 
 
+{% if request.GET.need_requisites %}<div style="background:rgba(248,113,113,.14);border:1px solid #f87171;color:#fecaca;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заполните реквизиты перед выставлением счёта:</b> укажите наименование организации/ИП и корректный ИНН (10 или 12 цифр) в блоке профиля выше и сохраните.</div>{% endif %}
 {% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заявка принята!</b> Расчёт сохранён — я свяжусь с вами в ближайшее время для подключения 1С:Фреш и выставления счёта.</div>{% endif %}
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">

@@ -101,6 +101,11 @@ def test_audit_fixes_profile_tariff_and_partner_time(client, monkeypatch):
     res_prof = client.post('/cabinet/', {'action': 'profile', 'company_name': 'ООО Тест', 'inn': '77-01-123456', 'kpp': '7701-01-001'})
     assert res_prof.status_code == 302
     assert ClientProfile.objects.get(user=u).inn == '7701123456'
+    u_empty = User.objects.create_user(username='empty_req_user', password='Password123!')
+    client.force_login(u_empty)
+    res_empty_req = client.post('/cabinet/', {'action': 'invoice', 'tariff': 'base', 'months': '6', 'srv_start': '1'})
+    assert res_empty_req.status_code == 302 and 'need_requisites=1' in res_empty_req.url
+    client.force_login(u)
     res_bad_tariff = client.post('/cabinet/', {'action': 'invoice', 'tariff': 'prof', 'months': 'invalid_999', 'sessions': 'abc', 'srv_start': '1'})
     assert res_bad_tariff.status_code == 302
     pu = User.objects.create_user(username='audit_partner', password='Password123!')

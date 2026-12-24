@@ -131,8 +131,6 @@ def get_or_create_contract(cp_key: str, client_inn: str = "", title: str = "Ос
             "ВидДоговора": "СПокупателем",
             "ДатаДоговора": datetime.datetime.now().strftime("%Y-%m-%dT00:00:00"),
             "ДоговорПодписан": True,
-            "СпособРазнесенияОплатыПоУмолчанию": "Автоматически",
-            "СпособЗачетаПредоплатыПоУмолчанию": "Автоматически",
         },
     )
     return created["Ref_Key"]
