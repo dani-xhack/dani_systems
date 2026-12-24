@@ -33,9 +33,9 @@ select.da option{background:#0f172a;color:#fff}
 </div>
 
 
-<script>if(window.history.replaceState&&(location.search.includes('preorder')||location.search.includes('need_requisites')))window.history.replaceState(null,null,window.location.pathname);</script>
-{% if request.GET.need_requisites %}<div style="background:rgba(248,113,113,.14);border:1px solid #f87171;color:#fecaca;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заполните реквизиты перед выставлением счёта:</b> укажите наименование организации/ИП и корректный ИНН (10 или 12 цифр) в блоке профиля выше и сохраните.</div>{% endif %}
-{% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заявка принята!</b> Расчёт сохранён — я свяжусь с вами в ближайшее время для подключения 1С:Фреш и выставления счёта.</div>{% endif %}
+{% if request.GET.need_requisites %}<div id="flash-req" style="background:rgba(248,113,113,.14);border:1px solid #f87171;color:#fecaca;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заполните реквизиты перед выставлением счёта:</b> укажите наименование организации/ИП и корректный ИНН (10 или 12 цифр) в блоке профиля выше и сохраните.</div>{% endif %}
+{% if request.GET.preorder %}<div id="flash-pre" style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заявка принята!</b> Расчёт сохранён — я свяжусь с вами в ближайшее время для подключения 1С:Фреш и выставления счёта.</div>{% endif %}
+<script>(function(){var q=location.search;if(q.includes("preorder")||q.includes("need_requisites")){if(window.history.replaceState)window.history.replaceState(null,null,location.pathname);}else{var a=document.getElementById("flash-pre"),b=document.getElementById("flash-req");if(a)a.remove();if(b)b.remove();}})();</script>
 <div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
     <div>
