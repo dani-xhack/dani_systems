@@ -196,7 +196,7 @@ select.da option{background:#0f172a;color:#fff}
           </div>
           <div style="display:flex;align-items:center;gap:.75rem">
             <span style="font-size:.82rem;color:var(--text-muted)">{{ inv.get_status_display }}</span>
-            <a href="/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
+            <a href="/cabinet/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
           </div>
         </div>
         {% endfor %}
