@@ -39,6 +39,10 @@
   ]
 }
 </script>
+<style>
+.blog-card{background:transparent!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.08);transition:border-color .2s ease,box-shadow .2s ease}
+.blog-card:hover{background:transparent!important;border-color:var(--accent);box-shadow:0 0 24px rgba(0,210,255,.22)}
+</style>
 </head>
 <body style="display:flex;flex-direction:column;align-items:center;width:100%">
 <header style="justify-content:space-between;padding:.45rem 1.5rem">
@@ -58,7 +62,7 @@
     {% if posts %}
         <div style="display:flex;flex-direction:column;gap:1.5rem">
             {% for p in posts %}
-                <article class="service-card" style="padding:1.5rem;text-align:left">
+                <article class="service-card blog-card" style="padding:1.5rem;text-align:left">
                     <small style="color:var(--text-muted);display:block;margin-bottom:.4rem">{{ p.created_at|date:"d.m.Y" }}</small>
                     <h2 style="margin-bottom:.8rem;font-size:1.3rem">
                         <a href="{% url 'blog_detail' p.id %}" style="color:var(--accent);text-decoration:none">{{ p.title }}</a>
