@@ -186,3 +186,5 @@ def test_cabinet_invoice_creates_local_invoice_and_calls_unf(client, monkeypatch
 
     ticket = Ticket.objects.filter(user=u).latest('id')
     assert 'Счёт УНФ: НФ00-000777' in ticket.description
+    cab_html = client.get('/cabinet/').content.decode('utf-8')
+    assert 'НФ00-000777' in cab_html and f'/invoice/{inv.id}/' in cab_html

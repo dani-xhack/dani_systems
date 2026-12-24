@@ -111,6 +111,27 @@ select.da option{background:#0f172a;color:#fff}
 </label>
       <button type="submit" class="btn" style="padding:.55rem 1.3rem;font-size:.9rem;margin:0">Отправить заявку →</button>
       <div style="font-size:.8rem;color:var(--text-muted);margin-top:.55rem">Поддержка 1С:Фреш: «1С-Рарус» <b>+7 (499) 649-87-90</b> • круглосуточно <b>8-800-333-72-27</b> (support@1cfresh.com)</div>
+
+    {% if invoices %}
+    <div style="margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02)">
+      <h3 style="margin:0 0 .75rem;font-size:1.05rem">Мои счета на оплату</h3>
+      <div style="display:flex;flex-direction:column;gap:.55rem">
+        {% for inv in invoices %}
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .85rem;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.07)">
+          <div>
+            <b>Счёт № {{ inv.number }}</b> от {{ inv.created_at|date:"d.m.Y" }}
+            <span style="color:var(--text-muted);margin-left:.45rem">{{ inv.total_amount }} ₽</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem">
+            <span style="font-size:.82rem;color:var(--text-muted)">{{ inv.get_status_display }}</span>
+            <a href="/invoice/{{ inv.id }}/" target="_blank" style="color:var(--accent);font-size:.86rem;font-weight:600;text-decoration:none">Печать / PDF →</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
       </div>
     </form>
   </details>
