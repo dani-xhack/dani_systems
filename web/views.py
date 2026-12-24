@@ -132,8 +132,8 @@ def cabinet(request):
                 label = "Настройка обмена с банком (разово)"
                 total += 2500; lines.append(f"{label} — 2 500 ₽"); unf_items.append((label, 2500))
             if lines:
-                req_name = (profile.company_name or request.user.last_name or '').strip()
-                req_inn = ''.join(ch for ch in (getattr(profile, 'inn', '') or request.POST.get('inn', '')) if ch.isdigit())
+                req_name = (profile.company_name or '').strip()
+                req_inn = ''.join(ch for ch in (profile.inn or '') if ch.isdigit())
                 if not req_name or len(req_inn) not in (10, 12):
                     return redirect('/cabinet/?need_requisites=1')
                 summary = "; ".join(lines) + f" | Итого: {total} ₽"
