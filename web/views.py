@@ -135,6 +135,7 @@ def cabinet(request):
                 cphone = request.user.first_name or ''
                 cinn = getattr(profile, 'inn', '') or request.POST.get('inn', '')
                 unf_note = ""
+                unf_number = ""
                 try:
                     from .unf_odata import create_unf_invoice
                     unf_doc = create_unf_invoice(
@@ -144,10 +145,21 @@ def cabinet(request):
                         comment=f"Заявка с сайта Dani Systems ({cphone})",
                         posted=False,
                     )
-                    if unf_doc.get("number"):
-                        unf_note = f" | Счёт УНФ: {unf_doc['number']}"
+                    unf_number = (unf_doc.get("number") or "").strip()
+                    if unf_number:
+                        unf_note = f" | Счёт УНФ: {unf_number}"
                 except Exception as exc:
                     unf_note = f" | Ошибка УНФ: {exc}"
+                inv_num = (unf_number or f"DS-{int(datetime.now().timestamp())}")[:30]
+                if Invoice.objects.filter(number=inv_num).exists():
+                    inv_num = f"{inv_num[:22]}-{Invoice.objects.count() + 1}"[:30]
+                Invoice.objects.create(
+                    user=request.user,
+                    number=inv_num,
+                    items_text="\n".join(lines),
+                    total_amount=int(total),
+                    status='unpaid',
+                )
                 full_summary = summary + unf_note
                 Lead.objects.create(name=f"[Заявка 1С:Фреш] {cname} ({full_summary[:120]})", phone=cphone or request.user.username)
                 Ticket.objects.create(
