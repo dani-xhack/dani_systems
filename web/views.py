@@ -92,7 +92,7 @@ def cabinet(request):
             return redirect('/cabinet/?saved=1')
         elif act == 'invoice':
             tr = request.POST.get('tariff', 'base')
-            if tr not in ('none', 'trial', 'base', 'prof'):
+            if tr not in ('none', 'base', 'base_rep', 'prof'):
                 tr = 'base'
             try:
                 mo = int(request.POST.get('months', 12) or 12)
@@ -102,42 +102,63 @@ def cabinet(request):
                 se = max(0, min(10, int(request.POST.get('sessions', 0) or 0)))
             except (ValueError, TypeError):
                 se = 0
-            if tr == 'base' and mo not in (6, 12):
+            if tr in ('base', 'base_rep') and mo not in (6, 12):
                 mo = 12
-            elif tr == 'prof' and mo not in (1, 3, 6, 12):
+            elif tr == 'prof' and mo not in (3, 6, 12, 24):
                 mo = 12
-            elif tr == 'trial':
-                mo = 6
-            lines, total = [], 0
+            lines, unf_items, total = [], [], 0
             if tr in ('base', 'base_rep', 'prof'):
                 lic = FRESH_PRICES[tr][mo]
                 total += lic
                 tname = {"base": "Базовый", "base_rep": "Базовый + 1С-Отчётность"}.get(tr, "ПРОФ")
-                lines.append(f"Подписка 1С:Фреш «{tname}» ({mo} мес. + 30 дней бесплатно) — {lic} ₽")
+                label = f"Подписка 1С:Фреш «{tname}» ({mo} мес. + 30 дней бесплатно)"
+                lines.append(f"{label} — {lic} ₽")
+                unf_items.append((label, lic))
             if se > 0 and tr in ('base', 'base_rep', 'prof'):
                 sc = se * FRESH_PRICES['sess'][mo]
                 total += sc
-                lines.append(f"Доп. сеансы 1С:Фреш ({se} шт., {mo} мес.) — {sc} ₽")
+                label = f"Доп. сеансы 1С:Фреш ({se} шт., {mo} мес.)"
+                lines.append(f"{label} — {sc} ₽")
+                unf_items.append((label, sc))
             if request.POST.get('srv_start'):
-                total += 4500; lines.append("Пакет «Старт» (подключение и настройка учёта в 1С:Фреш, разово) — 4 500 ₽")
+                label = "Пакет «Старт» (подключение и настройка учёта в 1С:Фреш, разово)"
+                total += 4500; lines.append(f"{label} — 4 500 ₽"); unf_items.append((label, 4500))
             if request.POST.get('srv_comfort'):
-                total += 7500; lines.append("Пакет «Комфорт» (5 часов / 300 мин на 1 мес.) — 7 500 ₽")
+                label = "Пакет «Комфорт» (5 часов / 300 мин на 1 мес.)"
+                total += 7500; lines.append(f"{label} — 7 500 ₽"); unf_items.append((label, 7500))
             if request.POST.get('srv_bank'):
-                total += 2500; lines.append("Настройка обмена с банком (разово) — 2 500 ₽")
+                label = "Настройка обмена с банком (разово)"
+                total += 2500; lines.append(f"{label} — 2 500 ₽"); unf_items.append((label, 2500))
             if lines:
                 summary = "; ".join(lines) + f" | Итого: {total} ₽"
                 cname = request.user.last_name or profile.company_name or request.user.username
                 cphone = request.user.first_name or ''
-                Lead.objects.create(name=f"[Заявка 1С:Фреш] {cname} ({summary[:120]})", phone=cphone or request.user.username)
+                cinn = getattr(profile, 'inn', '') or request.POST.get('inn', '')
+                unf_note = ""
+                try:
+                    from .unf_odata import create_unf_invoice
+                    unf_doc = create_unf_invoice(
+                        client_name=cname,
+                        items=unf_items,
+                        client_inn=cinn,
+                        comment=f"Заявка с сайта Dani Systems ({cphone})",
+                        posted=False,
+                    )
+                    if unf_doc.get("number"):
+                        unf_note = f" | Счёт УНФ: {unf_doc['number']}"
+                except Exception as exc:
+                    unf_note = f" | Ошибка УНФ: {exc}"
+                full_summary = summary + unf_note
+                Lead.objects.create(name=f"[Заявка 1С:Фреш] {cname} ({full_summary[:120]})", phone=cphone or request.user.username)
                 Ticket.objects.create(
                     user=request.user,
                     client_name=cname[:100],
                     phone=cphone[:30],
                     subject=f"[Заявка 1С:Фреш] Расчёт на {total} ₽",
-                    description=summary,
+                    description=full_summary,
                     status='in_progress',
                 )
-                try: send_max_lead(f"Заявка 1С:Фреш ({total} ₽)", f"{cname} | {cphone}\n{summary}")
+                try: send_max_lead(f"Заявка 1С:Фреш ({total} ₽)", f"{cname} | {cphone}\n{full_summary}")
                 except Exception: pass
                 return redirect('/cabinet/?preorder=1')
         elif act == 'tbank':
