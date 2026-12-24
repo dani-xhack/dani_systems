@@ -100,7 +100,7 @@ def get_or_create_item(title: str) -> str:
     return created["Ref_Key"]
 
 
-def get_or_create_contract(cp_key: str, title: str = "Основной договор (оферта Dani Systems)") -> str:
+def get_or_create_contract(cp_key: str, client_inn: str = "", title: str = "Основной договор (оферта Dani Systems)") -> str:
     env = _load_env()
     clean_title = title.strip()[:100]
     res = _request(
@@ -123,6 +123,7 @@ def get_or_create_contract(cp_key: str, title: str = "Основной дого�
         "Catalog_ДоговорыКонтрагентов",
         payload={
             "Description": clean_title,
+            "НомерДоговора": f"ОФ-{''.join(ch for ch in (client_inn or '') if ch.isdigit())}" if any(ch.isdigit() for ch in (client_inn or "")) else "ОФ-БН",
             "Owner": cp_key,
             "Owner_Type": "StandardODATA.Catalog_Контрагенты",
             "Организация_Key": env["UNF_ORG_KEY"],
@@ -130,6 +131,8 @@ def get_or_create_contract(cp_key: str, title: str = "Основной дого�
             "ВидДоговора": "СПокупателем",
             "ДатаДоговора": datetime.datetime.now().strftime("%Y-%m-%dT00:00:00"),
             "ДоговорПодписан": True,
+            "СпособРазнесенияОплатыПоУмолчанию": "Автоматически",
+            "СпособЗачетаПредоплатыПоУмолчанию": "Автоматически",
         },
     )
     return created["Ref_Key"]
@@ -147,7 +150,7 @@ def create_unf_invoice(
     """
     env = _load_env()
     cp_key = get_or_create_counterparty(client_name, inn=client_inn)
-    contract_key = get_or_create_contract(cp_key)
+    contract_key = get_or_create_contract(cp_key, client_inn=client_inn)
     vat_none = env["UNF_VAT_NONE_KEY"]
 
     rows = []
