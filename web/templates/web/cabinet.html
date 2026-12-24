@@ -35,7 +35,7 @@ select.da option{background:#0f172a;color:#fff}
 
 {% if request.GET.need_requisites %}<div style="background:rgba(248,113,113,.14);border:1px solid #f87171;color:#fecaca;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заполните реквизиты перед выставлением счёта:</b> укажите наименование организации/ИП и корректный ИНН (10 или 12 цифр) в блоке профиля выше и сохраните.</div>{% endif %}
 {% if request.GET.preorder %}<div style="background:rgba(74,222,128,.12);border:1px solid #4ade80;color:#bbf7d0;padding:.9rem 1.1rem;border-radius:12px;margin-bottom:1.2rem;font-size:.92rem"><b>Заявка принята!</b> Расчёт сохранён — я свяжусь с вами в ближайшее время для подключения 1С:Фреш и выставления счёта.</div>{% endif %}
-<div class="service-card" style="padding:1.5rem;margin-bottom:2rem;border-color:var(--accent)">
+<div class="service-card" style="padding:1.5rem;margin-bottom:2rem">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
     <div>
       <h3 style="margin:0 0 .3rem;color:var(--accent)">Подписка 1С:Фреш: {{ profile.get_fresh_tariff_display }}</h3>
@@ -49,7 +49,7 @@ select.da option{background:#0f172a;color:#fff}
     {% endif %}
   </div>
 
-  <details {% if not user.last_name or not user.first_name %}open{% endif %} style="margin-bottom:1rem;background:rgba(0,0,0,.2);padding:.8rem 1rem;border-radius:12px">
+  <details {% if not user.last_name or not user.first_name %}open{% endif %} style="padding:.85rem 0;border-top:1px solid rgba(255,255,255,.08)">
     <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.92rem">Мои контакты и реквизиты ИП / ООО {% if profile.inn %}(ИНН {{ profile.inn }}){% elif user.last_name %}({{ user.last_name }}){% else %}(заполните один раз для заявок и счетов){% endif %}</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="profile">
@@ -70,7 +70,7 @@ select.da option{background:#0f172a;color:#fff}
     </form>
   </details>
 
-  <details open style="background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
+  <details open style="padding:.85rem 0;border-top:1px solid rgba(255,255,255,.08)">
     <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Рассчитать стоимость и оставить заявку на подключение 1С:Фреш</summary>
     <form method="POST" style="margin-top:.8rem">{% csrf_token %}
       <input type="hidden" name="action" value="invoice">
@@ -88,7 +88,7 @@ select.da option{background:#0f172a;color:#fff}
         </select>
         <select name="sessions" class="da" style="margin-bottom:0">
           <option value="0" selected>Доп. сеансы: 0</option>
-          <option value="24">24 месяца</option>
+          <option value="1">+1 доп. сеанс</option>
           <option value="2">+2 доп. сеанса</option>
           <option value="3">+3 доп. сеанса</option>
         </select>
@@ -99,7 +99,7 @@ select.da option{background:#0f172a;color:#fff}
         <label><input type="checkbox" name="srv_comfort" value="1"> Пакет «Комфорт» (7 500 ₽)</label>
         <label><input type="checkbox" name="srv_bank" value="1"> Обмен с банком (2 500 ₽)</label>
       </div>
-      <div style="margin:.8rem 0;padding:.85rem 1rem;border-radius:10px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem">
+      <div style="margin:.9rem 0 0;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem">
         <div>
           <div id="cab-desc" style="font-size:.82rem;color:var(--text-muted);line-height:1.4"></div>
           <div style="font-size:1.15rem;font-weight:700;color:var(--accent);margin-top:.2rem">Итого к оплате: <span id="cab-sum">22 600 ₽</span></div>
@@ -115,7 +115,7 @@ select.da option{background:#0f172a;color:#fff}
     </form>
   </details>
 
-  <details style="margin-top:1rem;background:rgba(0,210,255,.06);border:1px solid rgba(0,210,255,.25);padding:.9rem 1rem;border-radius:12px">
+  <details style="padding:.85rem 0 0;border-top:1px solid rgba(255,255,255,.08)">
     <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:.95rem">Подключить сервисы для бизнеса (Т-Бизнес: РКО, эквайринг, КЭП, регистрация ИП/ООО)</summary>
     <form id="tb-cab-form" style="margin-top:.8rem">
       {% csrf_token %}
@@ -185,11 +185,11 @@ select.da option{background:#0f172a;color:#fff}
 </tbody></table></div>
 
 {% if invoices %}
-    <div style="margin-top:1.4rem;padding:1.1rem 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02)">
+    <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)">
       <h3 style="margin:0 0 .75rem;font-size:1.05rem">Мои счета на оплату</h3>
       <div style="display:flex;flex-direction:column;gap:.55rem">
         {% for inv in invoices %}
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.65rem .85rem;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.07)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.06)">
           <div>
             <b>Счёт № {{ inv.number }}</b> от {{ inv.created_at|date:"d.m.Y" }}
             <span style="color:var(--text-muted);margin-left:.45rem">{{ inv.total_amount }} ₽</span>
