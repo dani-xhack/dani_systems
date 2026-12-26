@@ -429,11 +429,13 @@ def robots_txt(request):
         "User-agent: *",
         "Allow: /",
         "Disallow: /admin/",
+        "Disallow: /xhack-adm/",
         "Disallow: /cabinet/",
         "Disallow: /partner/",
         "Disallow: /manage/",
         "Disallow: /login/",
         "Disallow: /logout/",
+        "",
         f"Sitemap: {domain}/sitemap.xml",
     ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
